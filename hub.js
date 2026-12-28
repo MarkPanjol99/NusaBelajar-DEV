@@ -656,6 +656,7 @@ startAutomaticSessionCheck();
             <option value="bahasa">Bahasa</option>
             <option value="logika">Logika</option>
           </select>
+          <button id="btnResetLearningResults" type="button" style="display:none;border:0;border-radius:10px;padding:8px 12px;background:#b91c1c;color:#fff;font-weight:800;cursor:pointer;">🗑️ Reset Riwayat Nilai</button>
         </div>
       </div>
       <div id="learningResultsStatus" class="rekap-empty">Menyiapkan rekap nilai terpadu...</div>
@@ -687,6 +688,7 @@ startAutomaticSessionCheck();
 
     panel.querySelector("#filterLearningSiswa")?.addEventListener("change", drawLearningResults);
     panel.querySelector("#filterLearningModul")?.addEventListener("change", drawLearningResults);
+    panel.querySelector("#btnResetLearningResults")?.addEventListener("click", () => resetServerHistory("learning"));
     return panel;
   }
 
@@ -989,6 +991,8 @@ startAutomaticSessionCheck();
     const body = document.getElementById("learningResultsBody");
     const studentSelect = document.getElementById("filterLearningSiswa");
     const sess = loadSession();
+    const resetButton = document.getElementById("btnResetLearningResults");
+    if (resetButton) resetButton.style.display = sess?.role === "admin" ? "inline-flex" : "none";
     if (!status || !body || !isStaff(sess)) return;
 
     if (studentSelect) {
@@ -1483,6 +1487,7 @@ startAutomaticSessionCheck();
     });
     document.getElementById("filterLogSiswa")?.addEventListener("change", drawActivityLogs);
     document.getElementById("filterLogModul")?.addEventListener("change", drawActivityLogs);
+    document.getElementById("btnResetActivityLogs")?.addEventListener("click", () => resetServerHistory("logs"));
 
     addAdminForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1885,6 +1890,63 @@ startAutomaticSessionCheck();
   });
 
 
+  // Reset riwayat permanen pada sheet DEV; hanya admin dan wajib konfirmasi dua tahap.
+  async function resetServerHistory(kind) {
+    const sess = loadSession();
+    if (!sess || sess.role !== "admin") {
+      showToast("Reset riwayat hanya tersedia untuk Admin.");
+      return;
+    }
+    if (!IS_ONLINE) {
+      showToast("Reset membutuhkan koneksi ke backend DEV.");
+      return;
+    }
+
+    const isLogs = kind === "logs";
+    const item = isLogs
+      ? { action: "reset_logs", phrase: "RESET_LOGS", label: "Log Aktivitas Siswa", buttonId: "btnResetActivityLogs" }
+      : { action: "reset_learning_results", phrase: "RESET_NILAI_BELAJAR", label: "Rekap Nilai Belajar Terpadu", buttonId: "btnResetLearningResults" };
+
+    const accepted = window.confirm(
+      "PERINGATAN: riwayat " + item.label + " akan dihapus dari spreadsheet DEV.\n\n" +
+      "Header sheet, akun, progres, dan bintang tidak ikut dihapus. Tindakan ini tidak dapat dibatalkan dari dashboard.\n\nLanjutkan?"
+    );
+    if (!accepted) return;
+
+    const typed = window.prompt("Untuk mengonfirmasi, ketik tepat: " + item.phrase);
+    if (typed !== item.phrase) {
+      showToast("Reset dibatalkan. Teks konfirmasi tidak cocok.");
+      return;
+    }
+
+    const button = document.getElementById(item.buttonId);
+    const oldLabel = button ? button.textContent : "";
+    if (button) { button.disabled = true; button.textContent = "Menghapus..."; }
+    try {
+      const result = await apiCall({ action: item.action, actorId: sess.id, confirmation: item.phrase });
+      if (!result || result.ok !== true) {
+        throw new Error(String(result?.error || "Server tidak mengonfirmasi reset."));
+      }
+
+      if (isLogs) {
+        cachedActivityLogs = [];
+        try { localStorage.removeItem(LOGS_KEY); } catch (_) {}
+        drawActivityLogs();
+        await renderActivityLogs();
+      } else {
+        cachedLearningResults = [];
+        drawLearningResults();
+        await renderLearningResults();
+      }
+      const deleted = Number(result.deletedRows) || 0;
+      showToast("Reset berhasil: " + item.label + ". " + deleted + " baris riwayat dihapus dari sheet DEV.");
+    } catch (err) {
+      showToast("Reset gagal: " + String(err?.message || err));
+    } finally {
+      if (button) { button.disabled = false; button.textContent = oldLabel; }
+    }
+  }
+
   const LOGS_KEY = "nusa_activity_logs_v1";
   const LOG_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
   let cachedActivityLogs = [];
@@ -1955,6 +2017,8 @@ startAutomaticSessionCheck();
     const listEl = document.getElementById("activityLogList");
     const selSiswa = document.getElementById("filterLogSiswa");
     const sess = loadSession();
+    const resetButton = document.getElementById("btnResetActivityLogs");
+    if (resetButton) resetButton.style.display = sess?.role === "admin" ? "inline-flex" : "none";
     if (!listEl || !isStaff(sess)) return;
 
     if (selSiswa) {
