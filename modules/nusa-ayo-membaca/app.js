@@ -172,6 +172,7 @@ const TROPHIES = [
 
 const PROGRESS_KEY = "paud_baca_progress_v1";
 const ROUTE_KEY = "nusa_membaca_route_v1";
+const reportedLearningItemResults = new Set();
 
 function loadProgressData() {
   try {
@@ -236,6 +237,17 @@ function markItemDone(key, itemId, addLevelStars = 0) {
   prog.lastLevel = key;
   prog.lastTs = Date.now();
   saveProgressData(prog);
+  const reportKey = `${key}:${idStr}`;
+  if (idStr !== "" && state.mode !== "quiz" && !reportedLearningItemResults.has(reportKey) && typeof window.nusaSaveLearningResult === "function") {
+    reportedLearningItemResults.add(reportKey);
+    window.nusaSaveLearningResult({
+      modul: "membaca",
+      modulId: `${key}-${idStr}`,
+      judulModul: `Aktivitas membaca selesai: ${LEVEL_META[key].title}`,
+      skorBenar: 1,
+      totalSoal: 1
+    });
+  }
   return newlyAdded;
 }
 
@@ -265,8 +277,7 @@ const state = {
   quizLocked: false,
   quizBatchCorrect: 0,
   quizBatchAnswered: 0,
-  quizBatchNumber: 1,
-  quizSaving: false
+  quizBatchNumber: 1
 };
 
 // Token untuk menghentikan rangkaian audio karaoke/cerita ketika user berpindah layar
@@ -892,12 +903,11 @@ async function loadLevelData(levelKey) {
 
 async function openLevel(levelKey, opts = {}) {
   if (!LEVEL_META[levelKey]) return;
+  if (state.currentLevel && state.quizBatchAnswered > 0) saveReadingQuizBatch(state.currentLevel);
   state.currentLevel = levelKey;
-  // Rekap nilai kuis berjalan per 10 jawaban, tetapi kuis tetap tanpa batas.
   state.quizBatchCorrect = 0;
   state.quizBatchAnswered = 0;
   state.quizBatchNumber = 1;
-  state.quizSaving = false;
   state.azFilter = "all";
   const prog = loadProgressData();
   const isResume = Boolean(opts.resume && prog.lastLevel === levelKey);
@@ -1459,131 +1469,30 @@ function getQuizPool(key) {
   }));
 }
 
-const QUIZ_SCORE_BATCH_SIZE = 10;
-const QUIZ_PENDING_KEY = "paud_baca_pending_scores_v1";
-
-function getReadingApiUrl() {
-  const cfgUrl = (window.NUSA_CONFIG && (window.NUSA_CONFIG.API_URL || window.NUSA_CONFIG.apiUrl)) || "";
-  return typeof cfgUrl === "string" ? cfgUrl.trim() : "";
-}
-
-function makeReadingResultId(levelKey, batchNumber) {
-  const rand = Math.random().toString(36).slice(2, 10);
-  return `membaca_${levelKey}_${Date.now()}_${batchNumber}_${rand}`;
-}
-
-function readPendingReadingScores() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(QUIZ_PENDING_KEY) || "[]");
-    return Array.isArray(raw) ? raw : [];
-  } catch (_) {
-    return [];
-  }
-}
-
-function writePendingReadingScores(rows) {
-  try {
-    localStorage.setItem(QUIZ_PENDING_KEY, JSON.stringify(rows.slice(-20)));
-  } catch (_) {}
-}
-
-function queueReadingScoreResult(result) {
-  const rows = readPendingReadingScores();
-  if (!rows.some((r) => r && r.resultId === result.resultId)) rows.push(result);
-  writePendingReadingScores(rows);
-}
-
-async function flushPendingReadingScores() {
-  const apiUrl = getReadingApiUrl();
-  if (!/^https?:\/\//i.test(apiUrl)) return;
-  if (typeof window.nusaAttachSessionPayload !== "function") return;
-
-  let rows = readPendingReadingScores();
-  if (!rows.length) return;
-
-  const remaining = [];
-  for (const result of rows) {
-    try {
-      const payload = window.nusaAttachSessionPayload({
-        action: "save_learning_result",
-        userId: result.userId,
-        resultId: result.resultId,
-        modul: result.modul,
-        modulId: result.modulId,
-        judulModul: result.judulModul,
-        skorBenar: result.skorBenar,
-        totalSoal: result.totalSoal
-      });
-      const resp = await fetch(apiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      const json = await resp.json();
-      if (typeof window.nusaCheckApiResponse === "function" && !window.nusaCheckApiResponse(json)) {
-        remaining.push(result);
-        break;
-      }
-      if (!json || !json.ok) {
-        remaining.push(result);
-      }
-    } catch (_) {
-      remaining.push(result);
-    }
-  }
-  writePendingReadingScores(remaining);
-}
-
-function updateQuizBatchStatus() {
-  const el = document.getElementById("quizBatchStatus");
-  if (!el) return;
-  const n = state.quizBatchAnswered;
-  el.textContent = `📊 Rekap otomatis: ${n}/${QUIZ_SCORE_BATCH_SIZE} soal • Kuis tetap lanjut tanpa batas`;
-}
-
-function completeReadingScoreBatch(levelKey) {
+function saveReadingQuizBatch(levelKey) {
+  const total = state.quizBatchAnswered;
+  if (!total) return;
+  const batchNumber = state.quizBatchNumber;
   const correct = state.quizBatchCorrect;
-  const total = QUIZ_SCORE_BATCH_SIZE;
-  const result = {
-    resultId: makeReadingResultId(levelKey, state.quizBatchNumber),
-    userId: "",
-    modul: "membaca",
-    modulId: levelKey,
-    judulModul: LEVEL_META[levelKey] ? LEVEL_META[levelKey].title : levelKey,
-    skorBenar: correct,
-    totalSoal: total
-  };
-
-  try {
-    const sess = JSON.parse(localStorage.getItem("nusa_session_v1") || "null");
-    result.userId = sess && sess.id ? String(sess.id) : "";
-  } catch (_) {}
-
-  if (!result.userId) return;
-
-  queueReadingScoreResult(result);
+  const title = `${LEVEL_META[levelKey] ? LEVEL_META[levelKey].title : levelKey} — Kuis ${batchNumber} (${total} soal)`;
+  if (typeof window.nusaSaveLearningResult === "function") {
+    window.nusaSaveLearningResult({
+      modul: "membaca",
+      modulId: `${levelKey}-kuis-${batchNumber}`,
+      judulModul: title,
+      skorBenar: correct,
+      totalSoal: total
+    });
+  }
   state.quizBatchNumber += 1;
   state.quizBatchCorrect = 0;
   state.quizBatchAnswered = 0;
-  updateQuizBatchStatus();
-
-  flushPendingReadingScores().then(() => {
-    const pending = readPendingReadingScores();
-    if (!pending.some((r) => r && r.resultId === result.resultId)) {
-      showToast(`📚 Nilai tersimpan: ${correct}/${total} — lanjut kuis!`);
-    } else {
-      showToast("📚 Nilai sementara disimpan, akan dikirim saat koneksi tersedia.");
-    }
-  });
 }
 
 function registerReadingQuizAnswer(levelKey, isCorrect) {
   state.quizBatchAnswered += 1;
   if (isCorrect) state.quizBatchCorrect += 1;
-  updateQuizBatchStatus();
-  if (state.quizBatchAnswered >= QUIZ_SCORE_BATCH_SIZE) {
-    completeReadingScoreBatch(levelKey);
-  }
+  if (state.quizBatchAnswered >= 10) saveReadingQuizBatch(levelKey);
 }
 
 function renderQuiz() {
@@ -1614,7 +1523,6 @@ function renderQuiz() {
       </div>
       <h3 class="quiz-prompt">${escapeHtml(correct.prompt)}</h3>
       <button id="btnRepeatQ" class="btn btn-secondary">🔊 Ulangi Soal</button>
-      <div id="quizBatchStatus" class="mb-stage-hint">📊 Rekap otomatis: ${state.quizBatchAnswered}/${QUIZ_SCORE_BATCH_SIZE} soal • Kuis tetap lanjut tanpa batas</div>
       <div class="quiz-options">
         ${options.map((opt) => `<button class="quiz-opt" data-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`).join("")}
       </div>
@@ -1651,6 +1559,7 @@ function renderQuiz() {
       stopSpeechAndSeq();
       state.quizLocked = true;
       const chosen = btn.dataset.opt;
+      registerReadingQuizAnswer(key, chosen === correct.answer);
       if (chosen === correct.answer) {
         btn.classList.add("correct");
         addStar(1, "Benar! +1 Bintang ⭐", {
@@ -1658,14 +1567,12 @@ function renderQuiz() {
           doneId: correct.doneId,
           detail: `Kuis ${LEVEL_META[key].short} — Benar!`
         });
-        registerReadingQuizAnswer(key, true);
         speak("Benar! Hebat sekali!", 0.95);
       } else {
         sfx.wrong();
         btn.classList.add("wrong");
         const rightBtn = optButtons.find((b) => b.dataset.opt === correct.answer);
         if (rightBtn) rightBtn.classList.add("correct");
-        registerReadingQuizAnswer(key, false);
         speak(`Jawaban yang benar adalah ${correct.answer}`, 0.9);
       }
       document.getElementById("btnNextQ").classList.remove("hidden");
