@@ -1219,6 +1219,15 @@ function selesaiDanSimpan() {
     }
     updateStatsUI();
   }
+  if (typeof window.nusaSaveLearningResult === 'function') {
+    window.nusaSaveLearningResult({
+      modul: 'mewarnai',
+      modulId: String(activeTemplate.id),
+      judulModul: `Karya mewarnai selesai: ${activeTemplate.judul}`,
+      skorBenar: 1,
+      totalSoal: 1
+    });
+  }
   document.getElementById('finishText').innerText = `Karya "${activeTemplate.judul}" sangat bagus dan penuh gradasi warna! Kamu dapat 3 bintang!`;
   document.getElementById('finishModal').style.display = 'flex';
   ucapkan(`Hebat sekali! Karya ${activeTemplate.judul} sangat bagus!`);
