@@ -198,6 +198,7 @@ const state = {
 
 let completeTimer = null;
 let memFlipTimer = null;
+let answerAutoAdvanceTimer = null;
 const $ = (id) => document.getElementById(id);
 
 function escapeHtml(str) {
@@ -661,6 +662,8 @@ let currentView = "homeView";
 function showView(viewId) {
   clearTimeout(completeTimer);
   completeTimer = null;
+  clearTimeout(answerAutoAdvanceTimer);
+  answerAutoAdvanceTimer = null;
   clearTimeout(memFlipTimer);
   memFlipTimer = null;
   if (viewId === "homeView") viewId = "menuView";
@@ -825,6 +828,8 @@ function renderMemoryGame(data) {
 
 /* ================= KUIS & TEKA-TEKI LOGIKA ================= */
 function renderQuestion() {
+  clearTimeout(answerAutoAdvanceTimer);
+  answerAutoAdvanceTimer = null;
   const q = state.questions[state.qIndex];
   if (!q) return;
   state.answered = false;
@@ -840,6 +845,7 @@ function renderQuestion() {
   if (pill) pill.classList.toggle("hidden", !isOkBefore);
   $("statusHint").textContent = "Pilih jawaban yang paling tepat ya!";
   $("btnPrev").disabled = state.qIndex === 0;
+  $("btnNext").disabled = false;
   $("btnNext").textContent = state.qIndex + 1 < total ? "Lanjut ➜" : "Selesai 🎉";
 
   markLevelVisited(state.currentLevel, state.qIndex, total);
@@ -958,6 +964,25 @@ function checkAnswer(chosen, btn, answer, ket, selector) {
     sfxNo();
     speak(`Belum tepat. Jawabannya ${answer}.`);
   }
+
+  // Lanjut otomatis setelah anak sempat melihat/mendengar umpan balik.
+  const nextBtn = $("btnNext");
+  if (nextBtn) {
+    nextBtn.disabled = true;
+    nextBtn.textContent = "Lanjut otomatis…";
+  }
+  clearTimeout(answerAutoAdvanceTimer);
+  answerAutoAdvanceTimer = setTimeout(() => {
+    answerAutoAdvanceTimer = null;
+    if (!state.answered || currentView !== "levelView") return;
+    stopAudio();
+    if (state.qIndex + 1 < state.questions.length) {
+      state.qIndex++;
+      renderQuestion();
+    } else {
+      completeCurrentLevel();
+    }
+  }, state.sfxOn ? 1900 : 1100);
 }
 
 function completeCurrentLevel() {
