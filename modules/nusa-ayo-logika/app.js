@@ -189,6 +189,7 @@ const state = {
   questions: [],
   qIndex: 0,
   answered: false,
+  attemptAnswers: {},
   memFlipped: [],
   memMatched: 0,
   memLocked: false,
@@ -696,6 +697,7 @@ async function openLevel(levelKey, opts = {}) {
   clearTimeout(completeTimer);
   clearTimeout(memFlipTimer);
   state.currentLevel = levelKey;
+  state.attemptAnswers = {};
 
   try {
     let data = state.cache[levelKey];
@@ -933,6 +935,7 @@ function checkAnswer(chosen, btn, answer, ket, selector) {
   stopAudio();
   state.answered = true;
   const ok = String(chosen) === String(answer);
+  state.attemptAnswers[String(state.qIndex)] = ok;
   const sh = $("shadowTarget");
   if (sh) sh.classList.add("revealed");
 
@@ -965,6 +968,26 @@ function completeCurrentLevel() {
   state.done[key] = true;
   saveState(alreadyDone ? `Mengulang "${LEVEL_META[key].title}"` : `Menyelesaikan "${LEVEL_META[key].title}"`);
   updateStatsUI();
+
+  if (typeof window.nusaSaveLearningResult === "function") {
+    const scoreMeta = loadMeta();
+    let total;
+    let score;
+    if (state.currentIsMemory || key === "dasar") {
+      total = Math.max(1, Number(state.memTotal) || Number(scoreMeta.totals && scoreMeta.totals[key]) || Number(LEVEL_META[key].knownTotal) || 1);
+      score = Math.min(total, Number(state.memMatched) || Number(scoreMeta.bestMemMatched && scoreMeta.bestMemMatched[key]) || 0);
+    } else {
+      total = Math.max(1, Number(state.questions.length) || Number(scoreMeta.totals && scoreMeta.totals[key]) || Number(LEVEL_META[key].knownTotal) || 1);
+      score = Math.min(total, Object.values(state.attemptAnswers || {}).filter(Boolean).length);
+    }
+    window.nusaSaveLearningResult({
+      modul: "logika",
+      modulId: key,
+      judulModul: `${LEVEL_META[key].title} — Level selesai`,
+      skorBenar: score,
+      totalSoal: total
+    });
+  }
 
   const newStars = getStarCount();
   const newlyUnlocked = TROPHIES.find((t) => prevStars < t.req && newStars >= t.req);
