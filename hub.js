@@ -238,6 +238,57 @@ async function apiCall(payload) {
   return data;
 }
 
+// DEV PATCH: periksa sesi di server secara berkala agar sesi lama
+// otomatis kembali ke layar login setelah akun dipakai di perangkat lain.
+let nusaSessionCheckBusy = false;
+let nusaSessionCheckTimerStarted = false;
+
+async function checkActiveSessionAutomatically() {
+  if (!IS_ONLINE || nusaSessionCheckBusy) return;
+
+  const session = loadSession();
+  if (!session || !session.id || !["guru", "admin", "siswa"].includes(session.role)) return;
+
+  nusaSessionCheckBusy = true;
+  try {
+    const result = await apiCall({
+      action: "check_session",
+      userId: session.id,
+      sessionToken: session.sessionToken || ""
+    });
+
+    // apiCall mungkin sudah menghapus sesi jika mendeteksi kode invalid.
+    const current = loadSession();
+    if (!current || String(current.id) !== String(session.id) ||
+        current.sessionToken !== session.sessionToken) return;
+
+    const invalidCodes = [
+      "SESSION_INVALID", "SESSION_REPLACED", "SESSION_MISSING",
+      "ACCOUNT_INACTIVE", "ACCOUNT_EXPIRED", "USER_NOT_FOUND"
+    ];
+    if (result && (result.valid === false || invalidCodes.includes(result.code))) {
+      saveSession(null);
+      syncUI();
+      openModal("loginOverlay");
+      showToast(result.error || "Sesi berakhir. Silakan masuk kembali.");
+    }
+  } catch (error) {
+    // Gangguan jaringan sementara tidak langsung mengeluarkan pengguna.
+    console.warn("Pemeriksaan sesi NUSA gagal:", error);
+  } finally {
+    nusaSessionCheckBusy = false;
+  }
+}
+
+function startAutomaticSessionCheck() {
+  if (nusaSessionCheckTimerStarted) return;
+  nusaSessionCheckTimerStarted = true;
+  window.setInterval(checkActiveSessionAutomatically, 10000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkActiveSessionAutomatically();
+  });
+}
+startAutomaticSessionCheck();
 
   function isStaff(sess) {
     return !!(sess && (sess.role === "guru" || sess.role === "admin"));
