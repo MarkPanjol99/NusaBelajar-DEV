@@ -656,7 +656,7 @@ startAutomaticSessionCheck();
               <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Waktu</th>
               <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Siswa</th>
               <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Bahasa</th>
-              <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Materi</th>
+              <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Level</th>
               <th style="text-align:center;padding:10px;border-bottom:1px solid #e5e7eb;">Skor</th>
               <th style="text-align:center;padding:10px;border-bottom:1px solid #e5e7eb;">Bintang</th>
             </tr>
@@ -741,7 +741,7 @@ startAutomaticSessionCheck();
       <div class="td-panel-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
         <div>
           <h2>📚 Rekap Nilai Belajar Terpadu</h2>
-          <p>Nilai rinci lintas modul dari sheet NilaiBelajar DEV. Tidak dijumlahkan ulang ke rekap bintang.</p>
+          <p>Rekap per level dari sheet NilaiBelajar DEV. Tugas dalam level diringkas menjadi satu baris; tidak dijumlahkan ulang ke rekap bintang.</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <select id="filterLearningSiswa" class="form-input" style="width:auto;max-width:220px;padding:7px 12px;font-size:0.84rem;" aria-label="Filter siswa nilai belajar">
@@ -768,7 +768,7 @@ startAutomaticSessionCheck();
               <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Waktu</th>
               <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Siswa</th>
               <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Modul</th>
-              <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Materi</th>
+              <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Level</th>
               <th style="text-align:center;padding:10px;border-bottom:1px solid #e5e7eb;">Skor</th>
               <th style="text-align:center;padding:10px;border-bottom:1px solid #e5e7eb;">Persentase</th>
             </tr>
@@ -792,6 +792,246 @@ startAutomaticSessionCheck();
     return panel;
   }
 
+  // Ringkasan satu baris per siswa + modul + level. Sheet tetap menyimpan
+  // event mentah agar riwayat tugas tidak hilang; dashboard merangkum per level.
+  const LEARNING_LEVEL_META = {
+    membaca: {
+      az: { title: "Papan Huruf A–Z", total: 26 },
+      level1: { title: "Level 1: Huruf Vokal", total: 5 },
+      level2: { title: "Level 2: Suku Kata (KV)", total: 16 },
+      level3: { title: "Level 3: 2 Suku Kata Mudah", total: 8 },
+      level4: { title: "Level 4: 2 Suku Kata Variasi", total: 9 },
+      level5: { title: "Level 5: 3 Suku Kata", total: 8 },
+      level6: { title: "Level 6: Huruf Mati (KVK)", total: 8 },
+      level7: { title: "Level 7: Gabungan NG/NY/SY/KH", total: 8 },
+      level8: { title: "Level 8: Diftong AI/AU/OI", total: 8 },
+      level9: { title: "Level 9: Kalimat Pendek", total: 5 },
+      level10: { title: "Level 10: Cerita Mini", total: 4 }
+    },
+    menulis: {
+      pra: { title: "Pra-Menulis", total: 10 },
+      huruf_besar: { title: "Huruf Besar", total: 26 },
+      huruf_kecil: { title: "Huruf Kecil", total: 26 },
+      angka: { title: "Angka 0–9", total: 10 },
+      angka_10_20: { title: "Angka 10–20", total: 11 },
+      sukukata: { title: "Suku Kata", total: 70 },
+      kata: { title: "Kata Pendek", total: 30 },
+      kalimat: { title: "Kalimat Pendek", total: 25 },
+      ng_ny_mati: { title: "NG/NY & Huruf Mati", total: 20 },
+      tanda_baca: { title: "Tanda Baca & Kapital", total: 15 },
+      dikte: { title: "Mode Dikte Bebas", total: 15 }
+    },
+    berhitung: {
+      angka: { title: "Papan Angka 0–20", total: 21 },
+      level1: { title: "Level 1: Hitung Benda 1–10", total: 15 },
+      level2: { title: "Level 2: Hitung Benda 11–20", total: 15 },
+      level3: { title: "Level 3: Urutan & Angka Hilang", total: 15 },
+      level4: { title: "Level 4: Bandingkan Jumlah", total: 15 },
+      level5: { title: "Level 5: Penjumlahan ≤ 10", total: 20 },
+      level6: { title: "Level 6: Pengurangan ≤ 10", total: 20 },
+      level7: { title: "Level 7: Penjumlahan 11–20", total: 20 },
+      level8: { title: "Level 8: Pengurangan 11–20", total: 20 },
+      level9: { title: "Level 9: Pola & Nilai Tempat", total: 15 },
+      level10: { title: "Level 10: Campuran & Soal Cerita", total: 20 }
+    },
+    menggambar: {
+      dasar: { title: "Garis & Bentuk Dasar", total: 7 },
+      level1: { title: "Level 1 · Alam & Langit", total: 4 },
+      level2: { title: "Level 2 · Buah & Camilan", total: 3 },
+      level3: { title: "Level 3 · Tumbuhan", total: 3 },
+      level4: { title: "Level 4 · Benda Rumah", total: 3 },
+      level5: { title: "Level 5 · Kendaraan", total: 3 },
+      level6: { title: "Level 6 · Hewan Air", total: 2 },
+      level7: { title: "Level 7 · Hewan Darat", total: 2 },
+      level8: { title: "Level 8 · Hewan Udara", total: 2 },
+      level9: { title: "Level 9 · Karakter", total: 2 },
+      level10: { title: "Level 10 · Kreasi Bebas", total: 3 }
+    },
+    mewarnai: {
+      level1: { title: "Level 1: Mudah Banget", total: 12 },
+      level2: { title: "Level 2: Hewan & Alam Ceria", total: 12 },
+      level3: { title: "Level 3: Kendaraan Seru", total: 12 },
+      level4: { title: "Level 4: Kreasi Lengkap", total: 12 },
+      level5: { title: "Level 5: Profesi & Karakter", total: 4 },
+      level6: { title: "Level 6: Dinosaurus & Fantasi", total: 4 },
+      level7: { title: "Level 7: Makanan & Jajanan", total: 4 },
+      level8: { title: "Level 8: Islami & Hari Besar", total: 4 }
+    },
+    mengaji: {
+      hijaiyah: { title: "Papan Hijaiyah", total: 29 },
+      level1: { title: "Level 1: Harakat Fathah", total: 10 },
+      level2: { title: "Level 2: Kasrah & Dhammah", total: 10 },
+      level3: { title: "Level 3: Harakat Tanwin", total: 8 },
+      level4: { title: "Level 4: Huruf Sambung", total: 6 },
+      level5: { title: "Level 5: Tanda Sukun", total: 6 },
+      level6: { title: "Level 6: Tanda Tasydid", total: 5 },
+      level7: { title: "Level 7: Mad Thabi'i", total: 5 },
+      level8: { title: "Level 8: Frasa Pendek", total: 6 },
+      level9: { title: "Level 9: Doa Harian", total: 23 },
+      level10: { title: "Level 10: Surat Pendek", total: 38 }
+    },
+    logika: {
+      dasar: { title: "Dasar: Pasangan Mini", total: 3 },
+      level1: { title: "Level 1: Cari yang Berbeda", total: 10 },
+      level2: { title: "Level 2: Cocokkan Bayangan", total: 10 },
+      level3: { title: "Level 3: Lanjutkan Pola", total: 10 },
+      level4: { title: "Level 4: Ukuran & Berat", total: 10 },
+      level5: { title: "Level 5: Kelompok Benda", total: 10 },
+      level6: { title: "Level 6: Pasangan Benda", total: 10 },
+      level7: { title: "Level 7: Posisi & Arah", total: 10 },
+      level8: { title: "Level 8: Ingat Gambar (4x2)", total: 4 },
+      level9: { title: "Level 9: Sebab & Akibat", total: 10 },
+      level10: { title: "Level 10: Tantangan Akhir", total: 10 }
+    }
+  };
+
+  function learningLevelInfo(row) {
+    const modul = String(row.modul || "").toLowerCase();
+    const modulId = String(row.modulId || "").trim().toLowerCase();
+    const title = String(row.judulModul || "").trim();
+    if (modul === "bahasa") {
+      // Hasil 4 Bahasa sudah berupa nilai materi/level tersendiri.
+      return { standalone: true, key: String(row.resultId || modulId || title), levelId: modulId, title: title || modulId, meta: null, assessment: true, batch: false };
+    }
+
+    const moduleMeta = LEARNING_LEVEL_META[modul] || {};
+    let levelId = "";
+    if (modul === "mewarnai") {
+      const match = modulId.match(/^l(\d+)_/i);
+      if (match) levelId = "level" + match[1];
+    }
+    if (!levelId) {
+      const keys = Object.keys(moduleMeta).sort((a, b) => b.length - a.length);
+      levelId = keys.find((key) => modulId === key || modulId.startsWith(key + "-")) || "";
+    }
+
+    // Fallback parsing for historical rows whose modulId does not contain a level prefix.
+    if (!levelId && modul === "menulis") {
+      const match = title.match(/^Tugas menulis selesai:\s*(.*?)\s+[—–-]\s+.+$/i);
+      if (match) {
+        const clean = match[1].trim().toLowerCase();
+        levelId = Object.keys(moduleMeta).find((key) => moduleMeta[key].title.toLowerCase() === clean) || "";
+      }
+    }
+    if (!levelId) {
+      return { standalone: true, key: String(row.resultId || modulId || title), levelId: modulId, title: title || modulId || "Level tidak diketahui", meta: null, assessment: true, batch: false };
+    }
+
+    const meta = moduleMeta[levelId] || null;
+    const isQuizBatch = /-kuis-\d+$/i.test(modulId) || /[—–-]\s*Kuis\s+\d+\s*\(/i.test(title);
+    const isLevelAssessment = !isQuizBatch && modulId === levelId && /level selesai/i.test(title);
+    let displayTitle = meta ? meta.title : title;
+    if (!meta && modul === "menggambar") {
+      const m = title.match(/—\s*([^—]+)$/);
+      if (m) displayTitle = m[1].trim();
+    }
+    return {
+      standalone: false,
+      key: modul + "|" + String(row.userId || "") + "|" + levelId,
+      levelId: levelId,
+      title: displayTitle || title || levelId,
+      meta: meta,
+      assessment: isQuizBatch || isLevelAssessment,
+      batch: isQuizBatch,
+      levelAssessment: isLevelAssessment,
+      row: row
+    };
+  }
+
+  function aggregateLearningResultsByLevel(rows) {
+    const groups = new Map();
+    const standalone = [];
+    (Array.isArray(rows) ? rows : []).forEach((row) => {
+      const info = learningLevelInfo(row);
+      const modul = String(row.modul || "").toLowerCase();
+      const ts = Number(row.ts) || 0;
+      if (info.standalone) {
+        standalone.push(Object.assign({}, row, { _tsSort: ts }));
+        return;
+      }
+      let group = groups.get(info.key);
+      if (!group) {
+        group = {
+          key: info.key,
+          modul: modul,
+          userId: String(row.userId || ""),
+          nama: String(row.nama || "Siswa"),
+          guruId: String(row.guruId || ""),
+          levelId: info.levelId,
+          judulModul: info.title,
+          meta: info.meta,
+          ts: ts,
+          waktu: String(row.waktu || ""),
+          taskRows: new Map(),
+          quizRows: new Map(),
+          levelAssessment: null
+        };
+        groups.set(info.key, group);
+      }
+      if (ts >= group.ts) {
+        group.ts = ts;
+        group.waktu = String(row.waktu || "");
+        group.nama = String(row.nama || group.nama);
+      }
+      if (info.levelAssessment) {
+        if (!group.levelAssessment || ts >= (Number(group.levelAssessment.ts) || 0)) group.levelAssessment = row;
+      } else if (info.batch) {
+        const batchKey = String(row.modulId || row.resultId || ts);
+        const current = group.quizRows.get(batchKey);
+        if (!current || ts >= (Number(current.ts) || 0)) group.quizRows.set(batchKey, row);
+      } else {
+        // Same activity can be submitted more than once; count it only once per level.
+        const taskKey = String(row.modulId || row.resultId || ts);
+        const current = group.taskRows.get(taskKey);
+        if (!current || ts >= (Number(current.ts) || 0)) group.taskRows.set(taskKey, row);
+      }
+    });
+
+    const result = standalone.slice();
+    groups.forEach((group) => {
+      let skor = 0;
+      let total = 0;
+      let kind = "aktivitas";
+      if (group.levelAssessment) {
+        skor = Number(group.levelAssessment.skorBenar) || 0;
+        total = Number(group.levelAssessment.totalSoal) || 0;
+        group.ts = Number(group.levelAssessment.ts) || group.ts;
+        group.waktu = String(group.levelAssessment.waktu || group.waktu);
+        kind = "penilaian-level";
+      } else if (group.quizRows.size) {
+        group.quizRows.forEach((r) => {
+          skor += Number(r.skorBenar) || 0;
+          total += Number(r.totalSoal) || 0;
+        });
+        kind = "kuis-level";
+      } else {
+        skor = group.taskRows.size;
+        total = Number(group.meta && group.meta.total) || group.taskRows.size;
+        if (total > 0) skor = Math.min(skor, total);
+        kind = "progres-level";
+      }
+      const pct = total > 0 ? Math.round((skor / total) * 10000) / 100 : 0;
+      result.push({
+        resultId: "level_" + group.key,
+        ts: group.ts,
+        waktu: group.waktu,
+        userId: group.userId,
+        nama: group.nama,
+        guruId: group.guruId,
+        modul: group.modul,
+        modulId: group.levelId,
+        judulModul: group.judulModul,
+        skorBenar: skor,
+        totalSoal: total,
+        persentase: pct,
+        _tsSort: group.ts,
+        _summaryKind: kind
+      });
+    });
+    result.sort((a, b) => (Number(b._tsSort || b.ts) || 0) - (Number(a._tsSort || a.ts) || 0));
+    return result;
+  }
+
   function drawLearningResults() {
     const body = document.getElementById("learningResultsBody");
     const status = document.getElementById("learningResultsStatus");
@@ -804,9 +1044,10 @@ startAutomaticSessionCheck();
       if (filterModul && String(r.modul || "").toLowerCase() !== filterModul) return false;
       return true;
     });
+    const summarized = aggregateLearningResultsByLevel(filtered);
 
-    status.textContent = `Total ${filtered.length} hasil nilai`;
-    if (!filtered.length) {
+    status.textContent = `Total ${summarized.length} rekap level`;
+    if (!summarized.length) {
       body.innerHTML = `<tr><td colspan="6" style="padding:14px;text-align:center;color:#64748b;">Belum ada nilai untuk filter ini.</td></tr>`;
       return;
     }
@@ -822,7 +1063,7 @@ startAutomaticSessionCheck();
       logika: "Logika"
     };
 
-    body.innerHTML = filtered.slice(0, 1000).map((r) => {
+    body.innerHTML = summarized.slice(0, 1000).map((r) => {
       const ts = Number(r.ts) || 0;
       const waktu = ts ? formatLogTime(ts) : String(r.waktu || "—");
       const benar = Number(r.skorBenar) || 0;
