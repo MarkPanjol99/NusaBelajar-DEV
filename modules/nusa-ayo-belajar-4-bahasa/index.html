@@ -460,14 +460,18 @@
     setTimeout(() => { el.style.display = 'none'; }, 2200);
   }
 
-  async function kirimKeServerGAS(action, payload) {
+  async function kirimKeServerGAS(action, payload = {}) {
     const apiUrl = getGasApiUrl();
-    if (!apiUrl || !apiUrl.startsWith('http')) return null;
+    if (!apiUrl || !/^https?:\/\//i.test(apiUrl)) return null;
+    const body = Object.assign({ action }, payload || {});
+    if (window.nusaAttachSessionPayload) {
+      Object.assign(body, window.nusaAttachSessionPayload(body));
+    }
     try {
       const resp = await fetch(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, payload })
+        body: JSON.stringify(body)
       });
       return await resp.json();
     } catch (err) {
@@ -476,30 +480,47 @@
   }
 
   async function sinkronkanDariServer(tampilNotif = false, callback = null) {
+    // Cache nilai per materi tetap lokal; backend hanya menyediakan progres bintang agregat.
     const lokal = localStorage.getItem('cache_3bahasa_server');
     if (lokal) {
-      try { DB_CACHE = JSON.parse(lokal); } catch (e) {}
+      try {
+        const parsed = JSON.parse(lokal);
+        if (parsed && typeof parsed === 'object') {
+          DB_CACHE = {
+            siswa: Array.isArray(parsed.siswa) ? parsed.siswa : [],
+            guru: Array.isArray(parsed.guru) ? parsed.guru : [],
+            bintang: parsed.bintang && typeof parsed.bintang === 'object' ? parsed.bintang : {},
+            logs: Array.isArray(parsed.logs) ? parsed.logs : []
+          };
+        }
+      } catch (e) {}
     }
+
     const apiUrl = getGasApiUrl();
-    if (!apiUrl || !apiUrl.startsWith('http')) {
+    let hubSession = null;
+    try { hubSession = JSON.parse(localStorage.getItem('nusa_session_v1') || 'null'); } catch (e) {}
+    if (!apiUrl || !/^https?:\/\//i.test(apiUrl) || !hubSession || !hubSession.id || !hubSession.sessionToken) {
       if (callback) callback();
       return;
     }
-    if (tampilNotif) tampilkanToast("☁️ Menyegarkan data dari server...");
+
+    if (tampilNotif) tampilkanToast("☁️ Memeriksa progres akun...");
     try {
-      const resp = await fetch(`${apiUrl}?action=getData`);
-      const json = await resp.json();
-      if (json && json.ok && json.data) {
-        DB_CACHE = json.data;
-        localStorage.setItem('cache_3bahasa_server', JSON.stringify(DB_CACHE));
-        if (currentUser) {
-          if (kidTabAktif === 'map') renderPetaModul();
-          else updateRingkasanPortalAnak();
-        }
-        if (tampilNotif) tampilkanToast("✅ Data terbaru berhasil dimuat!");
+      const json = await kirimKeServerGAS('get_progress', { userId: hubSession.id });
+      if (json && window.nusaCheckApiResponse) window.nusaCheckApiResponse(json);
+      if (json && json.ok && json.stars && typeof json.stars === 'object') {
+        // Simpan hanya progres agregat di sesi Hub. Jangan timpa bintang per materi di cache lokal.
+        const latest = Object.assign({}, hubSession);
+        latest.stars = Object.assign({}, latest.stars || {}, json.stars);
+        if (Array.isArray(json.aksesModul)) latest.aksesModul = json.aksesModul;
+        if (json.aktifSampai !== undefined) latest.aktifSampai = json.aktifSampai;
+        localStorage.setItem('nusa_session_v1', JSON.stringify(latest));
+        if (tampilNotif) tampilkanToast("✅ Progres akun berhasil diperiksa.");
+      } else if (tampilNotif) {
+        tampilkanToast("⚠️ Progres server belum dapat dimuat; cache lokal tetap tersedia.");
       }
     } catch (e) {
-      if (tampilNotif) tampilkanToast("⚠️ Mode lokal aktif");
+      if (tampilNotif) tampilkanToast("⚠️ Mode lokal aktif; cache nilai tidak dihapus.");
     }
     if (callback) callback();
   }
@@ -575,14 +596,10 @@
   }
 
   async function prefetchAudio(teks) {
+    // Backend DEV saat ini belum menyediakan action getAudio.
+    // Audio tetap menggunakan cache lokal bila tersedia dan fallback suara browser.
     const bersih = bersihkanTeksUntukSuara(teks);
-    const apiUrl = getGasApiUrl();
-    if (!bersih || AUDIO_CACHE[bersih] || !apiUrl || !apiUrl.startsWith('http')) return;
-    try {
-      const resp = await fetch(`${apiUrl}?action=getAudio&teks=${encodeURIComponent(bersih)}`);
-      const json = await resp.json();
-      if (json && json.audio) AUDIO_CACHE[bersih] = json.audio;
-    } catch (e) {}
+    return bersih && AUDIO_CACHE[bersih] ? AUDIO_CACHE[bersih] : null;
   }
 
   function hentikanSemuaSuara() {
@@ -620,22 +637,7 @@
       activeAudioPlayer.play().catch(() => ucapkanFallbackBrowser(teksLuwes, token, onSelesai));
       return;
     }
-    const apiUrl = getGasApiUrl();
-    if (apiUrl && apiUrl.startsWith('http')) {
-      try {
-        const resp = await fetch(`${apiUrl}?action=getAudio&teks=${encodeURIComponent(teksLuwes)}`);
-        const json = await resp.json();
-        if (token !== suaraToken) return;
-        if (json && json.audio) {
-          AUDIO_CACHE[teksLuwes] = json.audio;
-          activeAudioPlayer.src = json.audio;
-          activeAudioPlayer.onended = () => { if (token === suaraToken && onSelesai) onSelesai(); };
-          activeAudioPlayer.onerror = () => ucapkanFallbackBrowser(teksLuwes, token, onSelesai);
-          activeAudioPlayer.play().catch(() => ucapkanFallbackBrowser(teksLuwes, token, onSelesai));
-          return;
-        }
-      } catch (e) {}
-    }
+    // Backend DEV saat ini belum memiliki action getAudio; gunakan suara browser.
     ucapkanFallbackBrowser(teksLuwes, token, onSelesai);
   }
 
@@ -917,33 +919,48 @@
   }
 
   async function simpanHasilKeServer(modul, skorBenar, totalSoal, bintang) {
-    if (!currentUser) return;
+    if (!currentUser || !modul) return;
     const keyBintang = `${currentUser.id}_${modul.id}`;
     const lama = parseInt(DB_CACHE.bintang[keyBintang] || '0', 10);
     if (bintang > lama) DB_CACHE.bintang[keyBintang] = bintang;
-    const labelBahasa = { indo: '🇮🇩 B. Indonesia', inggris: '🇬🇧 B. Inggris', jawa: '🏛️ B. Jawa', arab: '🌙 B. Arab' };
+
+    const labelBahasa = {
+      indo: '🇮🇩 B. Indonesia',
+      inggris: '🇬🇧 B. Inggris',
+      jawa: '🏛️ B. Jawa',
+      arab: '🌙 B. Arab'
+    };
+    const bahasa = labelBahasa[kategoriAktif] || kategoriAktif;
     const waktuFormat = new Date().toLocaleDateString('id-ID', {
       day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
     });
-    const payload = {
-      waktu: waktuFormat, siswaId: currentUser.id, namaSiswa: currentUser.nama,
-      bahasa: labelBahasa[kategoriAktif] || kategoriAktif, kodeBahasa: kategoriAktif,
-      modulId: modul.id, judulModul: modul.judul, skor: `${skorBenar} / ${totalSoal}`, bintang
+    const catatanNilai = `${bahasa} — ${modul.judul}: nilai ${skorBenar}/${totalSoal}, ${bintang} bintang`;
+    const payloadLokal = {
+      waktu: waktuFormat,
+      siswaId: currentUser.id,
+      namaSiswa: currentUser.nama,
+      bahasa,
+      kodeBahasa: kategoriAktif,
+      modulId: modul.id,
+      judulModul: modul.judul,
+      skor: `${skorBenar} / ${totalSoal}`,
+      bintang
     };
-    DB_CACHE.logs.unshift({ idLog: 'log_' + Date.now(), ...payload });
+
+    // Nilai rinci per materi dipertahankan di perangkat; backend saat ini tidak punya action simpanHasil.
+    DB_CACHE.logs.unshift({ idLog: 'log_' + Date.now(), ...payloadLokal });
+    if (DB_CACHE.logs.length > 250) DB_CACHE.logs = DB_CACHE.logs.slice(0, 250);
     localStorage.setItem('cache_3bahasa_server', JSON.stringify(DB_CACHE));
+
+    const semua = [...BANK_INDO, ...BANK_INGGRIS, ...BANK_JAWA, ...BANK_ARAB];
+    const totalBintangBahasa = semua.reduce((sum, m) => sum + getBintangAktif(m.id), 0);
+
+    // progress_sync.js mengirim progres agregat ke save_progress dan detail nilai ke save_log.
     if (window.syncNusaStar) {
-      const semua = [...BANK_INDO, ...BANK_INGGRIS, ...BANK_JAWA, ...BANK_ARAB];
-      const totalBintangBahasa = semua.reduce((sum, m) => sum + getBintangAktif(m.id), 0);
-      window.syncNusaStar('bahasa', totalBintangBahasa, `${labelBahasa[kategoriAktif] || kategoriAktif} — ${modul.judul}`);
-    }
-    tampilkanToast("☁️ Menyimpan nilai & riwayat...");
-    const res = await kirimKeServerGAS('simpanHasil', payload);
-    if (res && res.ok && res.data) {
-      DB_CACHE.bintang = res.data.bintang;
-      DB_CACHE.logs = res.data.logs;
-      localStorage.setItem('cache_3bahasa_server', JSON.stringify(DB_CACHE));
-      tampilkanToast("✅ Nilai & riwayat tersimpan!");
+      window.syncNusaStar('bahasa', totalBintangBahasa, catatanNilai);
+      tampilkanToast("⭐ Progres bintang dikirim ke server; nilai rinci disimpan di perangkat ini.");
+    } else {
+      tampilkanToast("💾 Nilai tersimpan di perangkat ini; sinkronisasi server belum tersedia.");
     }
   }
 
