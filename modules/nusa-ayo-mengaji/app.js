@@ -295,6 +295,7 @@ const state = {
 };
 
 const murotalAudio = new Audio();
+let quizAutoAdvanceTimer = null;
 
 const els = {
   bgmHome: document.getElementById("bgmHome"),
@@ -837,6 +838,8 @@ function saveRoute(screenName, levelKey = "") {
 }
 
 function showScreen(screenName, title = "NUSA Ayo Mengaji") {
+  clearTimeout(quizAutoAdvanceTimer);
+  quizAutoAdvanceTimer = null;
   if (screenName === "home") { screenName = "menu"; title = "NUSA Ayo Mengaji"; }
   stopAllAudio();
   state.screen = screenName;
@@ -930,6 +933,8 @@ async function openLevel(levelKey, opts = {}) {
 }
 
 function setMode(mode) {
+  clearTimeout(quizAutoAdvanceTimer);
+  quizAutoAdvanceTimer = null;
   stopAllAudio();
   state.mode = mode;
   els.tabLearn.classList.toggle("active", mode === "learn");
@@ -1281,6 +1286,8 @@ function registerMengajiQuizAnswer(levelKey, isCorrect) {
 }
 
 function renderQuiz() {
+  clearTimeout(quizAutoAdvanceTimer);
+  quizAutoAdvanceTimer = null;
   const key = state.currentLevel;
   const pool = getQuizPool(key);
   if (!pool.length) {
@@ -1343,7 +1350,17 @@ function renderQuiz() {
         const rightBtn = optButtons.find((b) => b.dataset.opt === correct.answer);
         if (rightBtn) rightBtn.classList.add("correct");
       }
-      document.getElementById("btnNextQ").classList.remove("hidden");
+      const nextBtn = document.getElementById("btnNextQ");
+      nextBtn.classList.remove("hidden");
+      nextBtn.disabled = true;
+      nextBtn.textContent = "Soal berikutnya otomatis…";
+      clearTimeout(quizAutoAdvanceTimer);
+      quizAutoAdvanceTimer = setTimeout(() => {
+        quizAutoAdvanceTimer = null;
+        if (state.screen !== "level" || state.mode !== "quiz" || !state.quizLocked) return;
+        stopAllAudio();
+        renderQuiz();
+      }, 2100);
     });
   });
 
