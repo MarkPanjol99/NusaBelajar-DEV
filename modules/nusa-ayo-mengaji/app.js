@@ -243,8 +243,10 @@ function markItemDone(key, itemId, addLevelStars = 0) {
   const lv = prog.levels[key];
   if (!Array.isArray(lv.done)) lv.done = [];
   const idStr = String(itemId);
+  let newlyAdded = false;
   if (idStr !== "" && !lv.done.includes(idStr)) {
     lv.done.push(idStr);
+    newlyAdded = true;
   }
   if (addLevelStars > 0) {
     lv.stars = (Number(lv.stars) || 0) + addLevelStars;
@@ -252,6 +254,17 @@ function markItemDone(key, itemId, addLevelStars = 0) {
   prog.lastLevel = key;
   prog.lastTs = Date.now();
   saveProgressData(prog);
+  const reportKey = `${key}:${idStr}`;
+  if (idStr !== "" && state.mode !== "quiz" && !reportedLearningItemResults.has(reportKey) && typeof window.nusaSaveLearningResult === "function") {
+    reportedLearningItemResults.add(reportKey);
+    window.nusaSaveLearningResult({
+      modul: "mengaji",
+      modulId: `${key}-${idStr}`,
+      judulModul: `Materi mengaji selesai: ${LEVEL_META[key].title}`,
+      skorBenar: 1,
+      totalSoal: 1
+    });
+  }
 }
 
 function escapeHtml(str) {
@@ -275,7 +288,10 @@ const state = {
   stars: Number(localStorage.getItem("nusa_ayo_mengaji_stars") || 0),
   sfxEnabled: localStorage.getItem("nusa_ayo_mengaji_sfx") !== "off",
   musicEnabled: localStorage.getItem("nusa_ayo_mengaji_music") !== "off",
-  quizLocked: false
+  quizLocked: false,
+  quizBatchCorrect: 0,
+  quizBatchAnswered: 0,
+  quizBatchNumber: 1
 };
 
 const murotalAudio = new Audio();
@@ -809,6 +825,7 @@ function renderLevelPills(activeKey) {
 
 // --- Navigasi Layar ---
 const ROUTE_KEY = "nusa_mengaji_route_v1";
+const reportedLearningItemResults = new Set();
 function saveRoute(screenName, levelKey = "") {
   try {
     sessionStorage.setItem(ROUTE_KEY, JSON.stringify({ view: screenName, level: levelKey }));
@@ -890,7 +907,12 @@ async function loadLevelData(levelKey) {
 }
 
 async function openLevel(levelKey, opts = {}) {
+  if (!LEVEL_META[levelKey]) return;
+  if (state.currentLevel && state.quizBatchAnswered > 0) saveMengajiQuizBatch(state.currentLevel);
   state.currentLevel = levelKey;
+  state.quizBatchCorrect = 0;
+  state.quizBatchAnswered = 0;
+  state.quizBatchNumber = 1;
   const prog = loadProgressData();
   state.itemIndex = opts.resumeIndex && prog.lastLevel === levelKey ? prog.lastIndex : 0;
   showScreen("level", LEVEL_META[levelKey].title);
@@ -1233,6 +1255,31 @@ function getQuizPool(key) {
   }));
 }
 
+function saveMengajiQuizBatch(levelKey) {
+  const total = state.quizBatchAnswered;
+  if (!total) return;
+  const batchNumber = state.quizBatchNumber;
+  const correct = state.quizBatchCorrect;
+  if (typeof window.nusaSaveLearningResult === "function") {
+    window.nusaSaveLearningResult({
+      modul: "mengaji",
+      modulId: `${levelKey}-kuis-${batchNumber}`,
+      judulModul: `${LEVEL_META[levelKey] ? LEVEL_META[levelKey].title : levelKey} — Kuis ${batchNumber} (${total} soal)`,
+      skorBenar: correct,
+      totalSoal: total
+    });
+  }
+  state.quizBatchNumber += 1;
+  state.quizBatchCorrect = 0;
+  state.quizBatchAnswered = 0;
+}
+
+function registerMengajiQuizAnswer(levelKey, isCorrect) {
+  state.quizBatchAnswered += 1;
+  if (isCorrect) state.quizBatchCorrect += 1;
+  if (state.quizBatchAnswered >= 10) saveMengajiQuizBatch(levelKey);
+}
+
 function renderQuiz() {
   const key = state.currentLevel;
   const pool = getQuizPool(key);
@@ -1281,6 +1328,7 @@ function renderQuiz() {
       if (window.hentikanSuaraNusa) window.hentikanSuaraNusa();
       state.quizLocked = true;
       const chosen = btn.dataset.opt;
+      registerMengajiQuizAnswer(key, chosen === correct.answer);
       if (chosen === correct.answer) {
         btn.classList.add("correct");
         addStar(1, "MasyaAllah, Benar! +1 Bintang ⭐", {
