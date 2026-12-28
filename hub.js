@@ -717,6 +717,164 @@ startAutomaticSessionCheck();
     }).join("");
   }
 
+
+  let cachedLearningResults = [];
+
+  function ensureLearningResultsPanel() {
+    const logList = document.getElementById("activityLogList");
+    const logPanel = logList?.closest(".td-panel");
+    if (!logPanel || !logPanel.parentNode) return null;
+
+    let panel = document.getElementById("learningResultsPanel");
+    if (panel) return panel;
+
+    panel = document.createElement("section");
+    panel.id = "learningResultsPanel";
+    panel.className = "td-panel";
+    panel.innerHTML = `
+      <div class="td-panel-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <h2>📚 Rekap Nilai Belajar Terpadu</h2>
+          <p>Nilai rinci lintas modul dari sheet NilaiBelajar DEV. Tidak dijumlahkan ulang ke rekap bintang.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <select id="filterLearningSiswa" class="form-input" style="width:auto;max-width:220px;padding:7px 12px;font-size:0.84rem;" aria-label="Filter siswa nilai belajar">
+            <option value="">Semua Siswa</option>
+          </select>
+          <select id="filterLearningModul" class="form-input" style="width:auto;max-width:220px;padding:7px 12px;font-size:0.84rem;" aria-label="Filter modul nilai belajar">
+            <option value="">Semua Modul</option>
+            <option value="membaca">Membaca</option>
+            <option value="menulis">Menulis</option>
+            <option value="berhitung">Berhitung</option>
+            <option value="menggambar">Menggambar</option>
+            <option value="mewarnai">Mewarnai</option>
+            <option value="mengaji">Mengaji</option>
+            <option value="bahasa">Bahasa</option>
+            <option value="logika">Logika</option>
+          </select>
+        </div>
+      </div>
+      <div id="learningResultsStatus" class="rekap-empty">Menyiapkan rekap nilai terpadu...</div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;min-width:760px;font-size:0.9rem;">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Waktu</th>
+              <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Siswa</th>
+              <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Modul</th>
+              <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Materi</th>
+              <th style="text-align:center;padding:10px;border-bottom:1px solid #e5e7eb;">Skor</th>
+              <th style="text-align:center;padding:10px;border-bottom:1px solid #e5e7eb;">Persentase</th>
+            </tr>
+          </thead>
+          <tbody id="learningResultsBody">
+            <tr><td colspan="6" style="padding:14px;text-align:center;">Memuat nilai...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+    logPanel.parentNode.insertBefore(panel, logPanel);
+
+    panel.querySelector("#filterLearningSiswa")?.addEventListener("change", drawLearningResults);
+    panel.querySelector("#filterLearningModul")?.addEventListener("change", drawLearningResults);
+    return panel;
+  }
+
+  function drawLearningResults() {
+    const body = document.getElementById("learningResultsBody");
+    const status = document.getElementById("learningResultsStatus");
+    const filterSiswa = document.getElementById("filterLearningSiswa")?.value || "";
+    const filterModul = document.getElementById("filterLearningModul")?.value || "";
+    if (!body || !status) return;
+
+    const filtered = cachedLearningResults.filter((r) => {
+      if (filterSiswa && String(r.userId || "") !== filterSiswa) return false;
+      if (filterModul && String(r.modul || "").toLowerCase() !== filterModul) return false;
+      return true;
+    });
+
+    status.textContent = `Total ${filtered.length} hasil nilai`;
+    if (!filtered.length) {
+      body.innerHTML = `<tr><td colspan="6" style="padding:14px;text-align:center;color:#64748b;">Belum ada nilai untuk filter ini.</td></tr>`;
+      return;
+    }
+
+    const moduleLabels = {
+      membaca: "Membaca",
+      menulis: "Menulis",
+      berhitung: "Berhitung",
+      menggambar: "Menggambar",
+      mewarnai: "Mewarnai",
+      mengaji: "Mengaji",
+      bahasa: "Bahasa",
+      logika: "Logika"
+    };
+
+    body.innerHTML = filtered.slice(0, 1000).map((r) => {
+      const ts = Number(r.ts) || 0;
+      const waktu = ts ? formatLogTime(ts) : String(r.waktu || "—");
+      const benar = Number(r.skorBenar) || 0;
+      const total = Number(r.totalSoal) || 0;
+      const pctRaw = Number(r.persentase);
+      const pct = Number.isFinite(pctRaw) ? pctRaw : (total > 0 ? (benar / total) * 100 : 0);
+      return `
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #e5e7eb;white-space:nowrap;">${escapeHTML(waktu)}</td>
+          <td style="padding:10px;border-bottom:1px solid #e5e7eb;">${escapeHTML(r.nama || "Siswa")}</td>
+          <td style="padding:10px;border-bottom:1px solid #e5e7eb;">${escapeHTML(moduleLabels[String(r.modul || "").toLowerCase()] || r.modul || "—")}</td>
+          <td style="padding:10px;border-bottom:1px solid #e5e7eb;">${escapeHTML(r.judulModul || r.modulId || "—")}</td>
+          <td style="padding:10px;border-bottom:1px solid #e5e7eb;text-align:center;font-weight:700;">${benar} / ${total}</td>
+          <td style="padding:10px;border-bottom:1px solid #e5e7eb;text-align:center;font-weight:700;">${pct.toLocaleString("id-ID", { maximumFractionDigits: 2 })}%</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  async function renderLearningResults() {
+    const panel = ensureLearningResultsPanel();
+    if (!panel) return;
+
+    const status = document.getElementById("learningResultsStatus");
+    const body = document.getElementById("learningResultsBody");
+    const studentSelect = document.getElementById("filterLearningSiswa");
+    const sess = loadSession();
+    if (!status || !body || !isStaff(sess)) return;
+
+    if (studentSelect) {
+      const previous = studentSelect.value;
+      studentSelect.innerHTML = `<option value="">Semua Siswa</option>` + cachedRekap.map(
+        (s) => `<option value="${escapeHTML(s.id)}">${escapeHTML(s.nama || s.id)}</option>`
+      ).join("");
+      if (previous && cachedRekap.some((s) => String(s.id) === previous)) studentSelect.value = previous;
+    }
+
+    if (!IS_ONLINE) {
+      cachedLearningResults = [];
+      status.textContent = "Rekap nilai terpadu memerlukan koneksi ke server DEV.";
+      body.innerHTML = "";
+      return;
+    }
+
+    status.textContent = "Memuat nilai dari server DEV...";
+    body.innerHTML = `<tr><td colspan="6" style="padding:14px;text-align:center;">Memuat nilai...</td></tr>`;
+
+    try {
+      const res = await apiCall({ action: "list_learning_results", actorId: sess.id });
+      if (!res || !res.ok || !Array.isArray(res.results)) {
+        cachedLearningResults = [];
+        status.textContent = String(res?.error || "Server tidak mengembalikan data nilai terpadu yang valid.");
+        body.innerHTML = "";
+        return;
+      }
+      cachedLearningResults = res.results;
+      drawLearningResults();
+    } catch (err) {
+      cachedLearningResults = [];
+      status.textContent = "Gagal memuat nilai terpadu dari server DEV: " + String(err?.message || err);
+      body.innerHTML = "";
+    }
+  }
+
   async function renderBahasa4Results() {
     const panel = ensureBahasa4ResultsPanel();
     if (!panel) return;
@@ -826,6 +984,7 @@ startAutomaticSessionCheck();
     cachedRekap = rekap;
     populateGuruSelects(teachers);
     renderBahasa4Results();
+    renderLearningResults();
 
     const totalStudents = rekap.length;
     const totalStarsAll = rekap.reduce((a, r) => a + (Number(r.total) || 0), 0);
