@@ -1044,6 +1044,15 @@
     state.stars += 1;
     if (!state.completed.includes(key)) state.completed.push(key);
     saveState(`Menggambar "${item.name}" (${lvShort})`);
+    if (typeof window.nusaSaveLearningResult === "function") {
+      window.nusaSaveLearningResult({
+        modul: "menggambar",
+        modulId: `${state.levelId}-${item.id}`,
+        judulModul: `Tugas menggambar selesai: ${item.name} — ${lvShort}`,
+        skorBenar: 1,
+        totalSoal: 1
+      });
+    }
     playFanfare();
     launchConfetti();
     showToast('Hebat! Kamu dapat 1 bintang ⭐');
