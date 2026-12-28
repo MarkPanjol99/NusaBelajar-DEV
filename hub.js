@@ -616,108 +616,6 @@ startAutomaticSessionCheck();
     else if (teachers.length === 1) addSel.value = teachers[0].id;
   }
 
-  let cachedBahasa4Results = [];
-
-  function ensureBahasa4ResultsPanel() {
-    const logList = document.getElementById("activityLogList");
-    const logPanel = logList?.closest(".td-panel");
-    if (!logPanel || !logPanel.parentNode) return null;
-
-    let panel = document.getElementById("bahasa4ResultsPanel");
-    if (panel) return panel;
-
-    panel = document.createElement("section");
-    panel.id = "bahasa4ResultsPanel";
-    panel.className = "td-panel";
-    panel.innerHTML = `
-      <div class="td-panel-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-        <div>
-          <h2>🌍 Rekap Nilai Rinci — 4 Bahasa</h2>
-          <p>Nilai materi dari sheet Bahasa4Nilai DEV. Data diambil dari server sesuai hak akses akun.</p>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <select id="filterB4Siswa" class="form-input" style="width:auto;max-width:220px;padding:7px 12px;font-size:0.84rem;" aria-label="Filter siswa nilai 4 Bahasa">
-            <option value="">Semua Siswa</option>
-          </select>
-          <select id="filterB4Bahasa" class="form-input" style="width:auto;padding:7px 12px;font-size:0.84rem;" aria-label="Filter bahasa">
-            <option value="">Semua Bahasa</option>
-            <option value="indo">Bahasa Indonesia</option>
-            <option value="inggris">English</option>
-            <option value="jawa">Basa Jawa</option>
-            <option value="arab">Bahasa Arab</option>
-          </select>
-        </div>
-      </div>
-      <div id="bahasa4ResultsStatus" class="rekap-empty">Menyiapkan rekap nilai...</div>
-      <div style="overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;min-width:720px;font-size:0.9rem;">
-          <thead>
-            <tr>
-              <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Waktu</th>
-              <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Siswa</th>
-              <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Bahasa</th>
-              <th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;">Level</th>
-              <th style="text-align:center;padding:10px;border-bottom:1px solid #e5e7eb;">Skor</th>
-              <th style="text-align:center;padding:10px;border-bottom:1px solid #e5e7eb;">Bintang</th>
-            </tr>
-          </thead>
-          <tbody id="bahasa4ResultsBody">
-            <tr><td colspan="6" style="padding:14px;text-align:center;">Memuat nilai...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    `;
-    logPanel.parentNode.insertBefore(panel, logPanel);
-
-    panel.querySelector("#filterB4Siswa")?.addEventListener("change", drawBahasa4Results);
-    panel.querySelector("#filterB4Bahasa")?.addEventListener("change", drawBahasa4Results);
-    return panel;
-  }
-
-  function drawBahasa4Results() {
-    const body = document.getElementById("bahasa4ResultsBody");
-    const status = document.getElementById("bahasa4ResultsStatus");
-    const filterSiswa = document.getElementById("filterB4Siswa")?.value || "";
-    const filterBahasa = document.getElementById("filterB4Bahasa")?.value || "";
-    if (!body || !status) return;
-
-    const filtered = cachedBahasa4Results.filter((r) => {
-      if (filterSiswa && String(r.userId || "") !== filterSiswa) return false;
-      if (filterBahasa && String(r.bahasa || "").toLowerCase() !== filterBahasa) return false;
-      return true;
-    });
-
-    status.textContent = `Total ${filtered.length} hasil nilai`;
-    if (!filtered.length) {
-      body.innerHTML = `<tr><td colspan="6" style="padding:14px;text-align:center;color:#64748b;">Belum ada nilai untuk filter ini.</td></tr>`;
-      return;
-    }
-
-    const bahasaLabel = {
-      indo: "Bahasa Indonesia",
-      inggris: "English",
-      jawa: "Basa Jawa",
-      arab: "Bahasa Arab"
-    };
-
-    body.innerHTML = filtered.slice(0, 1000).map((r) => {
-      const ts = Number(r.ts) || 0;
-      const waktu = ts ? formatLogTime(ts) : String(r.waktu || "—");
-      const skor = `${Number(r.skorBenar) || 0} / ${Number(r.totalSoal) || 0}`;
-      return `
-        <tr>
-          <td style="padding:10px;border-bottom:1px solid #e5e7eb;white-space:nowrap;">${escapeHTML(waktu)}</td>
-          <td style="padding:10px;border-bottom:1px solid #e5e7eb;">${escapeHTML(r.nama || "Siswa")}</td>
-          <td style="padding:10px;border-bottom:1px solid #e5e7eb;">${escapeHTML(bahasaLabel[String(r.bahasa || "").toLowerCase()] || r.bahasa || "—")}</td>
-          <td style="padding:10px;border-bottom:1px solid #e5e7eb;">${escapeHTML(r.judulModul || r.modulId || "—")}</td>
-          <td style="padding:10px;border-bottom:1px solid #e5e7eb;text-align:center;font-weight:700;">${escapeHTML(skor)}</td>
-          <td style="padding:10px;border-bottom:1px solid #e5e7eb;text-align:center;">${"⭐".repeat(Math.max(0, Math.min(3, Number(r.bintang) || 0)))} <span style="color:#64748b;">(${Math.max(0, Math.min(3, Number(r.bintang) || 0))}/3)</span></td>
-        </tr>
-      `;
-    }).join("");
-  }
-
-
   let cachedLearningResults = [];
 
   function ensureLearningResultsPanel() {
@@ -1128,51 +1026,6 @@ startAutomaticSessionCheck();
     }
   }
 
-  async function renderBahasa4Results() {
-    const panel = ensureBahasa4ResultsPanel();
-    if (!panel) return;
-
-    const status = document.getElementById("bahasa4ResultsStatus");
-    const body = document.getElementById("bahasa4ResultsBody");
-    const studentSelect = document.getElementById("filterB4Siswa");
-    const sess = loadSession();
-    if (!status || !body || !isStaff(sess)) return;
-
-    if (studentSelect) {
-      const previous = studentSelect.value;
-      studentSelect.innerHTML = `<option value="">Semua Siswa</option>` + cachedRekap.map(
-        (s) => `<option value="${escapeHTML(s.id)}">${escapeHTML(s.nama || s.id)}</option>`
-      ).join("");
-      if (previous && cachedRekap.some((s) => String(s.id) === previous)) studentSelect.value = previous;
-    }
-
-    if (!IS_ONLINE) {
-      cachedBahasa4Results = [];
-      status.textContent = "Rekap nilai rinci memerlukan koneksi ke server DEV.";
-      body.innerHTML = "";
-      return;
-    }
-
-    status.textContent = "Memuat nilai dari server DEV...";
-    body.innerHTML = `<tr><td colspan="6" style="padding:14px;text-align:center;">Memuat nilai...</td></tr>`;
-
-    try {
-      const res = await apiCall({ action: "list_bahasa4_results", actorId: sess.id });
-      if (!res || !res.ok || !Array.isArray(res.results)) {
-        cachedBahasa4Results = [];
-        status.textContent = String(res?.error || "Server tidak mengembalikan data nilai yang valid.");
-        body.innerHTML = "";
-        return;
-      }
-      cachedBahasa4Results = res.results;
-      drawBahasa4Results();
-    } catch (err) {
-      cachedBahasa4Results = [];
-      status.textContent = "Gagal memuat nilai dari server DEV: " + String(err?.message || err);
-      body.innerHTML = "";
-    }
-  }
-
   async function renderTeacherRekap() {
     const listEl = document.getElementById("studentRekapList");
     const tListEl = document.getElementById("teacherList");
@@ -1236,7 +1089,6 @@ startAutomaticSessionCheck();
     cachedAdmins = admins;
     cachedRekap = rekap;
     populateGuruSelects(teachers);
-    renderBahasa4Results();
     renderLearningResults();
 
     const totalStudents = rekap.length;
