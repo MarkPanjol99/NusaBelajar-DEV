@@ -200,6 +200,7 @@ const state = {
 };
 
 let completeTimer = null;
+let answerAutoAdvanceTimer = null;
 const $ = (id) => document.getElementById(id);
 
 function escapeHtml(str) {
@@ -684,6 +685,8 @@ function saveRoute(viewId, levelKey = "") {
 function showView(viewId) {
   clearTimeout(completeTimer);
   completeTimer = null;
+  clearTimeout(answerAutoAdvanceTimer);
+  answerAutoAdvanceTimer = null;
   if (viewId === "homeView") viewId = "menuView";
   currentView = viewId;
   ["homeView", "menuView", "boardView", "levelView"].forEach((id) => {
@@ -814,6 +817,8 @@ function selectNumberCard(n, userInitiated = false) {
 
 // Quiz Level 1-10
 function renderQuestion() {
+  clearTimeout(answerAutoAdvanceTimer);
+  answerAutoAdvanceTimer = null;
   const q = state.questions[state.qIndex];
   if (!q) return;
   state.answered = false;
@@ -833,6 +838,7 @@ function renderQuestion() {
     ? "Ketuk gambar benda untuk menghitung, lalu pilih angkanya!"
     : "Pilih jawaban yang paling tepat ya!";
   $("btnPrev").disabled = state.qIndex === 0;
+  $("btnNext").disabled = false;
   $("btnNext").textContent = state.qIndex + 1 < total ? "Lanjut ➜" : "Selesai 🎉";
 
   markLevelVisited(state.currentLevel, state.qIndex, 0, total);
@@ -1006,6 +1012,25 @@ function checkAnswer(chosen, btn, q) {
     sfxNo();
     speak(`Belum tepat. Jawaban yang benar ${q.jawaban}.`);
   }
+
+  // Anak tidak perlu menekan tombol lanjut; beri waktu melihat/mendengar umpan balik.
+  const nextBtn = $("btnNext");
+  if (nextBtn) {
+    nextBtn.disabled = true;
+    nextBtn.textContent = "Lanjut otomatis…";
+  }
+  clearTimeout(answerAutoAdvanceTimer);
+  answerAutoAdvanceTimer = setTimeout(() => {
+    answerAutoAdvanceTimer = null;
+    if (!state.answered || currentView !== "levelView") return;
+    stopAudio();
+    if (state.qIndex + 1 < state.questions.length) {
+      state.qIndex++;
+      renderQuestion();
+    } else {
+      completeCurrentLevel();
+    }
+  }, state.sfxOn ? 1900 : 1100);
 }
 
 function completeCurrentLevel() {
