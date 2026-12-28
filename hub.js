@@ -1332,45 +1332,70 @@ startAutomaticSessionCheck();
 
     btnReset?.addEventListener("click", async () => {
       const sess = loadSession();
+
       if (!sess) {
         showToast("Belum ada akun yang masuk");
         return;
       }
-      if (!confirm("Reset semua progres bintang akun ini menjadi 0?")) return;
 
-      // 1. Nol-kan bintang di sesi aktif (tanpa menghapus sesi login)
-      sess.stars = emptyStars();
-      saveSession(sess);
-
-      // 2. Nol-kan progres lokal di masing-masing modul
-      [
-        "paud_baca_stars",
-        "nusa_ayo_menulis_v7",
-        "nusa_ayo_berhitung_v3",
-        "nusa_draw_stars", "nusa_draw_done",
-        "nusa_warna_v4_stars", "nusa_warna_v4_done",
-        "nusa_ayo_mengaji_stars",
-        "nusa_ayo_logika_v1",
-        "cache_3bahasa_server"
-      ].forEach((k) => localStorage.removeItem(k));
-
-      // 3. Sinkronkan ke DB lokal & server (jika online)
-      if (sess.role === "siswa") {
-        const db = loadLocalDB();
-        const st = db.students.find((s) => s.id === sess.id);
-        if (st) {
-          st.stars = emptyStars();
-          saveLocalDB(db);
-        }
-        if (IS_ONLINE) {
-          const payload = { action: "save_progress", userId: sess.id };
-          MODULE_IDS.forEach((m) => { payload[m] = 0; });
-          apiCall(payload).catch(() => {});
-        }
+      if (sess.role !== "siswa") {
+        showToast("Reset progres hanya tersedia untuk akun siswa.");
+        return;
       }
 
-      syncUI();
-      showToast("Progres bintang berhasil direset ke 0 🔄");
+      if (!confirm("Reset semua progres bintang akun ini menjadi 0?")) return;
+
+      btnReset.disabled = true;
+
+      try {
+        // Server menjadi sumber utama saat aplikasi online.
+        if (IS_ONLINE) {
+          const res = await apiCall({
+            action: "reset_progress",
+            userId: sess.id
+          });
+
+          if (!res || res.ok !== true) {
+            throw new Error(res?.error || "Reset gagal disimpan ke database.");
+          }
+        }
+
+        // Perbarui cache lokal hanya setelah reset server berhasil.
+        sess.stars = emptyStars();
+        saveSession(sess);
+
+        [
+          "paud_baca_stars",
+          "nusa_ayo_menulis_v7",
+          "nusa_ayo_berhitung_v3",
+          "nusa_draw_stars",
+          "nusa_draw_done",
+          "nusa_warna_v4_stars",
+          "nusa_warna_v4_done",
+          "nusa_ayo_mengaji_stars",
+          "nusa_ayo_logika_v1",
+          "cache_3bahasa_server"
+        ].forEach((key) => localStorage.removeItem(key));
+
+        const db = loadLocalDB();
+        const student = db.students.find((s) => s.id === sess.id);
+        if (student) {
+          student.stars = emptyStars();
+          saveLocalDB(db);
+        }
+
+        syncUI();
+        showToast(
+          IS_ONLINE
+            ? "Progres berhasil direset dan disimpan ke server."
+            : "Progres lokal berhasil direset ke 0."
+        );
+      } catch (err) {
+        console.error("Reset progres gagal:", err);
+        showToast(err.message || "Reset gagal. Silakan coba lagi.");
+      } finally {
+        btnReset.disabled = false;
+      }
     });
 
     document.querySelectorAll(".world-card").forEach((card) => {
