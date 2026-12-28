@@ -189,23 +189,55 @@
     else localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
   }
 
-  async function apiCall(payload) {
-    // DEV PATCH: sertakan token sesi aktif untuk semua aksi terautentikasi.
-    // Login tidak memiliki actorId/userId aktif yang cocok, sehingga payload login tidak diubah.
-    const request = { ...(payload || {}) };
-    const activeSession = loadSession();
-    const sessionOwnerId = String(request.actorId || request.userId || "").trim();
-    if (activeSession && activeSession.sessionToken && sessionOwnerId &&
-        String(activeSession.id || "") === sessionOwnerId) {
-      request.sessionToken = activeSession.sessionToken;
-    }
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(request)
-    });
-    return await res.json();
+  
+async function apiCall(payload) {
+  const request = { ...(payload || {}) };
+  const activeSession = loadSession();
+  const ownerId = String(request.actorId || request.userId || "").trim();
+
+  if (
+    activeSession?.sessionToken &&
+    ownerId &&
+    String(activeSession.id || "") === ownerId
+  ) {
+    request.sessionToken = activeSession.sessionToken;
   }
+
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(request)
+  });
+
+  const data = await res.json();
+
+  const message = String(data?.error || data?.message || "").toLowerCase();
+  const invalidSession =
+    data?.code === "SESSION_INVALID" ||
+    data?.code === "SESSION_REPLACED" ||
+    message.includes("sedang digunakan di perangkat lain") ||
+    message.includes("session_replaced") ||
+    message.includes("session_invalid");
+
+  if (activeSession && invalidSession) {
+    const current = loadSession();
+
+    // Jangan menghapus sesi baru jika pengguna sudah login kembali.
+    if (
+      current &&
+      String(current.id) === String(activeSession.id) &&
+      current.sessionToken === activeSession.sessionToken
+    ) {
+      saveSession(null);
+      syncUI();
+      openModal("loginOverlay");
+      showToast("Sesi berakhir. Silakan masuk kembali.");
+    }
+  }
+
+  return data;
+}
+
 
   function isStaff(sess) {
     return !!(sess && (sess.role === "guru" || sess.role === "admin"));
