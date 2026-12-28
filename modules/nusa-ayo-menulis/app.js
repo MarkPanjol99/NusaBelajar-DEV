@@ -1768,6 +1768,7 @@
   const STORAGE_KEY = "nusa_ayo_menulis_v7";
   const META_KEY = "nusa_ayo_menulis_meta_v1";
   const ROUTE_KEY = "nusa_menulis_route_v1";
+  const reportedWritingCompletions = new Set();
   const MIN_COVERAGE = 0.38;
 
   let state = loadState();
@@ -2571,6 +2572,18 @@
 
     if (ratio >= MIN_COVERAGE) {
       statusHint.textContent = "Hebat! Tulisanmu sudah rapi. Klik Lanjut ya!";
+      const item = currentItems[currentIndex];
+      const reportKey = item && currentLevel ? `${currentLevel.id}:${item.label}` : "";
+      if (reportKey && !reportedWritingCompletions.has(reportKey) && typeof window.nusaSaveLearningResult === "function") {
+        reportedWritingCompletions.add(reportKey);
+        window.nusaSaveLearningResult({
+          modul: "menulis",
+          modulId: `${currentLevel.id}-${item.label}`,
+          judulModul: `Tugas menulis selesai: ${currentLevel.title} — ${item.label}`,
+          skorBenar: 1,
+          totalSoal: 1
+        });
+      }
       const gotStar = markItemDone();
       if (isManual || gotStar) {
         playTone(784, 0.16);
