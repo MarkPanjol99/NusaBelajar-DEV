@@ -282,6 +282,7 @@ const state = {
 
 // Token untuk menghentikan rangkaian audio karaoke/cerita ketika user berpindah layar
 let playSeqId = 0;
+let quizAutoAdvanceTimer = null;
 
 function stopSpeechAndSeq() {
   playSeqId++;
@@ -827,6 +828,8 @@ function saveRoute(screenName, levelKey = "") {
 }
 
 function showScreen(screenName, title = "NUSA Ayo Baca") {
+  clearTimeout(quizAutoAdvanceTimer);
+  quizAutoAdvanceTimer = null;
   if (screenName === "home") { screenName = "menu"; title = "NUSA Ayo Baca"; }
   stopSpeechAndSeq();
   state.screen = screenName;
@@ -934,6 +937,8 @@ async function openLevel(levelKey, opts = {}) {
 }
 
 function setMode(mode) {
+  clearTimeout(quizAutoAdvanceTimer);
+  quizAutoAdvanceTimer = null;
   stopSpeechAndSeq();
   state.mode = mode;
   els.tabLearn.classList.toggle("active", mode === "learn");
@@ -1496,6 +1501,8 @@ function registerReadingQuizAnswer(levelKey, isCorrect) {
 }
 
 function renderQuiz() {
+  clearTimeout(quizAutoAdvanceTimer);
+  quizAutoAdvanceTimer = null;
   const key = state.currentLevel;
   const pool = getQuizPool(key);
   if (!pool.length) {
@@ -1575,7 +1582,17 @@ function renderQuiz() {
         if (rightBtn) rightBtn.classList.add("correct");
         speak(`Jawaban yang benar adalah ${correct.answer}`, 0.9);
       }
-      document.getElementById("btnNextQ").classList.remove("hidden");
+      const nextBtn = document.getElementById("btnNextQ");
+      nextBtn.classList.remove("hidden");
+      nextBtn.disabled = true;
+      nextBtn.textContent = "Soal berikutnya otomatis…";
+      clearTimeout(quizAutoAdvanceTimer);
+      quizAutoAdvanceTimer = setTimeout(() => {
+        quizAutoAdvanceTimer = null;
+        if (state.screen !== "level" || state.mode !== "quiz" || !state.quizLocked) return;
+        stopSpeechAndSeq();
+        renderQuiz();
+      }, 1800);
     });
   });
 }
