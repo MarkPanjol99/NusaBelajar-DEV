@@ -16,6 +16,16 @@
   ];
   const MODULE_IDS = ALL_MODULES.map((m) => m.id);
 
+  // Escape all untrusted text before inserting it into HTML templates.
+  function escapeHTML(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   const TROPHIES = [
     { id: "t1", icon: "🌱", name: "Pemula Hebat", need: 1 },
     { id: "t2", icon: "⭐", name: "Bintang Ceria", need: 5 },
@@ -209,7 +219,15 @@ async function apiCall(payload) {
     body: JSON.stringify(request)
   });
 
-  const data = await res.json();
+  let data;
+  try {
+    data = await res.json();
+  } catch (parseError) {
+    throw new Error("Server mengirim respons yang tidak valid. Periksa koneksi dan konfigurasi API DEV.");
+  }
+  if (!res.ok) {
+    throw new Error("Permintaan ke server gagal (HTTP " + res.status + ").");
+  }
 
   const message = String(data?.error || data?.message || "").toLowerCase();
   const invalidSession =
@@ -239,63 +257,101 @@ async function apiCall(payload) {
 }
 
 
-  // NUSA DEV: pantau sesi server agar perangkat lama kembali ke login.
-  let nusaSessionCheckBusy = false;
-  let nusaSessionCheckTimerStarted = false;
+/* NUSA DEV PATCH: otomatis mendeteksi sesi yang digantikan */
 
-  async function checkActiveSessionAutomatically() {
-    if (!IS_ONLINE || nusaSessionCheckBusy) return;
+let nusaSessionCheckBusy = false;
+let nusaSessionCheckTimerStarted = false;
 
-    const session = loadSession();
-    if (!session || !session.id || !session.sessionToken) return;
-    if (!["guru", "admin", "siswa"].includes(String(session.role || "").toLowerCase())) return;
+async function checkActiveSessionAutomatically() {
+  if (!IS_ONLINE || nusaSessionCheckBusy) return;
 
-    nusaSessionCheckBusy = true;
-    try {
-      const result = await apiCall({
-        action: "check_session",
-        userId: session.id,
-        sessionToken: session.sessionToken
-      });
+  const session = loadSession();
 
-      // apiCall dapat menghapus sesi dan membuka login jika token sudah diganti.
-      const current = loadSession();
-      if (!current || String(current.id) !== String(session.id) ||
-          current.sessionToken !== session.sessionToken) return;
-
-      const invalidCodes = [
-        "SESSION_INVALID", "SESSION_REPLACED", "SESSION_MISSING",
-        "ACCOUNT_INACTIVE", "ACCOUNT_EXPIRED", "USER_NOT_FOUND"
-      ];
-      if (result && (result.valid === false || result.ok === false ||
-          invalidCodes.includes(String(result.code || "").toUpperCase()))) {
-        saveSession(null);
-        if (typeof teacherPreviewMode !== "undefined") teacherPreviewMode = false;
-        syncUI();
-        openModal("loginOverlay");
-        showToast(result.error || result.message || "Sesi berakhir. Silakan masuk kembali.");
-      }
-    } catch (error) {
-      // Kegagalan jaringan sementara tidak langsung mengeluarkan pengguna.
-      console.warn("[NUSA DEV] Pemeriksaan sesi gagal:", error);
-    } finally {
-      nusaSessionCheckBusy = false;
-    }
+  if (
+    !session ||
+    !session.id ||
+    !["guru", "admin", "siswa"].includes(session.role)
+  ) {
+    return;
   }
 
-  function startAutomaticSessionCheck() {
-    if (nusaSessionCheckTimerStarted) return;
-    nusaSessionCheckTimerStarted = true;
-    window.setInterval(checkActiveSessionAutomatically, 10000);
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) checkActiveSessionAutomatically();
+  nusaSessionCheckBusy = true;
+
+  try {
+    const result = await apiCall({
+      action: "check_session",
+      userId: session.id,
+      sessionToken: session.sessionToken || ""
     });
-    // Jalankan sekali saat aplikasi mulai.
-    checkActiveSessionAutomatically();
+
+    // apiCall mungkin sudah menghapus sesi yang tidak valid.
+    const current = loadSession();
+
+    if (
+      !current ||
+      String(current.id) !== String(session.id) ||
+      current.sessionToken !== session.sessionToken
+    ) {
+      return;
+    }
+
+    const invalidCodes = [
+      "SESSION_INVALID",
+      "SESSION_REPLACED",
+      "SESSION_MISSING",
+      "ACCOUNT_INACTIVE",
+      "ACCOUNT_EXPIRED",
+      "USER_NOT_FOUND"
+    ];
+
+    if (
+      result &&
+      (result.valid === false ||
+       invalidCodes.includes(result.code))
+    ) {
+      saveSession(null);
+      syncUI();
+      openModal("loginOverlay");
+      showToast(
+        result.error ||
+        "Sesi berakhir. Silakan masuk kembali."
+      );
+    }
+  } catch (error) {
+    // Jangan keluarkan pengguna hanya karena jaringan terganggu.
+    console.warn(
+      "Pemeriksaan sesi NUSA gagal:",
+      error
+    );
+  } finally {
+    nusaSessionCheckBusy = false;
   }
+}
 
-  startAutomaticSessionCheck();
+function startAutomaticSessionCheck() {
+  if (nusaSessionCheckTimerStarted) return;
 
+  nusaSessionCheckTimerStarted = true;
+
+  // Periksa sesi setiap 10 detik.
+  window.setInterval(
+    checkActiveSessionAutomatically,
+    10000
+  );
+
+  // Periksa lagi ketika pengguna kembali ke tab aplikasi.
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      if (!document.hidden) {
+        checkActiveSessionAutomatically();
+      }
+    }
+  );
+}
+
+startAutomaticSessionCheck();
+  
   function isStaff(sess) {
     return !!(sess && (sess.role === "guru" || sess.role === "admin"));
   }
@@ -539,7 +595,7 @@ async function apiCall(payload) {
       avatarSel.innerHTML = ["👧", "👦", "🧒", "🦊", "🐼", "🌟"].map((av) => `<option value="${av}">${av}</option>`).join("");
       avatarSel.value = record.avatar || "🧒";
       const guruSel = document.getElementById("editUserGuru");
-      guruSel.innerHTML = cachedTeachers.map((t) => `<option value="${t.id}">${t.nama}${t.kelas ? ` (${t.kelas})` : ""}</option>`).join("");
+      guruSel.innerHTML = cachedTeachers.map((t) => `<option value="${escapeHTML(t.id)}">${escapeHTML(t.nama)}${t.kelas ? ` (${escapeHTML(t.kelas)})` : ""}</option>`).join("");
       guruSel.value = record.guruId || "";
       const aktifInput = document.getElementById("editUserAktifSampai");
       if (aktifInput) aktifInput.value = normalizeDateStr(record.aktifSampai);
@@ -554,7 +610,7 @@ async function apiCall(payload) {
     if (!addSel) return;
     const prev = addSel.value;
     addSel.innerHTML = `<option value="">Pilih Nama Guru...</option>` + teachers.map(
-      (t) => `<option value="${t.id}">${t.nama}${t.kelas ? ` (${t.kelas})` : ""}</option>`
+      (t) => `<option value="${escapeHTML(t.id)}">${escapeHTML(t.nama)}${t.kelas ? ` (${escapeHTML(t.kelas)})` : ""}</option>`
     ).join("");
     if (prev && teachers.some((t) => t.id === prev)) addSel.value = prev;
     else if (teachers.length === 1) addSel.value = teachers[0].id;
@@ -587,7 +643,7 @@ async function apiCall(payload) {
           teachers = res.teachers || [];
           admins = res.admins || [];
         } else {
-          listEl.innerHTML = `<p class="rekap-empty">${res.error || "Gagal memuat data."}</p>`;
+          listEl.innerHTML = `<p class="rekap-empty">${escapeHTML(res.error || "Gagal memuat data.")}</p>`;
           return;
         }
       } catch {
@@ -641,15 +697,15 @@ async function apiCall(payload) {
         aListEl.innerHTML = admins.map((a) => `
           <div class="rekap-row">
             <div class="rekap-user">
-              <span class="rekap-avatar">${a.avatar || "🛡️"}</span>
+              <span class="rekap-avatar">${escapeHTML(a.avatar || "🛡️")}</span>
               <div>
-                <div class="rekap-name">${a.nama} <span style="font-size:0.78rem;color:#6d28d9;font-weight:700;">(@${a.username})</span></div>
-                <div class="rekap-meta">Email: <b>${a.email || "—"}</b></div>
+                <div class="rekap-name">${escapeHTML(a.nama)} <span style="font-size:0.78rem;color:#6d28d9;font-weight:700;">(@${escapeHTML(a.username)})</span></div>
+                <div class="rekap-meta">Email: <b>${escapeHTML(a.email || "—")}</b></div>
               </div>
             </div>
             <div class="rekap-actions">
-              <button class="btn-mini-edit" type="button" data-edit-admin="${a.id}">Edit</button>
-              ${a.id !== sess.id ? `<button class="btn-mini-del" type="button" data-del-admin="${a.id}">Hapus</button>` : `<span class="guru-badge">Akun Aktif</span>`}
+              <button class="btn-mini-edit" type="button" data-edit-admin="${escapeHTML(a.id)}">Edit</button>
+              ${a.id !== sess.id ? `<button class="btn-mini-del" type="button" data-del-admin="${escapeHTML(a.id)}">Hapus</button>` : `<span class="guru-badge">Akun Aktif</span>`}
             </div>
           </div>
         `).join("");
@@ -684,15 +740,15 @@ async function apiCall(payload) {
         tListEl.innerHTML = teachers.map((t) => `
           <div class="rekap-row">
             <div class="rekap-user">
-              <span class="rekap-avatar">${t.avatar || "👩‍🏫"}</span>
+              <span class="rekap-avatar">${escapeHTML(t.avatar || "👩‍🏫")}</span>
               <div>
-                <div class="rekap-name">${t.nama} <span style="font-size:0.78rem;color:#6d28d9;font-weight:700;">(@${t.username})</span></div>
-                <div class="rekap-meta">Kelas: <b>${t.kelas || "—"}</b> · 👥 <b>${t.jumlahSiswa}</b> siswa</div>
+                <div class="rekap-name">${escapeHTML(t.nama)} <span style="font-size:0.78rem;color:#6d28d9;font-weight:700;">(@${escapeHTML(t.username)})</span></div>
+                <div class="rekap-meta">Kelas: <b>${escapeHTML(t.kelas || "—")}</b> · 👥 <b>${t.jumlahSiswa}</b> siswa</div>
               </div>
             </div>
             <div class="rekap-actions">
-              <button class="btn-mini-edit" type="button" data-edit-teacher="${t.id}">Edit</button>
-              <button class="btn-mini-del" type="button" data-del-teacher="${t.id}">Hapus</button>
+              <button class="btn-mini-edit" type="button" data-edit-teacher="${escapeHTML(t.id)}">Edit</button>
+              <button class="btn-mini-del" type="button" data-del-teacher="${escapeHTML(t.id)}">Hapus</button>
             </div>
           </div>
         `).join("");
@@ -731,27 +787,27 @@ async function apiCall(payload) {
       return `
       <div class="rekap-row">
         <div class="rekap-user">
-          <span class="rekap-avatar">${r.avatar}</span>
+          <span class="rekap-avatar">${escapeHTML(r.avatar)}</span>
           <div>
             <div class="rekap-name">
-              ${r.nama}
-              <span style="font-size:0.78rem;color:#6d28d9;font-weight:700;">(@${r.username || normUsername(r.nama)})</span>
-              ${isAdmin ? `<span class="guru-badge">Guru: ${r.guruNama}</span>` : ""}
+              ${escapeHTML(r.nama)}
+              <span style="font-size:0.78rem;color:#6d28d9;font-weight:700;">(@${escapeHTML(r.username || normUsername(r.nama))})</span>
+              ${isAdmin ? `<span class="guru-badge">Guru: ${escapeHTML(r.guruNama)}</span>` : ""}
             </div>
             <div class="rekap-meta">${starSummary}</div>
-            <div class="rekap-meta">🔓 Izin Modul: <b>${formatAksesRingkas(r.aksesModul)}</b></div>
+            <div class="rekap-meta">🔓 Izin Modul: <b>${escapeHTML(formatAksesRingkas(r.aksesModul))}</b></div>
             <div class="rekap-meta" style="margin-top:3px;">${formatAktifBadge(r.aktifSampai)}</div>
           </div>
         </div>
         <div class="rekap-actions">
           ${isAdmin && teachers.length ? `
-            <select class="inline-guru-select" data-assign-student="${r.id}" aria-label="Pindah Guru">
-              ${teachers.map((t) => `<option value="${t.id}" ${t.id === r.guruId ? "selected" : ""}>${t.nama}</option>`).join("")}
+            <select class="inline-guru-select" data-assign-student="${escapeHTML(r.id)}" aria-label="Pindah Guru">
+              ${teachers.map((t) => `<option value="${escapeHTML(t.id)}" ${t.id === r.guruId ? "selected" : ""}>${escapeHTML(t.nama)}</option>`).join("")}
             </select>
           ` : ""}
           <span class="rekap-total">⭐ ${r.total}</span>
-          <button class="btn-mini-edit" type="button" data-edit-student="${r.id}">Edit</button>
-          <button class="btn-mini-del" type="button" data-del-student="${r.id}">Hapus</button>
+          <button class="btn-mini-edit" type="button" data-edit-student="${escapeHTML(r.id)}">Edit</button>
+          <button class="btn-mini-del" type="button" data-del-student="${escapeHTML(r.id)}">Hapus</button>
         </div>
       </div>`;
     }).join("");
@@ -1445,10 +1501,10 @@ async function apiCall(payload) {
       return `
         <div class="rekap-row">
           <div class="rekap-user">
-            <span class="rekap-avatar">${l.avatar || "🧒"}</span>
+            <span class="rekap-avatar">${escapeHTML(l.avatar || "🧒")}</span>
             <div>
-              <div class="rekap-name">${l.nama || "Siswa"} <span class="guru-badge">${modLabel}</span></div>
-              <div class="rekap-meta">${l.detail || "Belajar"} · 🕒 ${formatLogTime(l.ts)}</div>
+              <div class="rekap-name">${escapeHTML(l.nama || "Siswa")} <span class="guru-badge">${escapeHTML(modLabel)}</span></div>
+              <div class="rekap-meta">${escapeHTML(l.detail || "Belajar")} · 🕒 ${formatLogTime(l.ts)}</div>
             </div>
           </div>
           <div class="rekap-actions">
@@ -1468,7 +1524,7 @@ async function apiCall(payload) {
     if (selSiswa) {
       const prev = selSiswa.value;
       selSiswa.innerHTML = `<option value="">Semua Siswa</option>` + cachedRekap.map(
-        (r) => `<option value="${r.id}">${r.nama}</option>`
+        (r) => `<option value="${escapeHTML(r.id)}">${escapeHTML(r.nama)}</option>`
       ).join("");
       if (prev && cachedRekap.some((r) => r.id === prev)) selSiswa.value = prev;
     }
