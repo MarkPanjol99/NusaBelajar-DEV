@@ -179,6 +179,7 @@ const TROPHIES = [
 
 const STORAGE_KEY = "nusa_ayo_berhitung_v3";
 const META_KEY = "nusa_ayo_berhitung_meta_v1";
+const reportedNumberVisitResults = new Set();
 const ROUTE_KEY = "nusa_berhitung_route_v1";
 
 const state = {
@@ -192,6 +193,7 @@ const state = {
   questions: [],
   qIndex: 0,
   answered: false,
+  attemptAnswers: {},
   tapCount: 0,
   angkaData: [],
   activeNumber: 0
@@ -280,12 +282,21 @@ function markQuestionCorrect(levelKey, qIdx) {
   saveMeta(meta);
 }
 
-function markAngkaVisited(n) {
+function markAngkaVisited(n, userInitiated = false) {
   const meta = loadMeta();
   if (!Array.isArray(meta.visitedAngka)) meta.visitedAngka = [];
   const numStr = String(n);
-  if (!meta.visitedAngka.includes(numStr)) {
-    meta.visitedAngka.push(numStr);
+  const isNewVisit = !meta.visitedAngka.includes(numStr);
+  if (isNewVisit) meta.visitedAngka.push(numStr);
+  if (userInitiated && !reportedNumberVisitResults.has(numStr) && typeof window.nusaSaveLearningResult === "function") {
+    reportedNumberVisitResults.add(numStr);
+    window.nusaSaveLearningResult({
+      modul: "berhitung",
+      modulId: `angka-${numStr}`,
+      judulModul: `Papan angka: ${numStr} — ${LEVEL_META.angka.title}`,
+      skorBenar: 1,
+      totalSoal: 1
+    });
   }
   meta.lastLevel = "angka";
   meta.lastNumber = n;
@@ -709,6 +720,7 @@ async function openLevel(levelKey, opts = {}) {
   stopAudio();
   clearTimeout(completeTimer);
   state.currentLevel = levelKey;
+  state.attemptAnswers = {};
 
   try {
     let data = state.cache[levelKey];
@@ -773,14 +785,14 @@ function renderNumberBoard() {
     `;
     b.addEventListener("click", () => {
       sfxClick();
-      selectNumberCard(item.angka);
+      selectNumberCard(item.angka, true);
     });
     grid.appendChild(b);
   });
   updateBoardVisitedHint(visitedSet.size);
 }
 
-function selectNumberCard(n) {
+function selectNumberCard(n, userInitiated = false) {
   const item = state.angkaData.find((x) => x.angka === n) || state.angkaData[0];
   if (!item) return;
   state.activeNumber = item.angka;
@@ -789,7 +801,7 @@ function selectNumberCard(n) {
     t.classList.toggle("active", match);
     if (match) t.classList.add("is-visited");
   });
-  const count = markAngkaVisited(item.angka);
+  const count = markAngkaVisited(item.angka, userInitiated);
   updateBoardVisitedHint(count);
 
   $("detailNum").textContent = item.angka;
@@ -973,6 +985,7 @@ function checkAnswer(chosen, btn, q) {
   stopAudio();
   state.answered = true;
   const ok = String(chosen) === String(q.jawaban);
+  state.attemptAnswers[String(state.qIndex)] = ok;
 
   document.querySelectorAll(".quiz-opt").forEach((b) => {
     b.disabled = true;
@@ -1003,6 +1016,19 @@ function completeCurrentLevel() {
   state.done[key] = true;
   saveState(alreadyDone ? `Mengulang "${LEVEL_META[key].title}"` : `Menyelesaikan "${LEVEL_META[key].title}"`);
   updateStatsUI();
+
+  if (key !== "angka" && typeof window.nusaSaveLearningResult === "function") {
+    const scoreMeta = loadMeta();
+    const total = Math.max(1, Number(state.questions.length) || Number(scoreMeta.totals && scoreMeta.totals[key]) || Number(LEVEL_META[key].knownTotal) || 1);
+    const score = Math.min(total, Object.values(state.attemptAnswers || {}).filter(Boolean).length);
+    window.nusaSaveLearningResult({
+      modul: "berhitung",
+      modulId: key,
+      judulModul: `${LEVEL_META[key].title} — Level selesai`,
+      skorBenar: score,
+      totalSoal: total
+    });
+  }
 
   const newStars = getStarCount();
   const newlyUnlocked = TROPHIES.find((t) => prevStars < t.req && newStars >= t.req);
