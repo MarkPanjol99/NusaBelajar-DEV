@@ -1193,11 +1193,26 @@
       }
       if (!confirm("Reset semua progres bintang akun ini menjadi 0?")) return;
 
-      // 1. Nol-kan bintang di sesi aktif (tanpa menghapus sesi login)
+      // Online reset must be confirmed by the server before reporting success.
+      if (sess.role === "siswa" && IS_ONLINE) {
+        try {
+          const payload = { action: "save_progress", userId: sess.id };
+          MODULE_IDS.forEach((m) => { payload[m] = 0; });
+          const res = await apiCall(payload);
+          if (!res || !res.ok) {
+            showToast((res && res.error) || "Reset server gagal. Bintang lokal tidak diubah.");
+            return;
+          }
+        } catch (_) {
+          showToast("Server tidak dapat dihubungi. Reset belum disimpan.");
+          return;
+        }
+      }
+
+      // Clear local/session values only after server confirms (or in offline mode).
       sess.stars = emptyStars();
       saveSession(sess);
 
-      // 2. Nol-kan progres lokal di masing-masing modul
       [
         "paud_baca_stars",
         "nusa_ayo_menulis_v7",
@@ -1209,18 +1224,12 @@
         "cache_3bahasa_server"
       ].forEach((k) => localStorage.removeItem(k));
 
-      // 3. Sinkronkan ke DB lokal & server (jika online)
-      if (sess.role === "siswa") {
+      if (sess.role === "siswa" && !IS_ONLINE) {
         const db = loadLocalDB();
         const st = db.students.find((s) => s.id === sess.id);
         if (st) {
           st.stars = emptyStars();
           saveLocalDB(db);
-        }
-        if (IS_ONLINE) {
-          const payload = { action: "save_progress", userId: sess.id };
-          MODULE_IDS.forEach((m) => { payload[m] = 0; });
-          apiCall(payload).catch(() => {});
         }
       }
 
@@ -1285,9 +1294,14 @@
                 return;
               }
               const cur = latest.stars || {};
+              const serverStars = res.stars || {};
               const nextStars = {};
               MODULE_IDS.forEach((m) => {
-                nextStars[m] = Math.max(Number(cur[m]) || 0, Number((res.stars || {})[m]) || 0);
+                // Server is authoritative when it explicitly returns this module,
+                // including a legitimate reset value of 0. Use local only if omitted.
+                nextStars[m] = Object.prototype.hasOwnProperty.call(serverStars, m)
+                  ? Math.max(0, Number(serverStars[m]) || 0)
+                  : Math.max(0, Number(cur[m]) || 0);
               });
               latest.stars = nextStars;
               latest.aktifSampai = expServer;
