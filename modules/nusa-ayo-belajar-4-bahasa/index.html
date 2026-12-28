@@ -947,21 +947,35 @@
       bintang
     };
 
-    // Nilai rinci per materi dipertahankan di perangkat; backend saat ini tidak punya action simpanHasil.
-    DB_CACHE.logs.unshift({ idLog: 'log_' + Date.now(), ...payloadLokal });
+    // Cache lokal tetap dipakai sebagai fallback; salinan server menjadi sumber laporan lintas perangkat.
+    const resultId = `bh4_${currentUser.id}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    DB_CACHE.logs.unshift({ idLog: resultId, ...payloadLokal });
     if (DB_CACHE.logs.length > 250) DB_CACHE.logs = DB_CACHE.logs.slice(0, 250);
     localStorage.setItem('cache_3bahasa_server', JSON.stringify(DB_CACHE));
 
     const semua = [...BANK_INDO, ...BANK_INGGRIS, ...BANK_JAWA, ...BANK_ARAB];
     const totalBintangBahasa = semua.reduce((sum, m) => sum + getBintangAktif(m.id), 0);
 
-    // progress_sync.js mengirim progres agregat ke save_progress dan detail nilai ke save_log.
-    if (window.syncNusaStar) {
-      window.syncNusaStar('bahasa', totalBintangBahasa, catatanNilai);
-      tampilkanToast("⭐ Progres bintang dikirim ke server; nilai rinci disimpan di perangkat ini.");
-    } else {
-      tampilkanToast("💾 Nilai tersimpan di perangkat ini; sinkronisasi server belum tersedia.");
-    }
+    let resultTersimpan = false;
+    try {
+      const apiResult = await kirimKeServerGAS('save_bahasa4_result', {
+        userId: currentUser.id,
+        resultId,
+        bahasa: kategoriAktif,
+        modulId: String(modul.id),
+        judulModul: String(modul.judul || 'Materi'),
+        skorBenar: Number(skorBenar),
+        totalSoal: Number(totalSoal),
+        bintang: Number(bintang)
+      });
+      resultTersimpan = !!(apiResult && apiResult.ok);
+    } catch (e) { resultTersimpan = false; }
+
+    // Progress aggregate and activity log remain handled by the shared DEV sync helper.
+    if (window.syncNusaStar) window.syncNusaStar('bahasa', totalBintangBahasa, catatanNilai);
+    tampilkanToast(resultTersimpan
+      ? '☁️ Nilai materi tersimpan di server DEV.'
+      : '⚠️ Nilai lokal tersimpan; server belum mengonfirmasi nilai rinci.');
   }
 
   function ensureBh4HomeControls() {
