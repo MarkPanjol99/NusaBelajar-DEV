@@ -721,9 +721,15 @@ startAutomaticSessionCheck();
   let cachedLearningResults = [];
 
   function ensureLearningResultsPanel() {
+    // Cari lokasi dashboard dengan beberapa fallback. Jangan menggantungkan
+    // panel nilai hanya pada activityLogList karena elemen log bisa tidak ada
+    // pada layout/role tertentu.
     const logList = document.getElementById("activityLogList");
-    const logPanel = logList?.closest(".td-panel");
-    if (!logPanel || !logPanel.parentNode) return null;
+    const logPanel = logList?.closest(".td-panel") || null;
+    const rekapList = document.getElementById("studentRekapList");
+    const rekapPanel = rekapList?.closest(".td-panel") || null;
+    const anchor = logPanel || rekapPanel || rekapList?.parentElement || null;
+    if (!anchor || !anchor.parentNode) return null;
 
     let panel = document.getElementById("learningResultsPanel");
     if (panel) return panel;
@@ -773,7 +779,13 @@ startAutomaticSessionCheck();
         </table>
       </div>
     `;
-    logPanel.parentNode.insertBefore(panel, logPanel);
+    if (logPanel) {
+      // Jika panel aktivitas tersedia, tampilkan panel nilai tepat sebelumnya.
+      logPanel.parentNode.insertBefore(panel, logPanel);
+    } else {
+      // Fallback: letakkan setelah panel rekap siswa atau wadah rekapnya.
+      anchor.insertAdjacentElement("afterend", panel);
+    }
 
     panel.querySelector("#filterLearningSiswa")?.addEventListener("change", drawLearningResults);
     panel.querySelector("#filterLearningModul")?.addEventListener("change", drawLearningResults);
