@@ -2340,3 +2340,21 @@ html, body {
   }
 }
 
+
+
+/* Profil siswa DEV — foto dan identitas tambahan */
+.student-photo-field {
+  display:flex; flex-direction:column; gap:8px; min-width:0;
+  padding:12px; border:1px dashed #c7b98a; border-radius:14px;
+  background:rgba(253,248,240,.72); color:#334155; font-weight:800;
+}
+.student-photo-field small { display:block; margin-top:3px; font-size:.75rem; color:#64748b; font-weight:600; }
+.student-photo-preview {
+  display:block; width:92px; height:92px; object-fit:cover; border-radius:18px;
+  border:2px solid #d4a017; background:#fff; box-shadow:0 4px 14px rgba(15,23,42,.12);
+}
+.student-notes-input { width:100%; min-height:68px; resize:vertical; }
+.rekap-student-photo { display:block; width:100%; height:100%; object-fit:cover; border-radius:inherit; }
+#editStudentProfileFields { padding:12px; margin:10px 0; border:1px solid rgba(212,160,23,.35); border-radius:14px; background:rgba(253,248,240,.7); }
+#editStudentProfileFields .form-label { display:block; margin:9px 0 5px; }
+#editStudentProfileFields .form-input { width:100%; }
