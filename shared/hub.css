@@ -2554,3 +2554,41 @@ html, body {
   .student-profile-details > div { padding:9px 0; }
   .student-profile-module-list { grid-template-columns:minmax(0,1fr); }
 }
+
+
+/* NUSA DEV v59 — student photo in home header + persistent mobile header. */
+.student-header-profile {
+  display:flex; align-items:center; gap:7px; flex:0 0 auto; min-width:0;
+  border:1px solid rgba(212,160,23,.38); border-radius:999px; padding:4px 10px 4px 4px;
+  background:rgba(255,255,255,.92); color:#30264b; font-family:inherit; font-size:.82rem; font-weight:800; line-height:1.1;
+  box-shadow:0 3px 10px rgba(36,27,66,.08); cursor:pointer; max-width:145px;
+}
+.student-header-profile.hidden { display:none !important; }
+.student-header-avatar-wrap { width:34px; height:34px; border-radius:50%; overflow:hidden; display:grid; place-items:center; flex:0 0 34px; background:#f6e9bd; border:2px solid #d4a017; font-size:1.2rem; }
+.student-header-avatar-wrap img { width:100%; height:100%; object-fit:cover; }
+.student-header-profile-name { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:88px; }
+@media (max-width:767px) {
+  body:has(#studentHub:not(.hidden)):not(:has(#teacherDashboard:not(.hidden))) { padding-top:58px !important; }
+  body:has(#studentHub:not(.hidden)):not(:has(#teacherDashboard:not(.hidden))) > .topbar,
+  body:has(#studentHub:not(.hidden)):not(:has(#teacherDashboard:not(.hidden))) .topbar {
+    position:fixed !important; top:0 !important; left:0 !important; right:0 !important;
+    width:100% !important; z-index:1200 !important; margin:0 !important;
+    background:rgba(248,246,255,.98) !important; border-bottom:1px solid rgba(226,220,247,.8) !important;
+    box-shadow:0 5px 18px rgba(105,91,157,.10) !important;
+    -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  }
+  body:has(#studentHub:not(.hidden)):not(:has(#teacherDashboard:not(.hidden))) .topbar-inner { min-height:58px !important; padding:6px 8px !important; gap:6px !important; }
+  body:has(#studentHub:not(.hidden)):not(:has(#teacherDashboard:not(.hidden))) .brand { flex:1 1 auto; min-width:0; }
+  body:has(#studentHub:not(.hidden)):not(:has(#teacherDashboard:not(.hidden))) .brand-text { min-width:0; }
+  body:has(#studentHub:not(.hidden)):not(:has(#teacherDashboard:not(.hidden))) .student-header-profile { padding:3px; max-width:42px; gap:0; }
+  body:has(#studentHub:not(.hidden)):not(:has(#teacherDashboard:not(.hidden))) .student-header-profile-name { display:none; }
+  body:has(#studentHub:not(.hidden)):not(:has(#teacherDashboard:not(.hidden))) .student-header-avatar-wrap { width:32px; height:32px; flex-basis:32px; }
+  body:has(#studentHub:not(.hidden)):not(:has(#teacherDashboard:not(.hidden))) .topbar-actions { gap:4px !important; flex:0 0 auto; }
+  body:has(#studentHub:not(.hidden)):not(:has(#teacherDashboard:not(.hidden))) .icon-control,
+  body:has(#studentHub:not(.hidden)):not(:has(#teacherDashboard:not(.hidden))) .topbar-actions .pill-btn,
+  body:has(#studentHub:not(.hidden)):not(:has(#teacherDashboard:not(.hidden))) .star-badge { min-width:31px !important; height:33px !important; padding:4px 5px !important; }
+}
+@media (min-width:768px) {
+  .student-header-profile { order:2; margin-left:auto; }
+  .topbar-actions { order:3; }
+}
