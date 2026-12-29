@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="shared/hub.css?v=32" />
+  <link rel="stylesheet" href="shared/hub.css?v=33" />
 </head>
 <body>
   <!-- Musik Latar Beranda -->
@@ -145,6 +145,71 @@
         <div class="floating-chip chip-7">🌍 Bahasa</div>
         <div class="floating-chip chip-8">🧩 Logika</div>
       </div>
+    </section>
+
+
+    <!-- HOME OVERVIEW: structural redesign based on the user's UI reference -->
+    <section id="homeOverview" class="home-overview" aria-label="Beranda belajar">
+      <div class="home-shortcuts" aria-label="Kategori belajar cepat">
+        <a class="home-shortcut shortcut-stories" href="modules/nusa-ayo-membaca/index.html">
+          <span class="shortcut-ico">📚</span><span>Stories</span>
+        </a>
+        <a class="home-shortcut shortcut-math" href="modules/nusa-ayo-berhitung/index.html">
+          <span class="shortcut-ico">🔢</span><span>Math</span>
+        </a>
+        <a class="home-shortcut shortcut-science" href="modules/nusa-ayo-logika/index.html">
+          <span class="shortcut-ico">🧪</span><span>Science</span>
+        </a>
+        <a class="home-shortcut shortcut-arts" href="modules/nusa-ayo-menggambar/index.html">
+          <span class="shortcut-ico">🎨</span><span>Arts</span>
+        </a>
+      </div>
+
+      <section class="daily-goal-card" aria-label="Target belajar harian">
+        <div class="daily-goal-copy">
+          <span class="section-kicker">DAILY GOAL</span>
+          <h2>Ayo kumpulkan bintang hari ini!</h2>
+          <p>Terus berlatih, kamu makin hebat.</p>
+          <div class="daily-goal-progress"><span></span></div>
+          <small id="dailyGoalCaption">Mulai belajar untuk mengisi targetmu</small>
+        </div>
+        <div class="daily-goal-star" aria-hidden="true">⭐</div>
+      </section>
+
+      <div class="home-section-heading">
+        <div><span class="section-kicker">LANJUTKAN</span><h2>Continue Learning</h2></div>
+        <button type="button" class="home-see-all" data-open-tab="learn">See all</button>
+      </div>
+      <a class="continue-learning-card" href="modules/nusa-ayo-membaca/index.html">
+        <span class="continue-art continue-art-book">📖</span>
+        <span class="continue-copy">
+          <strong id="continueLearningTitle">Petualangan Membaca</strong>
+          <small>Story · Ayo Membaca</small>
+          <span class="continue-progress"><i></i></span>
+        </span>
+        <span class="continue-play" aria-hidden="true">▶</span>
+      </a>
+
+      <div class="home-section-heading recommended-heading">
+        <div><span class="section-kicker">DIPILIH UNTUKMU</span><h2>Recommended for You</h2></div>
+        <button type="button" class="home-see-all" data-open-tab="learn">See all</button>
+      </div>
+      <div class="recommended-grid">
+        <a class="recommended-card recommended-space" href="modules/nusa-ayo-logika/index.html">
+          <span class="recommended-illustration">🚀</span>
+          <strong>Jelajah Angkasa</strong><small>Logika</small>
+        </a>
+        <a class="recommended-card recommended-dino" href="modules/nusa-ayo-berhitung/index.html">
+          <span class="recommended-illustration">🦕</span>
+          <strong>Dunia Angka</strong><small>Berhitung</small>
+        </a>
+      </div>
+    </section>
+
+    <section id="learnPageHeading" class="learn-page-heading view-hidden">
+      <span class="section-kicker">PILIH PETUALANGANMU</span>
+      <h2>What do you want to learn?</h2>
+      <p>Pilih modul, selesaikan aktivitas, dan kumpulkan bintang.</p>
     </section>
 
     <!-- 8 Kartu Dunia -->
@@ -352,6 +417,25 @@
         <button id="btnReset" class="link-btn link-danger" type="button">↺ Reset Progres</button>
       </div>
     </footer>
+
+    <!-- Bottom navigation inspired by the reference UI -->
+    <nav id="studentBottomNav" class="student-bottom-nav" aria-label="Navigasi utama">
+      <button type="button" class="bottom-nav-item is-active" data-tab="home" aria-current="page">
+        <span class="bottom-nav-icon">⌂</span><span>Home</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-tab="learn">
+        <span class="bottom-nav-icon">🎓</span><span>Learn</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-tab="games">
+        <span class="bottom-nav-icon">🎮</span><span>Games</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-tab="rewards">
+        <span class="bottom-nav-icon">★</span><span>Rewards</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-tab="profile">
+        <span class="bottom-nav-icon">♙</span><span>Profile</span>
+      </button>
+    </nav>
   </main>
 
   <!-- Dashboard Guru / Admin -->
@@ -694,6 +778,7 @@
 
   <script src="config.js?v=21"></script>
   <script src="hub.js?v=36"></script>
+  <script src="ui-redesign.js?v=33" defer></script>
   <script src="../../shared/nusa_tts.js?v=1"></script>
 </body>
 </html>
