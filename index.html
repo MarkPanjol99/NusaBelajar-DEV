@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="shared/hub.css?v=52" />
+  <link rel="stylesheet" href="shared/hub.css?v=51" />
 </head>
 <body>
   <!-- Musik Latar Beranda -->
@@ -458,7 +458,16 @@
       </div>
     </section>
 
-    <section class="td-stats">
+    <!-- Navigasi khusus dashboard Guru/Admin; terpisah dari navbar anak. -->
+    <nav class="staff-dashboard-nav" aria-label="Navigasi Dashboard Guru dan Admin">
+      <a class="staff-nav-link" href="#tdOverview" data-staff-nav="overview"><span aria-hidden="true">▦</span><span>Ringkasan</span></a>
+      <a class="staff-nav-link" href="#tdStudents" data-staff-nav="students"><span aria-hidden="true">👧</span><span>Siswa</span></a>
+      <a class="staff-nav-link staff-nav-admin" href="#adminTeacherPanel" data-staff-nav="teachers"><span aria-hidden="true">👩‍🏫</span><span>Guru</span></a>
+      <a class="staff-nav-link staff-nav-admin" href="#adminAccountPanel" data-staff-nav="admins"><span aria-hidden="true">🛡️</span><span>Admin</span></a>
+      <a class="staff-nav-link" href="#tdActivityLogs" data-staff-nav="activity"><span aria-hidden="true">📜</span><span>Aktivitas</span></a>
+    </nav>
+
+    <section id="tdOverview" class="td-stats">
       <div id="tdStatGuruCard" class="td-stat-card hidden">
         <span class="td-stat-ico">👩‍🏫</span>
         <div>
@@ -531,7 +540,7 @@
     </section>
 
     <!-- Panel Tambah Siswa -->
-    <section class="td-panel">
+    <section id="tdStudents" class="td-panel">
       <div class="td-panel-head">
         <h2>➕ Tambah Siswa Baru</h2>
         <p id="addStudentHint">Centang modul yang boleh diakses siswa. Jika tidak dicentang, modul akan terkunci.</p>
@@ -573,7 +582,7 @@
     </section>
 
     <!-- Panel Daftar Siswa & Rekap Bintang -->
-    <section class="td-panel">
+    <section id="tdStudentRecap" class="td-panel">
       <div class="td-panel-head">
         <h2>📊 Daftar Siswa &amp; Rekap Bintang</h2>
         <p id="rekapSubtitle">Rincian perolehan bintang dan izin akses untuk seluruh 8 modul belajar.</p>
@@ -583,7 +592,7 @@
       </div>
     </section>
     <!-- Panel Log Aktivitas Siswa (Auto-Hapus 7 Hari) -->
-    <section class="td-panel">
+    <section id="tdActivityLogs" class="td-panel">
       <div class="td-panel-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
         <div>
           <h2>📜 Log Aktivitas Siswa (7 Hari Terakhir)</h2>
