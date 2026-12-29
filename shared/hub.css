@@ -2358,3 +2358,140 @@ html, body {
 #editStudentProfileFields { padding:12px; margin:10px 0; border:1px solid rgba(212,160,23,.35); border-radius:14px; background:rgba(253,248,240,.7); }
 #editStudentProfileFields .form-label { display:block; margin:9px 0 5px; }
 #editStudentProfileFields .form-input { width:100%; }
+
+/* NUSA DEV v57 — mobile form layout repair (student, teacher, admin).
+   Root cause: the older 60px + 1fr grid squeezed every second field on phones. */
+@media (max-width: 640px) {
+  #teacherDashboard .add-student-grid,
+  #teacherDashboard .add-student-grid.is-admin,
+  #teacherDashboard .add-teacher-grid,
+  #teacherDashboard .add-admin-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    align-items: stretch !important;
+  }
+  #teacherDashboard .add-student-grid > *,
+  #teacherDashboard .add-teacher-grid > *,
+  #teacherDashboard .add-admin-grid > * {
+    grid-column: 1 / -1 !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #teacherDashboard .add-student-grid .form-input,
+  #teacherDashboard .add-teacher-grid .form-input,
+  #teacherDashboard .add-admin-grid .form-input,
+  #teacherDashboard .add-student-grid input,
+  #teacherDashboard .add-student-grid select,
+  #teacherDashboard .add-student-grid textarea,
+  #teacherDashboard .add-teacher-grid input,
+  #teacherDashboard .add-teacher-grid select,
+  #teacherDashboard .add-admin-grid input,
+  #teacherDashboard .add-admin-grid select {
+    display: block !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 48px;
+    box-sizing: border-box !important;
+    font-size: 16px !important;
+  }
+  #teacherDashboard .add-student-grid textarea,
+  #teacherDashboard .add-student-grid .student-notes-input {
+    min-height: 96px !important;
+    resize: vertical;
+  }
+  #teacherDashboard .add-student-grid .student-photo-field {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 12px !important;
+    overflow: hidden !important;
+  }
+  #teacherDashboard .add-student-grid .student-photo-field > span {
+    display: block !important;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+  }
+  #teacherDashboard .add-student-grid .student-photo-field input[type="file"] {
+    padding: 10px !important;
+    min-height: 54px !important;
+    font-size: 14px !important;
+  }
+  #teacherDashboard .add-student-grid .student-photo-preview {
+    width: 96px !important;
+    height: 96px !important;
+    max-width: 100%;
+    align-self: flex-start;
+  }
+  #teacherDashboard .add-student-grid .akses-box {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+  }
+  #teacherDashboard .add-student-grid .akses-box input[type="date"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  #teacherDashboard .add-student-grid #newAksesCheckboxes {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  #teacherDashboard .add-student-grid #newAksesCheckboxes .akses-chip {
+    min-width: 0 !important;
+    overflow-wrap: anywhere;
+    box-sizing: border-box !important;
+  }
+  #teacherDashboard .add-student-grid .btn-add-siswa,
+  #teacherDashboard .add-teacher-grid .btn-add-siswa,
+  #teacherDashboard .add-admin-grid .btn-add-siswa {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    justify-self: stretch !important;
+    white-space: normal !important;
+  }
+  #teacherDashboard .td-panel,
+  #teacherDashboard #tdStudents,
+  #teacherDashboard #adminTeacherPanel,
+  #teacherDashboard #adminAccountPanel {
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+}
+
+/* Keep the edit-user/profile dialog fields usable on narrow phones too. */
+@media (max-width: 640px) {
+  #editUserForm,
+  #editStudentProfileFields {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #editUserForm .form-input,
+  #editStudentProfileFields .form-input,
+  #editStudentProfileFields input,
+  #editStudentProfileFields select,
+  #editStudentProfileFields textarea {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    font-size: 16px !important;
+  }
+}
