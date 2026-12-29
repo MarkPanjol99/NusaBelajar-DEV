@@ -2000,75 +2000,48 @@ canvas {
 }
 
 
-/* NUSA DEV v47 — keep v44 layout; soften only the mobile navbar edge.
-   Deliberately avoids v45's isolated scroll viewport and large blank region. */
+/* NUSA DEV v49 — flexible bottom navigation, restore normal document scrolling.
+   Based on the approved v44 layout; intentionally avoids the isolated scroll viewport from v48. */
 @media (max-width: 767px) {
+  html, body { height: auto !important; min-height: 100% !important; overflow-x: clip !important; overflow-y: auto !important; }
+  .topbar { position: relative !important; top: auto !important; }
+  #studentHub, .hub-container {
+    height: auto !important; min-height: 0 !important; max-height: none !important;
+    overflow: visible !important; padding-top: 12px !important;
+    padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)) !important;
+    scroll-padding-top: 12px !important;
+    scroll-padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #studentHubScroll { display: contents !important; height: auto !important; max-height: none !important; overflow: visible !important; }
   #studentBottomNav.student-bottom-nav {
-    border: 1px solid rgba(226, 220, 247, 0.72) !important;
-    outline: 0 !important;
-    background: #fbfaff !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    box-shadow: 0 5px 18px rgba(105, 91, 157, 0.10) !important;
-    background-clip: padding-box !important;
+    position: fixed !important; z-index: 1000 !important;
+    left: 50% !important; right: auto !important;
+    bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
+    transform: translateX(-50%) !important;
+    width: calc(100vw - 24px) !important; max-width: 540px !important;
+    box-sizing: border-box !important;
+    display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: clamp(0px, .7vw, 4px) !important;
+    padding: 6px clamp(4px, 1.4vw, 9px) !important;
+    margin: 0 !important;
+    border: 1px solid rgba(226, 220, 247, .78) !important;
+    border-radius: 22px !important;
+    background: rgba(251, 250, 255, .98) !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    box-shadow: 0 5px 18px rgba(105, 91, 157, .12) !important;
   }
-  #studentBottomNav.student-bottom-nav::before,
-  #studentBottomNav.student-bottom-nav::after {
-    content: none !important;
-    display: none !important;
+  #studentBottomNav .bottom-nav-item {
+    min-width: 0 !important; width: 100% !important; min-height: 52px !important;
+    padding: 4px 1px !important; gap: 3px !important;
+    font-size: clamp(.56rem, 2.45vw, .68rem) !important;
+    white-space: nowrap !important; overflow: hidden !important;
   }
+  #studentBottomNav .bottom-nav-icon { font-size: clamp(1.1rem, 5vw, 1.4rem) !important; }
 }
-
-
-/* NUSA DEV v48 — structural mobile layout: scroll content ends above bottom tabs.
-   Keeps the original v44 visual system; only changes the student viewport layout. */
-@media (max-width: 767px) {
-  html:has(#studentHub:not(.hidden)), body:has(#studentHub:not(.hidden)) { height: 100%; min-height: 100%; overflow: hidden !important; }
-  #studentHub {
-    height: calc(100dvh - 86px) !important;
-    min-height: 0 !important;
-    max-height: calc(100dvh - 86px) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    overflow: hidden !important;
-    padding: 0 12px 0 !important;
-    margin: 0 auto !important;
-  }
-  #studentHubScroll {
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior-y: contain;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding: 12px 0 18px !important;
-    scroll-padding-top: 12px;
-    scroll-padding-bottom: 18px;
-  }
-  #studentHubScroll::-webkit-scrollbar { display: none; }
-  #studentBottomNav.student-bottom-nav {
-    position: relative !important;
-    left: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    flex: 0 0 auto !important;
-    width: 100% !important;
-    max-width: none !important;
-    margin: 8px auto max(8px, env(safe-area-inset-bottom, 0px)) !important;
-    z-index: 5 !important;
-    border: 1px solid rgba(226, 220, 247, .72) !important;
-    outline: 0 !important;
-    background: #fbfaff !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    box-shadow: 0 5px 18px rgba(105, 91, 157, .10) !important;
-  }
-  #studentHubScroll .hub-footer { padding-bottom: 8px; }
-}
-@media (max-width: 390px) {
-  #studentHub { height: calc(100dvh - 82px) !important; max-height: calc(100dvh - 82px) !important; }
+@media (max-width: 360px) {
+  #studentBottomNav.student-bottom-nav { width: calc(100vw - 16px) !important; border-radius: 18px !important; }
+  #studentBottomNav .bottom-nav-item { font-size: .53rem !important; }
 }
 @media (min-width: 768px) {
-  #studentHubScroll { display: contents; }
+  #studentHubScroll { display: contents !important; }
 }
