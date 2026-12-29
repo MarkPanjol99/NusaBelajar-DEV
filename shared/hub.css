@@ -2018,3 +2018,57 @@ canvas {
     display: none !important;
   }
 }
+
+
+/* NUSA DEV v48 — structural mobile layout: scroll content ends above bottom tabs.
+   Keeps the original v44 visual system; only changes the student viewport layout. */
+@media (max-width: 767px) {
+  html:has(#studentHub:not(.hidden)), body:has(#studentHub:not(.hidden)) { height: 100%; min-height: 100%; overflow: hidden !important; }
+  #studentHub {
+    height: calc(100dvh - 86px) !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 86px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    padding: 0 12px 0 !important;
+    margin: 0 auto !important;
+  }
+  #studentHubScroll {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 12px 0 18px !important;
+    scroll-padding-top: 12px;
+    scroll-padding-bottom: 18px;
+  }
+  #studentHubScroll::-webkit-scrollbar { display: none; }
+  #studentBottomNav.student-bottom-nav {
+    position: relative !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 8px auto max(8px, env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 5 !important;
+    border: 1px solid rgba(226, 220, 247, .72) !important;
+    outline: 0 !important;
+    background: #fbfaff !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 5px 18px rgba(105, 91, 157, .10) !important;
+  }
+  #studentHubScroll .hub-footer { padding-bottom: 8px; }
+}
+@media (max-width: 390px) {
+  #studentHub { height: calc(100dvh - 82px) !important; max-height: calc(100dvh - 82px) !important; }
+}
+@media (min-width: 768px) {
+  #studentHubScroll { display: contents; }
+}
