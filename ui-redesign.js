@@ -83,17 +83,28 @@
     });
     observer.observe(dashboard, {attributes:true,attributeFilter:['class']});
   }
-  let initialTab = 'home';
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const requested = params.get('nusaTab');
-    const remembered = sessionStorage.getItem('nusa:returnTab');
-    if (['home','learn','games','rewards','profile'].includes(requested)) initialTab = requested;
-    else if (['home','learn','games','rewards','profile'].includes(remembered)) initialTab = remembered;
-    sessionStorage.removeItem('nusa:returnTab');
-  } catch (_) {}
-  setTab(initialTab,{noScroll:true});
-  if (window.location.search.includes('nusaTab=')) {
-    try { window.history.replaceState({}, '', window.location.pathname); } catch (_) {}
+  // Kontrol musik/suara dipindahkan ke panel ringkas agar header tidak penuh.
+  const audioToggle = $('btnAudioSettings');
+  const audioPanel = $('audioSettingsPanel');
+  if (audioToggle && audioPanel) {
+    const closeAudioPanel = () => {
+      audioPanel.classList.add('hidden');
+      audioToggle.setAttribute('aria-expanded', 'false');
+    };
+    audioToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const willOpen = audioPanel.classList.contains('hidden');
+      audioPanel.classList.toggle('hidden', !willOpen);
+      audioToggle.setAttribute('aria-expanded', String(willOpen));
+    });
+    audioPanel.addEventListener('click', (event) => event.stopPropagation());
+    document.addEventListener('click', (event) => {
+      if (!audioPanel.contains(event.target) && !audioToggle.contains(event.target)) closeAudioPanel();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeAudioPanel();
+    });
   }
+
+  setTab('home',{noScroll:true});
 })();
