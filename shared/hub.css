@@ -2153,3 +2153,82 @@ html, body {
 .staff-bottom-item.is-active, .staff-bottom-item[aria-current="location"] { color: #6747bd !important; background: #eee8ff !important; }
 .staff-bottom-item:hover, .staff-bottom-item:focus-visible { color: #5b35b5 !important; background: #f0ebff !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+/* NUSA DEV v54 — final staff palette polish + prevent the student Add button clipping.
+   CSS-only: preserves all existing markup, event handlers, and data operations. */
+:root {
+  --staff-lavender: #f2eeff;
+  --staff-lavender-soft: #faf8ff;
+  --staff-purple: #805fe5;
+  --staff-purple-dark: #6747bd;
+  --staff-border: #e4dcfa;
+}
+#teacherDashboard .td-panel,
+#teacherDashboard .akses-box,
+#teacherDashboard .rekap-row {
+  background-color: rgba(255,255,255,.96);
+  border-color: var(--staff-border) !important;
+}
+#teacherDashboard .akses-box {
+  background: linear-gradient(145deg, #fcfbff, #f6f2ff) !important;
+}
+#teacherDashboard .akses-chip {
+  background: #fff !important;
+  color: #39334f !important;
+  border-color: #ded6f4 !important;
+}
+#teacherDashboard .akses-chip:has(input:checked) {
+  background: #f0ebff !important;
+  border-color: #b9a8f3 !important;
+  color: #5536aa !important;
+}
+#teacherDashboard .akses-chip input { accent-color: var(--staff-purple); }
+#teacherDashboard .btn-save,
+#teacherDashboard .btn-add-siswa,
+#teacherDashboard .btn-add-admin,
+#teacherDashboard .btn-add-guru,
+#teacherDashboard .btn-add-teacher {
+  background: linear-gradient(135deg, #9678f1, #6f50d6) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  font-weight: 800;
+}
+/* The student creation button must not shrink to the width of a grid track. */
+#teacherDashboard #newAksesCheckboxes + .btn-add-siswa,
+#teacherDashboard .add-student-grid > .btn-add-siswa,
+#teacherDashboard form:has(#newAksesCheckboxes) > .btn-add-siswa {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: max-content !important;
+  min-width: 132px !important;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 11px 22px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  justify-self: start;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+#teacherDashboard .form-input,
+#teacherDashboard input:not([type="checkbox"]),
+#teacherDashboard select {
+  border-color: #ded7f2;
+}
+#staffBottomNav.staff-bottom-nav {
+  background: rgba(251,250,255,.98) !important;
+  border-color: #e4dcfa !important;
+}
+@media (max-width: 760px) {
+  #teacherDashboard #newAksesCheckboxes + .btn-add-siswa,
+  #teacherDashboard .add-student-grid > .btn-add-siswa,
+  #teacherDashboard form:has(#newAksesCheckboxes) > .btn-add-siswa {
+    grid-column: 1 / -1 !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #teacherDashboard { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
+}
