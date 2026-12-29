@@ -1,4 +1,4 @@
-/* NUSA UI structural redesign v33 — navigation controller only.
+/* NUSA UI structural redesign v34 — student profile navigation fix.
  * Preserves original hub.js and backend API behavior.
  */
 (() => {
@@ -12,6 +12,7 @@
   const overview = $('homeOverview');
   const worlds = $('worldsSection');
   const learnHeading = $('learnPageHeading');
+  const profilePage = $('studentProfilePage');
   const nav = $('studentBottomNav');
   const tabs = Array.from(document.querySelectorAll('.bottom-nav-item'));
 
@@ -20,8 +21,10 @@
     if (isTeacher) return;
     const normalized = ['home','learn','games','rewards','profile'].includes(tab) ? tab : 'home';
 
+    const isProfile = normalized === 'profile';
     if (hero) hero.classList.toggle('view-hidden', normalized !== 'home');
     if (overview) overview.classList.toggle('view-hidden', normalized !== 'home');
+    if (profilePage) profilePage.classList.toggle('view-hidden', !isProfile);
     if (worlds) worlds.classList.toggle('view-hidden', !['learn','games'].includes(normalized));
     if (learnHeading) {
       learnHeading.classList.toggle('view-hidden', !['learn','games'].includes(normalized));
@@ -57,15 +60,15 @@
       if (overview) overview.classList.remove('view-hidden');
       if (worlds) worlds.classList.add('view-hidden');
     } else if (normalized === 'profile') {
-      const editName = $('btnEditName');
-      if (editName && !editName.classList.contains('hidden')) editName.click();
-      else {
-        const login = $('btnOpenLogin');
-        if (login && !login.classList.contains('hidden')) login.click();
-      }
-      if (hero) hero.classList.remove('view-hidden');
-      if (overview) overview.classList.remove('view-hidden');
+      // Open the actual student profile page; do not launch the nickname dialog.
+      if (profilePage) profilePage.classList.remove('view-hidden');
+      if (hero) hero.classList.add('view-hidden');
+      if (overview) overview.classList.add('view-hidden');
+      if (learnHeading) learnHeading.classList.add('view-hidden');
       if (worlds) worlds.classList.add('view-hidden');
+      if (typeof window.NUSA_RENDER_STUDENT_PROFILE === 'function') {
+        window.NUSA_RENDER_STUDENT_PROFILE();
+      }
     }
     if (!opts.noScroll) window.scrollTo({top:0,behavior:'smooth'});
   }
@@ -83,28 +86,5 @@
     });
     observer.observe(dashboard, {attributes:true,attributeFilter:['class']});
   }
-  // Kontrol musik/suara dipindahkan ke panel ringkas agar header tidak penuh.
-  const audioToggle = $('btnAudioSettings');
-  const audioPanel = $('audioSettingsPanel');
-  if (audioToggle && audioPanel) {
-    const closeAudioPanel = () => {
-      audioPanel.classList.add('hidden');
-      audioToggle.setAttribute('aria-expanded', 'false');
-    };
-    audioToggle.addEventListener('click', (event) => {
-      event.stopPropagation();
-      const willOpen = audioPanel.classList.contains('hidden');
-      audioPanel.classList.toggle('hidden', !willOpen);
-      audioToggle.setAttribute('aria-expanded', String(willOpen));
-    });
-    audioPanel.addEventListener('click', (event) => event.stopPropagation());
-    document.addEventListener('click', (event) => {
-      if (!audioPanel.contains(event.target) && !audioToggle.contains(event.target)) closeAudioPanel();
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeAudioPanel();
-    });
-  }
-
   setTab('home',{noScroll:true});
 })();
