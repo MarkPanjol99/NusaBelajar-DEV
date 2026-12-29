@@ -203,12 +203,48 @@
 async function fileToDataUrl(file) {
   if (!file) return "";
   if (!/^image\/(jpeg|png|webp)$/.test(file.type || "")) throw new Error("Gunakan foto JPG, PNG, atau WebP.");
-  if (file.size > 500 * 1024) throw new Error("Ukuran foto maksimal 500 KB.");
-  return await new Promise((resolve, reject) => {
+  if (file.size > 12 * 1024 * 1024) throw new Error("Ukuran foto asli maksimal 12 MB sebelum dikompres.");
+
+  // Kompres foto di perangkat: sisi terpanjang maks. 800 px, target file di bawah 450 KB.
+  const sourceUrl = await new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result || ""));
     reader.onerror = () => reject(new Error("Foto gagal dibaca."));
     reader.readAsDataURL(file);
+  });
+  const image = await new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("Format foto tidak dapat dibuka."));
+    img.src = sourceUrl;
+  });
+  const maxSide = 800;
+  const scale = Math.min(1, maxSide / Math.max(image.naturalWidth || image.width, image.naturalHeight || image.height));
+  let width = Math.max(1, Math.round((image.naturalWidth || image.width) * scale));
+  let height = Math.max(1, Math.round((image.naturalHeight || image.height) * scale));
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  if (!ctx) throw new Error("Perangkat tidak mendukung kompresi foto.");
+  let blob = null;
+  for (let pass = 0; pass < 5; pass++) {
+    canvas.width = width;
+    canvas.height = height;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+    ctx.drawImage(image, 0, 0, width, height);
+    const quality = [0.82, 0.72, 0.62, 0.52, 0.42][pass];
+    blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
+    if (blob && blob.size <= 450 * 1024) break;
+    width = Math.max(1, Math.round(width * 0.85));
+    height = Math.max(1, Math.round(height * 0.85));
+  }
+  if (!blob) throw new Error("Foto gagal dikompres.");
+  if (blob.size > 500 * 1024) throw new Error("Foto masih terlalu besar setelah dikompres. Coba pilih foto lain.");
+  return await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => reject(new Error("Hasil kompresi foto gagal dibaca."));
+    reader.readAsDataURL(blob);
   });
 }
 
@@ -1659,8 +1695,8 @@ startAutomaticSessionCheck();
       const kontakWali = (document.getElementById("newStudentKontakWali")?.value || "").trim();
       const catatanGuru = (document.getElementById("newStudentCatatanGuru")?.value || "").trim();
       const photoFile = document.getElementById("newStudentPhoto")?.files?.[0] || null;
-      if (photoFile && (photoFile.size > 500 * 1024 || !/^image\/(jpeg|png|webp)$/.test(photoFile.type || ""))) {
-        return showToast("Foto harus JPG/PNG/WebP dan maksimal 500 KB");
+      if (photoFile && (!/^image\/(jpeg|png|webp)$/.test(photoFile.type || "") || photoFile.size > 12 * 1024 * 1024)) {
+        return showToast("Pilih foto JPG/PNG/WebP dengan ukuran asli maksimal 12 MB");
       }
 
       if (!nama || !username || password.length < 4) {
@@ -1746,8 +1782,8 @@ startAutomaticSessionCheck();
       const kontakWali = role === "siswa" ? (document.getElementById("editStudentKontakWali")?.value || "").trim() : "";
       const catatanGuru = role === "siswa" ? (document.getElementById("editStudentCatatanGuru")?.value || "").trim() : "";
       const photoFile = role === "siswa" ? (document.getElementById("editStudentPhoto")?.files?.[0] || null) : null;
-      if (photoFile && (photoFile.size > 500 * 1024 || !/^image\/(jpeg|png|webp)$/.test(photoFile.type || ""))) {
-        return showToast("Foto harus JPG/PNG/WebP dan maksimal 500 KB");
+      if (photoFile && (!/^image\/(jpeg|png|webp)$/.test(photoFile.type || "") || photoFile.size > 12 * 1024 * 1024)) {
+        return showToast("Pilih foto JPG/PNG/WebP dengan ukuran asli maksimal 12 MB");
       }
 
       if (!nama || !username || !/^[a-z0-9._-]{3,24}$/.test(username)) {
