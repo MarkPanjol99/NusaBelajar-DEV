@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="shared/hub.css?v=52" />
+  <link rel="stylesheet" href="shared/hub.css?v=53" />
 </head>
 <body>
   <!-- Musik Latar Beranda -->
@@ -554,6 +554,18 @@
           <option value="🐼">🐼</option>
           <option value="🌟">🌟</option>
         </select>
+        <label class="student-photo-field" for="newStudentPhoto">
+          <span>📷 Foto siswa <small>JPG/PNG/WebP · maks. 500 KB</small></span>
+          <input id="newStudentPhoto" class="form-input" type="file" accept="image/jpeg,image/png,image/webp" />
+          <img id="newStudentPhotoPreview" class="student-photo-preview hidden" alt="Pratinjau foto siswa" />
+        </label>
+        <input id="newStudentTanggalLahir" class="form-input" type="date" aria-label="Tanggal lahir siswa" title="Tanggal lahir" />
+        <select id="newStudentJenisKelamin" class="form-input" aria-label="Jenis kelamin">
+          <option value="">Jenis kelamin (opsional)</option><option value="Perempuan">Perempuan</option><option value="Laki-laki">Laki-laki</option>
+        </select>
+        <input id="newStudentNamaWali" class="form-input" type="text" maxlength="80" placeholder="Nama orang tua/wali (opsional)" autocomplete="off" />
+        <input id="newStudentKontakWali" class="form-input" type="text" maxlength="40" placeholder="Kontak orang tua/wali (opsional)" autocomplete="off" />
+        <textarea id="newStudentCatatanGuru" class="form-input student-notes-input" maxlength="1000" rows="2" placeholder="Catatan perkembangan siswa (opsional)"></textarea>
         <input id="newStudentName" class="form-input" type="text" maxlength="50" placeholder="Nama lengkap siswa" required autocomplete="off" />
         <input id="newStudentUsername" class="form-input" type="text" maxlength="24" placeholder="Username (tanpa spasi)" required autocomplete="off" />
         <input id="newStudentPassword" class="form-input" type="password" minlength="4" maxlength="32" placeholder="Password" required autocomplete="new-password" />
@@ -736,6 +748,21 @@
           <label class="form-label" for="editUserAvatar">Avatar</label>
           <select id="editUserAvatar" class="form-input"></select>
         </div>
+        <div id="editStudentProfileFields" class="hidden">
+          <label class="form-label" for="editStudentPhoto">Foto Profil Siswa (JPG/PNG/WebP, maks. 500 KB)</label>
+          <input id="editStudentPhoto" class="form-input" type="file" accept="image/jpeg,image/png,image/webp" />
+          <img id="editStudentPhotoPreview" class="student-photo-preview hidden" alt="Pratinjau foto profil siswa" />
+          <label class="form-label" for="editStudentTanggalLahir">Tanggal Lahir</label>
+          <input id="editStudentTanggalLahir" class="form-input" type="date" />
+          <label class="form-label" for="editStudentJenisKelamin">Jenis Kelamin</label>
+          <select id="editStudentJenisKelamin" class="form-input"><option value="">Belum diisi</option><option value="Perempuan">Perempuan</option><option value="Laki-laki">Laki-laki</option></select>
+          <label class="form-label" for="editStudentNamaWali">Nama Orang Tua/Wali</label>
+          <input id="editStudentNamaWali" class="form-input" type="text" maxlength="80" />
+          <label class="form-label" for="editStudentKontakWali">Kontak Orang Tua/Wali</label>
+          <input id="editStudentKontakWali" class="form-input" type="text" maxlength="40" />
+          <label class="form-label" for="editStudentCatatanGuru">Catatan Perkembangan Guru</label>
+          <textarea id="editStudentCatatanGuru" class="form-input student-notes-input" maxlength="1000" rows="3"></textarea>
+        </div>
 
         <label class="form-label" for="editUserName">Nama Lengkap</label>
         <input id="editUserName" class="form-input" type="text" maxlength="50" required autocomplete="off" />
@@ -792,7 +819,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="config.js?v=21"></script>
-  <script src="hub.js?v=36"></script>
+  <script src="hub.js?v=37"></script>
   <script src="ui-redesign.js?v=37" defer></script>
   <script src="../../shared/nusa_tts.js?v=1"></script>
 
