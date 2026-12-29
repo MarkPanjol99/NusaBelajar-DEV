@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="shared/hub.css?v=51" />
+  <link rel="stylesheet" href="shared/hub.css?v=52" />
 </head>
 <body>
   <!-- Musik Latar Beranda -->
@@ -458,13 +458,13 @@
       </div>
     </section>
 
-    <!-- Navigasi khusus dashboard Guru/Admin; terpisah dari navbar anak. -->
-    <nav class="staff-dashboard-nav" aria-label="Navigasi Dashboard Guru dan Admin">
-      <a class="staff-nav-link" href="#tdOverview" data-staff-nav="overview"><span aria-hidden="true">▦</span><span>Ringkasan</span></a>
-      <a class="staff-nav-link" href="#tdStudents" data-staff-nav="students"><span aria-hidden="true">👧</span><span>Siswa</span></a>
-      <a class="staff-nav-link staff-nav-admin" href="#adminTeacherPanel" data-staff-nav="teachers"><span aria-hidden="true">👩‍🏫</span><span>Guru</span></a>
-      <a class="staff-nav-link staff-nav-admin" href="#adminAccountPanel" data-staff-nav="admins"><span aria-hidden="true">🛡️</span><span>Admin</span></a>
-      <a class="staff-nav-link" href="#tdActivityLogs" data-staff-nav="activity"><span aria-hidden="true">📜</span><span>Aktivitas</span></a>
+    <!-- Navbar bawah khusus Guru/Admin. Fungsi berbeda dari navbar anak. -->
+    <nav id="staffBottomNav" class="staff-bottom-nav" aria-label="Navigasi bawah Dashboard Guru dan Admin">
+      <a class="staff-bottom-item is-active" href="#tdOverview" data-staff-nav="overview"><span class="staff-bottom-icon" aria-hidden="true">▦</span><span>Dashboard</span></a>
+      <a class="staff-bottom-item" href="#tdStudents" data-staff-nav="students"><span class="staff-bottom-icon" aria-hidden="true">👧</span><span>Siswa</span></a>
+      <a class="staff-bottom-item" href="#tdStudentRecap" data-staff-nav="recap"><span class="staff-bottom-icon" aria-hidden="true">★</span><span>Rekap</span></a>
+      <a class="staff-bottom-item" href="#tdActivityLogs" data-staff-nav="activity"><span class="staff-bottom-icon" aria-hidden="true">📜</span><span>Aktivitas</span></a>
+      <a class="staff-bottom-item staff-bottom-admin" href="#adminTeacherPanel" data-staff-nav="manage"><span class="staff-bottom-icon" aria-hidden="true">⚙</span><span>Kelola</span></a>
     </nav>
 
     <section id="tdOverview" class="td-stats">
@@ -795,5 +795,23 @@
   <script src="hub.js?v=36"></script>
   <script src="ui-redesign.js?v=37" defer></script>
   <script src="../../shared/nusa_tts.js?v=1"></script>
+
+<script>
+/* DEV v52: highlight the selected staff bottom-nav item without changing app/API logic. */
+(function () {
+  const nav = document.getElementById('staffBottomNav');
+  if (!nav) return;
+  nav.addEventListener('click', function (event) {
+    const link = event.target.closest('a[data-staff-nav]');
+    if (!link) return;
+    nav.querySelectorAll('a[data-staff-nav]').forEach(function (item) {
+      item.classList.toggle('is-active', item === link);
+      if (item === link) item.setAttribute('aria-current', 'location');
+      else item.removeAttribute('aria-current');
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
