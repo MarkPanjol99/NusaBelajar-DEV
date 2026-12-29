@@ -170,12 +170,12 @@ const LEVEL_META = {
     title: "Level 10: Surat Pendek",
     badge: "Level 10",
     short: "Surat Pendek",
-    sub: "Al-Fatihah + 37 surat Juz Amma + murottal",
+    sub: "12 surat Juz Amma + murotal",
     icon: "🌙",
     isArabIcon: false,
     cat: "hafalan",
     themeNum: 10,
-    knownTotal: 38,
+    knownTotal: 12,
     unit: "Surat",
     tags: ["Juz Amma", "Murotal"],
     previews: ["الفاتحة", "الإخلاص", "الفلق"],
@@ -243,8 +243,10 @@ function markItemDone(key, itemId, addLevelStars = 0) {
   const lv = prog.levels[key];
   if (!Array.isArray(lv.done)) lv.done = [];
   const idStr = String(itemId);
+  let newlyAdded = false;
   if (idStr !== "" && !lv.done.includes(idStr)) {
     lv.done.push(idStr);
+    newlyAdded = true;
   }
   if (addLevelStars > 0) {
     lv.stars = (Number(lv.stars) || 0) + addLevelStars;
@@ -252,6 +254,17 @@ function markItemDone(key, itemId, addLevelStars = 0) {
   prog.lastLevel = key;
   prog.lastTs = Date.now();
   saveProgressData(prog);
+  const reportKey = `${key}:${idStr}`;
+  if (idStr !== "" && state.mode !== "quiz" && !reportedLearningItemResults.has(reportKey) && typeof window.nusaSaveLearningResult === "function") {
+    reportedLearningItemResults.add(reportKey);
+    window.nusaSaveLearningResult({
+      modul: "mengaji",
+      modulId: `${key}-${idStr}`,
+      judulModul: `Materi mengaji selesai: ${LEVEL_META[key].title}`,
+      skorBenar: 1,
+      totalSoal: 1
+    });
+  }
 }
 
 function escapeHtml(str) {
@@ -275,10 +288,14 @@ const state = {
   stars: Number(localStorage.getItem("nusa_ayo_mengaji_stars") || 0),
   sfxEnabled: localStorage.getItem("nusa_ayo_mengaji_sfx") !== "off",
   musicEnabled: localStorage.getItem("nusa_ayo_mengaji_music") !== "off",
-  quizLocked: false
+  quizLocked: false,
+  quizBatchCorrect: 0,
+  quizBatchAnswered: 0,
+  quizBatchNumber: 1
 };
 
 const murotalAudio = new Audio();
+let quizAutoAdvanceTimer = null;
 
 const els = {
   bgmHome: document.getElementById("bgmHome"),
@@ -809,6 +826,7 @@ function renderLevelPills(activeKey) {
 
 // --- Navigasi Layar ---
 const ROUTE_KEY = "nusa_mengaji_route_v1";
+const reportedLearningItemResults = new Set();
 function saveRoute(screenName, levelKey = "") {
   try {
     sessionStorage.setItem(ROUTE_KEY, JSON.stringify({ view: screenName, level: levelKey }));
@@ -820,6 +838,8 @@ function saveRoute(screenName, levelKey = "") {
 }
 
 function showScreen(screenName, title = "NUSA Ayo Mengaji") {
+  clearTimeout(quizAutoAdvanceTimer);
+  quizAutoAdvanceTimer = null;
   if (screenName === "home") { screenName = "menu"; title = "NUSA Ayo Mengaji"; }
   stopAllAudio();
   state.screen = screenName;
@@ -890,7 +910,12 @@ async function loadLevelData(levelKey) {
 }
 
 async function openLevel(levelKey, opts = {}) {
+  if (!LEVEL_META[levelKey]) return;
+  if (state.currentLevel && state.quizBatchAnswered > 0) saveMengajiQuizBatch(state.currentLevel);
   state.currentLevel = levelKey;
+  state.quizBatchCorrect = 0;
+  state.quizBatchAnswered = 0;
+  state.quizBatchNumber = 1;
   const prog = loadProgressData();
   state.itemIndex = opts.resumeIndex && prog.lastLevel === levelKey ? prog.lastIndex : 0;
   showScreen("level", LEVEL_META[levelKey].title);
@@ -908,6 +933,8 @@ async function openLevel(levelKey, opts = {}) {
 }
 
 function setMode(mode) {
+  clearTimeout(quizAutoAdvanceTimer);
+  quizAutoAdvanceTimer = null;
   stopAllAudio();
   state.mode = mode;
   els.tabLearn.classList.toggle("active", mode === "learn");
@@ -1102,18 +1129,6 @@ async function fetchSurahFromEquran(nomor) {
   return json.data;
 }
 
-// DEV candidate: user-approved source is Anak Cerdas Indonesia (ACI), Murottal Anak Metode Ummi.
-// YouTube embeds are used only for individually verified ACI videos; no unrelated qari fallback.
-const ACI_CHILD_QARI_VIDEOS = {
-  89:  { id: "nSLbAgxGzr0", title: "Al-Fajr" },       // ACI - Surat Al-Fajr
-  94:  { id: "lOYLcZcY_i0", title: "Asy-Syarh / Al-Insyirah" }, // ACI - Surat Al-Insyorah
-  104: { id: "z0QKXGr6wIc", title: "Al-Humazah" },    // ACI - Surat Al-Humazah
-  112: { id: "WjtAXEiowUE", title: "Al-Ikhlas" }      // ACI - Surat Al-Ikhlas
-};
-function getAciChildQariVideo(nomor) {
-  return ACI_CHILD_QARI_VIDEOS[Number(nomor)] || null;
-}
-
 async function renderSurahStage(data) {
   const current = data[state.itemIndex];
   const prog = loadProgressData();
@@ -1132,7 +1147,7 @@ async function renderSurahStage(data) {
       <div class="surah-pills">${pills}</div>
       <div id="surahBody">
         <div class="spinner"></div>
-        <p style="font-weight:700;color:var(--muted);">Memuat ayat dan audio murottal...</p>
+        <p style="font-weight:700;color:var(--muted);">Memuat surat &amp; audio murotal dari equran.id...</p>
       </div>
     </div>
   `;
@@ -1149,12 +1164,15 @@ async function renderSurahStage(data) {
   const bodyEl = document.getElementById("surahBody");
   try {
     const surah = await fetchSurahFromEquran(current.nomor);
-    const aciVideo = getAciChildQariVideo(current.nomor);
+    const fullAudioUrl = surah.audioFull?.["05"] || surah.audioFull?.["01"] || "";
     const ayahsHtml = surah.ayat
       .map(
         (a) => `
         <div class="ayah-card">
-          <div class="ayah-head"><span class="ayah-num">Ayat ${a.nomorAyat}</span></div>
+          <div class="ayah-head">
+            <span class="ayah-num">Ayat ${a.nomorAyat}</span>
+            <button class="ayah-play-btn" data-audio="${escapeHtml(a.audio?.["05"] || a.audio?.["01"] || "")}" data-arab="${escapeHtml(a.teksArab)}">🔊 Putar</button>
+          </div>
           <p class="ayah-arab">${escapeHtml(a.teksArab)}</p>
           <p class="ayah-latin">${escapeHtml(a.teksLatin)}</p>
           <p class="ayah-id">${escapeHtml(a.teksIndonesia)}</p>
@@ -1165,17 +1183,21 @@ async function renderSurahStage(data) {
     bodyEl.innerHTML = `
       <h3 style="margin:6px 0 4px;color:#065f46;">${escapeHtml(surah.namaLatin)} (${escapeHtml(surah.nama)}) ${isDone ? `<span class="item-done-pill" style="margin-left:6px;vertical-align:middle;">✓ Hafal</span>` : ""}</h3>
       <p style="margin:0 0 12px;font-weight:700;color:var(--muted);">${escapeHtml(surah.arti)} · ${surah.jumlahAyat} ayat</p>
-      ${aciVideo ? `
-        <p class="meaning-text" style="margin:0 0 10px;">Murottal anak pilihan: Anak Cerdas Indonesia — Metode Ummi. Video ditampilkan dari YouTube; perlu koneksi internet.</p>
-        <div style="position:relative;width:100%;aspect-ratio:16/9;margin:0 0 14px;border-radius:14px;overflow:hidden;background:#111;">
-          <iframe title="Murottal anak ACI ${escapeHtml(aciVideo.title)}" src="https://www.youtube-nocookie.com/embed/${aciVideo.id}?rel=0" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>` : `<p class="meaning-text" style="margin:0 0 10px;">Rekaman Anak Cerdas Indonesia untuk surat ini belum terverifikasi. Kami tidak menggantinya diam-diam dengan qari lain. Teks ayat tetap tersedia sambil menunggu rekaman yang cocok.</p>`}
       <div class="action-row" style="margin-bottom:14px;">
+        <button id="btnPlayFullSurah" class="btn btn-primary">▶️ Putar Full Murotal</button>
+        <button id="btnStopSurah" class="btn btn-secondary">⏹️ Berhenti</button>
         <button id="btnSurahStar" class="btn btn-accent">⭐ Sudah Hafal!</button>
       </div>
       <div class="ayah-list">${ayahsHtml}</div>
     `;
 
+    document.getElementById("btnPlayFullSurah").addEventListener("click", () => {
+      playAudioUrl(fullAudioUrl, "", "ar-SA");
+      showToast(`Memutar murotal ${surah.namaLatin}`);
+    });
+    document.getElementById("btnStopSurah").addEventListener("click", () => {
+      stopAllAudio();
+    });
     document.getElementById("btnSurahStar").addEventListener("click", () => {
       addStar(1, `MasyaAllah! Surat ${surah.namaLatin} ⭐`, {
         levelKey: "level10",
@@ -1184,11 +1206,16 @@ async function renderSurahStage(data) {
       });
       renderSurahStage(data);
     });
+    bodyEl.querySelectorAll(".ayah-play-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        playAudioUrl(btn.dataset.audio, btn.dataset.arab, "ar-SA");
+      });
+    });
   } catch (err) {
     bodyEl.innerHTML = `
       <div class="arab-stage-box">
         <h3 style="margin:0 0 6px;">${escapeHtml(current.nama)}</h3>
-        <p class="meaning-text">Koneksi internet diperlukan untuk memuat teks ayat dari EQuran. Rekaman ACI hanya ditampilkan untuk surat yang sumber videonya sudah diverifikasi.</p>
+        <p class="meaning-text">Koneksi internet diperlukan untuk memuat ayat &amp; audio murotal dari <code>equran.id</code>.</p>
       </div>
     `;
   }
@@ -1233,7 +1260,34 @@ function getQuizPool(key) {
   }));
 }
 
+function saveMengajiQuizBatch(levelKey) {
+  const total = state.quizBatchAnswered;
+  if (!total) return;
+  const batchNumber = state.quizBatchNumber;
+  const correct = state.quizBatchCorrect;
+  if (typeof window.nusaSaveLearningResult === "function") {
+    window.nusaSaveLearningResult({
+      modul: "mengaji",
+      modulId: `${levelKey}-kuis-${batchNumber}`,
+      judulModul: `${LEVEL_META[levelKey] ? LEVEL_META[levelKey].title : levelKey} — Kuis ${batchNumber} (${total} soal)`,
+      skorBenar: correct,
+      totalSoal: total
+    });
+  }
+  state.quizBatchNumber += 1;
+  state.quizBatchCorrect = 0;
+  state.quizBatchAnswered = 0;
+}
+
+function registerMengajiQuizAnswer(levelKey, isCorrect) {
+  state.quizBatchAnswered += 1;
+  if (isCorrect) state.quizBatchCorrect += 1;
+  if (state.quizBatchAnswered >= 10) saveMengajiQuizBatch(levelKey);
+}
+
 function renderQuiz() {
+  clearTimeout(quizAutoAdvanceTimer);
+  quizAutoAdvanceTimer = null;
   const key = state.currentLevel;
   const pool = getQuizPool(key);
   if (!pool.length) {
@@ -1281,6 +1335,7 @@ function renderQuiz() {
       if (window.hentikanSuaraNusa) window.hentikanSuaraNusa();
       state.quizLocked = true;
       const chosen = btn.dataset.opt;
+      registerMengajiQuizAnswer(key, chosen === correct.answer);
       if (chosen === correct.answer) {
         btn.classList.add("correct");
         addStar(1, "MasyaAllah, Benar! +1 Bintang ⭐", {
@@ -1295,7 +1350,17 @@ function renderQuiz() {
         const rightBtn = optButtons.find((b) => b.dataset.opt === correct.answer);
         if (rightBtn) rightBtn.classList.add("correct");
       }
-      document.getElementById("btnNextQ").classList.remove("hidden");
+      const nextBtn = document.getElementById("btnNextQ");
+      nextBtn.classList.remove("hidden");
+      nextBtn.disabled = true;
+      nextBtn.textContent = "Soal berikutnya otomatis…";
+      clearTimeout(quizAutoAdvanceTimer);
+      quizAutoAdvanceTimer = setTimeout(() => {
+        quizAutoAdvanceTimer = null;
+        if (state.screen !== "level" || state.mode !== "quiz" || !state.quizLocked) return;
+        stopAllAudio();
+        renderQuiz();
+      }, 2100);
     });
   });
 
