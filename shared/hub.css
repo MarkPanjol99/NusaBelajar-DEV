@@ -1576,3 +1576,103 @@ canvas {
   .brand-logo-badge { width: 32px; height: 32px; }
   .icon-control { width: 35px; height: 35px; }
 }
+
+
+/* =========================================================
+   NUSA DEV v38 — login & profile palette alignment
+   Palet selaras beranda: lavender, ungu, putih, pastel.
+   CSS only: tidak mengubah autentikasi atau alur data.
+   ========================================================= */
+:root {
+  --nusa-bg-soft: #F5F2FF;
+  --nusa-purple: #6045B5;
+  --nusa-purple-dark: #48377E;
+  --nusa-purple-light: #E8E1FF;
+  --nusa-ink: #30264A;
+  --nusa-muted: #77758D;
+  --nusa-green-soft: #E3F6E8;
+  --nusa-peach-soft: #FFF0DD;
+}
+
+/* Login overlay */
+.login-overlay {
+  background:
+    radial-gradient(circle at 12% 12%, rgba(232,225,255,.95), transparent 38%),
+    radial-gradient(circle at 88% 18%, rgba(255,240,221,.82), transparent 34%),
+    linear-gradient(180deg, #F5F2FF 0%, #FBFAFF 100%);
+}
+.login-card {
+  border: 1px solid #E1D9FA;
+  background: rgba(255,255,255,.98);
+  box-shadow: 0 24px 60px rgba(72,55,126,.16), 0 6px 0 #E8E1FF;
+}
+.login-head h2 { color: var(--nusa-purple-dark); }
+.backend-pill { background: #F0EDFF; color: var(--nusa-purple-dark); }
+.backend-pill.online { background: var(--nusa-green-soft); color: #25633B; }
+.login-tabs { background: #F2EEFF; }
+.login-tab { color: #77718E; }
+.login-tab.active {
+  background: #FFFFFF;
+  color: var(--nusa-purple);
+  box-shadow: 0 3px 10px rgba(96,69,181,.14);
+}
+.form-input, .name-form input {
+  border-color: #DCD5F3;
+  background: #FFFFFF;
+  color: var(--nusa-ink);
+}
+.form-input:focus, .name-form input:focus {
+  border-color: var(--nusa-purple);
+  box-shadow: 0 0 0 4px rgba(96,69,181,.14);
+}
+.btn-login-submit {
+  background: linear-gradient(135deg, #765DD0, #6045B5);
+  box-shadow: 0 4px 0 #48377E;
+}
+.btn-teacher-submit {
+  background: linear-gradient(135deg, #6045B5, #48377E);
+  box-shadow: 0 4px 0 #392B68;
+}
+.form-error { background: #FFF0F0; color: #A52828; }
+.modal-close {
+  color: #625B7D;
+  background: #F2EEFF;
+  border-color: #E1D9FA;
+}
+.modal-close:hover { background: #E8E1FF; }
+
+/* Profile entry point and child-name editing modal */
+.name-chip {
+  color: var(--nusa-purple-dark);
+  background: #F0EDFF;
+  border-color: #DCD3FA;
+}
+.name-chip:hover { background: #E8E1FF; }
+#nameModal .modal-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBFAFF 100%);
+  border: 1px solid #E1D9FA;
+  box-shadow: 0 24px 60px rgba(72,55,126,.18);
+}
+#nameModal .modal-header h3 { color: var(--nusa-purple-dark); }
+#nameModal .modal-sub { color: var(--nusa-muted); }
+#nameModal .name-form .btn-save {
+  background: linear-gradient(135deg, #765DD0, #6045B5);
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 #48377E;
+}
+#nameModal .name-form .btn-save:hover { filter: brightness(1.04); }
+
+/* Keep accessible focus visible */
+.login-tab:focus-visible,
+.btn-login-submit:focus-visible,
+.name-chip:focus-visible,
+#nameModal .name-form .btn-save:focus-visible {
+  outline: 3px solid #A99AF0;
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .login-overlay { padding: 14px; }
+  .login-card { border-radius: 24px; padding: 24px 18px 20px; }
+  .login-mascot { width: 78px; height: 78px; }
+}
