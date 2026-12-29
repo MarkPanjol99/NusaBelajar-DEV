@@ -1998,3 +1998,41 @@ canvas {
     padding-bottom: max(7px, env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+
+/* NUSA DEV v45 — isolate the mobile learning viewport from the fixed tab bar.
+   Root cause: a fixed bottom nav overlays normal document content while the
+   document itself scrolls behind it. On mobile, the student hub becomes the
+   scroll container; the fixed nav stays outside its visible content area. */
+@media (max-width: 767px) {
+  html, body {
+    height: 100%;
+    min-height: 100%;
+    overscroll-behavior-y: none;
+  }
+  #studentHub {
+    height: calc(100dvh - 218px);
+    max-height: calc(100dvh - 218px);
+    min-height: 280px;
+    overflow-x: clip !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-top: 12px !important;
+    padding-bottom: 28px !important;
+    scroll-padding-top: 12px !important;
+    scroll-padding-bottom: 28px !important;
+  }
+  .student-bottom-nav {
+    position: fixed !important;
+    z-index: 1000 !important;
+    bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: max(7px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+@media (max-width: 767px) and (max-height: 600px) {
+  #studentHub {
+    height: calc(100dvh - 170px);
+    max-height: calc(100dvh - 170px);
+  }
+}
