@@ -52,15 +52,21 @@
           <span class="pill-ico">🚪</span>
           <span class="pill-txt">Keluar</span>
         </button>
-        <button id="btnMusic" class="pill-btn" type="button" title="Musik Latar" aria-label="Musik Latar">
-          <span class="pill-ico" id="musicIcon">🎵</span>
-          <span class="pill-txt" id="musicLabel">Musik</span>
-        </button>
-        <button id="btnSfx" class="pill-btn is-on" type="button" title="Suara Pemandu" aria-label="Suara Pemandu">
-          <span class="pill-ico" id="sfxIcon">🔊</span>
-          <span class="pill-txt">Suara</span>
-        </button>
-        <button id="btnTrophy" class="star-badge" type="button" title="Koleksi Piala & Bintang" aria-label="Koleksi Piala">
+        <div class="audio-settings-wrap">
+          <button id="btnAudioSettings" class="icon-control" type="button" title="Pengaturan suara" aria-label="Buka pengaturan musik dan suara" aria-expanded="false" aria-controls="audioSettingsPanel">🔊</button>
+          <div id="audioSettingsPanel" class="audio-settings-panel hidden" role="group" aria-label="Pengaturan musik dan suara">
+            <div class="audio-panel-heading">Suara & Musik</div>
+            <button id="btnMusic" class="pill-btn audio-setting-btn" type="button" title="Musik Latar" aria-label="Musik Latar">
+              <span class="pill-ico" id="musicIcon">🎵</span>
+              <span class="pill-txt" id="musicLabel">Musik Latar</span>
+            </button>
+            <button id="btnSfx" class="pill-btn is-on audio-setting-btn" type="button" title="Suara Pemandu" aria-label="Suara Pemandu">
+              <span class="pill-ico" id="sfxIcon">🔊</span>
+              <span class="pill-txt">Suara Pemandu</span>
+            </button>
+          </div>
+        </div>
+        <button id="btnTrophy" class="star-badge" type="button" title="Koleksi Piala & Bintang" aria-label="Koleksi Piala dan Bintang">
           <span class="star-ico">⭐</span>
           <span id="starCount">0</span>
         </button>
@@ -87,7 +93,7 @@
         <p class="hero-sub">Pilih satu dunia belajar di bawah ini. Semua dilengkapi suara pemandu Bahasa Indonesia, aktivitas seru, dan hadiah bintang.</p>
 
         <div id="guestActions" class="hero-cta-row">
-          <button id="btnHeroLogin" class="btn-hero-primary" type="button">🔑 Masuk untuk Mulai Belajar</button>
+          <button id="btnHeroLogin" class="btn-hero-primary" type="button" aria-hidden="true" tabindex="-1">🔑 Masuk untuk Mulai Belajar</button>
         </div>
 
         <div id="guestHighlights" class="guest-highlights">
@@ -778,7 +784,7 @@
 
   <script src="config.js?v=21"></script>
   <script src="hub.js?v=36"></script>
-  <script src="ui-redesign.js?v=34" defer></script>
+  <script src="ui-redesign.js?v=37" defer></script>
   <script src="../../shared/nusa_tts.js?v=1"></script>
 </body>
 </html>
