@@ -1831,3 +1831,18 @@ canvas {
   outline: 3px solid #A99AF0 !important;
   outline-offset: 3px;
 }
+
+
+/* NUSA DEV v41 — mobile usability audit fixes */
+@media (max-width: 767px) {
+  .student-bottom-nav { bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important; }
+  #studentHub, .hub-container { padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important; }
+  .modal-backdrop { box-sizing:border-box; align-items:center; justify-items:center; overflow-y:auto; overscroll-behavior:contain; padding-top:max(12px,env(safe-area-inset-top,0px)); padding-right:12px; padding-bottom:calc(12px + env(safe-area-inset-bottom,0px)); padding-left:12px; }
+  .modal-card { max-height:calc(100dvh - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)); overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+  .login-overlay { box-sizing:border-box; min-height:100vh; min-height:100dvh; align-items:center; justify-items:center; padding-top:max(12px,env(safe-area-inset-top,0px)); padding-right:12px; padding-bottom:calc(12px + env(safe-area-inset-bottom,0px)); padding-left:12px; overscroll-behavior:contain; }
+  .login-card { width:100%; max-height:calc(100dvh - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:20px 16px 18px; border-radius:24px; }
+  .login-mascot { width:76px; height:76px; } .login-head { margin-bottom:12px; } .login-head h2 { font-size:clamp(1.25rem,5.2vw,1.5rem); } .login-tabs { margin-bottom:12px; }
+  .form-input { min-height:48px; font-size:16px; } .btn-login-submit, .btn-teacher-submit { min-height:48px; }
+}
+@media (max-width: 390px) { .login-card { padding:16px 13px 15px; border-radius:21px; } .login-mascot { width:66px; height:66px; } .login-head h2 { font-size:1.2rem; } .modal-card { padding:16px; border-radius:21px; } }
+@media (prefers-reduced-motion: reduce) { .student-bottom-nav *, .login-card, .modal-card { animation-duration:0.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:0.01ms !important; } }
