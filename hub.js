@@ -58,6 +58,50 @@
   let cachedTeachers = [];
   let cachedAdmins = [];
   let cachedRekap = [];
+  let headerPhotoForStudentId = "";
+  let headerPhotoRequestId = "";
+  let headerPhotoDataUrl = "";
+  let headerPhotoRequestSeq = 0;
+
+  async function updateStudentHeaderProfile(sess) {
+    const button = document.getElementById("studentHeaderProfile");
+    const photoEl = document.getElementById("studentHeaderPhoto");
+    const fallbackEl = document.getElementById("studentHeaderAvatarFallback");
+    const nameEl = document.getElementById("studentHeaderName");
+    const isStudent = !!(sess && ["siswa", "student", "anak"].includes(String(sess.role || "").toLowerCase()));
+    button?.classList.toggle("hidden", !isStudent);
+    if (!isStudent) {
+      if (photoEl) { photoEl.removeAttribute("src"); photoEl.classList.add("hidden"); }
+      if (fallbackEl) fallbackEl.classList.remove("hidden");
+      return;
+    }
+    if (nameEl) nameEl.textContent = String(sess.nama || "Profil").trim().split(/\s+/)[0].slice(0, 16) || "Profil";
+    if (fallbackEl) { fallbackEl.textContent = String(sess.avatar || "🧒"); fallbackEl.classList.remove("hidden"); }
+    if (photoEl) { photoEl.onerror = () => { photoEl.removeAttribute("src"); photoEl.classList.add("hidden"); fallbackEl?.classList.remove("hidden"); }; }
+    if (headerPhotoForStudentId === String(sess.id || "") && headerPhotoDataUrl) {
+      if (photoEl) { photoEl.src = headerPhotoDataUrl; photoEl.classList.remove("hidden"); }
+      if (fallbackEl) fallbackEl.classList.add("hidden");
+      return;
+    }
+    if (!IS_ONLINE || !sess.id || !sess.sessionToken || headerPhotoRequestId === String(sess.id)) return;
+    const requestId = String(sess.id);
+    headerPhotoRequestId = requestId;
+    const seq = ++headerPhotoRequestSeq;
+    try {
+      const res = await apiCall({ action: "get_student_photo", actorId: sess.id, userId: sess.id });
+      if (seq !== headerPhotoRequestSeq || String(loadSession()?.id || "") !== requestId) return;
+      if (res && res.ok && res.photoDataUrl) {
+        headerPhotoForStudentId = requestId;
+        headerPhotoDataUrl = res.photoDataUrl;
+        if (photoEl) { photoEl.src = headerPhotoDataUrl; photoEl.classList.remove("hidden"); }
+        if (fallbackEl) fallbackEl.classList.add("hidden");
+      }
+    } catch (err) {
+      console.warn("Foto header siswa tidak dapat dimuat:", err);
+    } finally {
+      if (headerPhotoRequestId === requestId) headerPhotoRequestId = "";
+    }
+  }
 
   function normUsername(val) {
     return String(val || "").trim().toLowerCase().replace(/\s+/g, "");
@@ -200,6 +244,60 @@
   }
 
   
+async function fileToDataUrl(file) {
+  if (!file) return "";
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type || "")) throw new Error("Gunakan foto JPG, PNG, atau WebP.");
+  if (file.size > 12 * 1024 * 1024) throw new Error("Ukuran foto asli maksimal 12 MB sebelum dikompres.");
+
+  // Kompres foto di perangkat: sisi terpanjang maks. 800 px, target file di bawah 450 KB.
+  const sourceUrl = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => reject(new Error("Foto gagal dibaca."));
+    reader.readAsDataURL(file);
+  });
+  const image = await new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("Format foto tidak dapat dibuka."));
+    img.src = sourceUrl;
+  });
+  const maxSide = 800;
+  const scale = Math.min(1, maxSide / Math.max(image.naturalWidth || image.width, image.naturalHeight || image.height));
+  let width = Math.max(1, Math.round((image.naturalWidth || image.width) * scale));
+  let height = Math.max(1, Math.round((image.naturalHeight || image.height) * scale));
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  if (!ctx) throw new Error("Perangkat tidak mendukung kompresi foto.");
+  let blob = null;
+  for (let pass = 0; pass < 5; pass++) {
+    canvas.width = width;
+    canvas.height = height;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+    ctx.drawImage(image, 0, 0, width, height);
+    const quality = [0.82, 0.72, 0.62, 0.52, 0.42][pass];
+    blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
+    if (blob && blob.size <= 450 * 1024) break;
+    width = Math.max(1, Math.round(width * 0.85));
+    height = Math.max(1, Math.round(height * 0.85));
+  }
+  if (!blob) throw new Error("Foto gagal dikompres.");
+  if (blob.size > 500 * 1024) throw new Error("Foto masih terlalu besar setelah dikompres. Coba pilih foto lain.");
+  return await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => reject(new Error("Hasil kompresi foto gagal dibaca."));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function saveStudentPhotoForStaff(actorId, userId, file) {
+  if (!file) return { ok: true };
+  const photoDataUrl = await fileToDataUrl(file);
+  return await apiCall({ action: "save_student_photo", actorId, userId, photoDataUrl });
+}
+
 async function apiCall(payload) {
   const request = { ...(payload || {}) };
   const activeSession = loadSession();
@@ -361,6 +459,88 @@ startAutomaticSessionCheck();
     return MODULE_IDS.reduce((a, k) => a + (Number(stars[k]) || 0), 0);
   }
 
+  // Halaman profil baca-saja untuk akun siswa; data dibatasi pada sesi siswa aktif.
+  let studentProfileRenderSeq = 0;
+  window.NUSA_RENDER_STUDENT_PROFILE = async function renderStudentProfile() {
+    const host = document.getElementById("studentProfileContent");
+    if (!host) return;
+    const seq = ++studentProfileRenderSeq;
+    const sess = loadSession();
+    if (!sess || !["siswa", "student", "anak"].includes(String(sess.role || "").toLowerCase())) {
+      host.innerHTML = '<div class="student-profile-empty"><span>🔐</span><strong>Profil siswa tersedia setelah masuk sebagai siswa.</strong><p>Silakan masuk dengan akun siswa untuk melihat profil pribadi.</p></div>';
+      return;
+    }
+
+    const safe = (value) => escapeHTML(String(value == null ? "" : value).trim());
+    const dateLabel = (value) => {
+      const date = normalizeDateStr(value);
+      if (!date) return "Belum diisi";
+      const parts = date.split("-").map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    };
+    let photo = "";
+    if (IS_ONLINE && sess.id && sess.sessionToken) {
+      try {
+        const res = await apiCall({ action: "get_student_photo", actorId: sess.id, userId: sess.id });
+        if (seq !== studentProfileRenderSeq) return;
+        if (res && res.ok && res.photoDataUrl) photo = res.photoDataUrl;
+      } catch (err) {
+        console.warn("Foto profil siswa tidak dapat dimuat:", err);
+      }
+    }
+    if (seq !== studentProfileRenderSeq) return;
+
+    const stars = { ...emptyStars(), ...(sess.stars || {}) };
+    const total = getTotalStars(stars);
+    const unlocked = TROPHIES.filter(t => total >= t.need).length;
+    const avatar = safe(sess.avatar || "🧒");
+    const image = photo
+      ? `<img class="student-profile-photo" src="${photo}" alt="Foto profil ${safe(sess.nama)}" />`
+      : `<div class="student-profile-avatar" aria-label="Avatar siswa">${avatar}</div>`;
+    const moduleLabels = {
+      membaca: ["📖", "Membaca"], menulis: ["✏️", "Menulis"], berhitung: ["🔢", "Berhitung"],
+      menggambar: ["🎨", "Menggambar"], mewarnai: ["🖌️", "Mewarnai"], mengaji: ["🕌", "Mengaji"],
+      bahasa: ["🌍", "4 Bahasa"], logika: ["🧩", "Logika"]
+    };
+    const moduleRows = MODULE_IDS.map(id => `<div class="student-profile-module"><span class="student-profile-module-icon">${moduleLabels[id][0]}</span><span class="student-profile-module-name">${moduleLabels[id][1]}</span><strong>${Number(stars[id]) || 0} ⭐</strong></div>`).join("");
+    const birth = normalizeDateStr(sess.tanggalLahir);
+    let age = "Belum diisi";
+    if (birth) {
+      const parts = birth.split("-").map(Number);
+      const now = new Date();
+      let years = now.getFullYear() - parts[0];
+      if (now.getMonth() + 1 < parts[1] || (now.getMonth() + 1 === parts[1] && now.getDate() < parts[2])) years--;
+      age = years >= 0 && years < 120 ? `${years} tahun` : "Belum diisi";
+    }
+    host.innerHTML = `
+      <article class="student-profile-identity">
+        <div class="student-profile-avatar-wrap">${image}<span class="student-profile-online-dot" aria-hidden="true"></span></div>
+        <div class="student-profile-identity-copy"><span class="student-profile-welcome">Halo, teman hebat! 👋</span><h3>${safe(sess.nama || "Siswa NUSA")}</h3><p>${safe(sess.kelas || "Kelas belum diisi")}</p><span class="student-profile-badge">🌈 Sahabat NUSA</span></div>
+      </article>
+      <div class="student-profile-stat-grid">
+        <div class="student-profile-stat"><span>⭐</span><strong>${total}</strong><small>Total bintang</small></div>
+        <div class="student-profile-stat"><span>🏆</span><strong>${unlocked}/${TROPHIES.length}</strong><small>Piala terbuka</small></div>
+        <div class="student-profile-stat"><span>📚</span><strong>${MODULE_IDS.filter(id => (Number(stars[id]) || 0) > 0).length}/8</strong><small>Modul dicoba</small></div>
+      </div>
+      <article class="student-profile-card"><h3>🧒 Tentang Saya</h3><div class="student-profile-details">
+        <div><span>Nama lengkap</span><strong>${safe(sess.nama || "Belum diisi")}</strong></div>
+        <div><span>Username</span><strong>${safe(sess.username || "Belum diisi")}</strong></div>
+        <div><span>Tanggal lahir</span><strong>${dateLabel(birth)}</strong></div>
+        <div><span>Usia</span><strong>${age}</strong></div>
+        <div><span>Jenis kelamin</span><strong>${safe(sess.jenisKelamin || "Belum diisi")}</strong></div>
+        <div><span>Kelas</span><strong>${safe(sess.kelas || "Belum diisi")}</strong></div>
+        <div><span>Guru pendamping</span><strong>${safe(sess.guruNama || "Belum ditetapkan")}</strong></div>
+        <div><span>Masa aktif akun</span><strong>${sess.aktifSampai ? dateLabel(sess.aktifSampai) : "Aktif selamanya"}</strong></div>
+      </div><p class="student-profile-note">Untuk memperbarui data diri atau foto, minta bantuan guru atau admin.</p></article>
+      <article class="student-profile-card"><div class="student-profile-card-heading"><h3>🌟 Bintang Belajarku</h3><span>Terus semangat!</span></div><div class="student-profile-module-list">${moduleRows}</div></article>
+      <button type="button" class="student-profile-home-button" id="studentProfileHomeButton">⌂ Kembali ke Beranda</button>`;
+    const homeButton = document.getElementById("studentProfileHomeButton");
+    homeButton?.addEventListener("click", () => {
+      const homeTab = document.querySelector('.bottom-nav-item[data-tab="home"]');
+      homeTab?.click();
+    });
+  };
+
   function speak(text) {
     const db = loadLocalDB();
     if (!db.sfx || !("speechSynthesis" in window) || !text) return;
@@ -400,6 +580,7 @@ startAutomaticSessionCheck();
     updateBackendBadge();
     const sess = loadSession();
     const db = loadLocalDB();
+    updateStudentHeaderProfile(sess);
     const staff = isStaff(sess);
     const isAdmin = !!(sess && sess.role === "admin");
     const showDash = staff && !teacherPreviewMode;
@@ -573,6 +754,7 @@ startAutomaticSessionCheck();
     guruGroup.classList.toggle("hidden", role !== "siswa" || loadSession()?.role !== "admin");
     aksesGroup?.classList.toggle("hidden", role !== "siswa");
     aktifGroup?.classList.toggle("hidden", role !== "siswa");
+    document.getElementById("editStudentProfileFields")?.classList.toggle("hidden", role !== "siswa");
     avatarGroup.classList.toggle("hidden", role === "admin");
 
     if (role === "admin") {
@@ -600,6 +782,32 @@ startAutomaticSessionCheck();
       const aktifInput = document.getElementById("editUserAktifSampai");
       if (aktifInput) aktifInput.value = normalizeDateStr(record.aktifSampai);
       setCheckedModules("editAksesCheckboxes", record.aksesModul);
+      const setValue = (id, value) => { const el = document.getElementById(id); if (el) el.value = value || ""; };
+      setValue("editStudentTanggalLahir", record.tanggalLahir);
+      setValue("editStudentJenisKelamin", record.jenisKelamin);
+      setValue("editStudentNamaWali", record.namaWali);
+      setValue("editStudentKontakWali", record.kontakWali);
+      setValue("editStudentCatatanGuru", record.catatanGuru);
+      const photoInput = document.getElementById("editStudentPhoto");
+      const photoPreview = document.getElementById("editStudentPhotoPreview");
+      if (photoInput) photoInput.value = "";
+      if (photoPreview) {
+        photoPreview.src = "";
+        photoPreview.classList.add("hidden");
+        if (record.photoDataUrl) {
+          photoPreview.src = record.photoDataUrl;
+          photoPreview.classList.remove("hidden");
+        } else if (IS_ONLINE && record.fotoDriveId) {
+          const activeStaff = loadSession();
+          apiCall({ action: "get_student_photo", actorId: activeStaff?.id, userId: record.id })
+            .then((photoRes) => {
+              if (photoRes?.ok && photoRes.photoDataUrl) {
+                photoPreview.src = photoRes.photoDataUrl;
+                photoPreview.classList.remove("hidden");
+              }
+            }).catch(() => {});
+        }
+      }
     }
 
     openModal("editUserModal");
@@ -1084,6 +1292,9 @@ startAutomaticSessionCheck();
         guruNama: guruMap[s.guruId]?.nama || "Belum ditentukan",
         aksesModul: normalizeAkses(s.aksesModul, "siswa"),
         aktifSampai: normalizeDateStr(s.aktifSampai),
+        tanggalLahir: s.tanggalLahir || "", jenisKelamin: s.jenisKelamin || "",
+        namaWali: s.namaWali || "", kontakWali: s.kontakWali || "", catatanGuru: s.catatanGuru || "",
+        fotoDriveId: s.fotoDriveId || "", photoDataUrl: s.photoDataUrl || "",
         stars: { ...emptyStars(), ...(s.stars || {}) },
         total: getTotalStars(s.stars)
       }));
@@ -1202,7 +1413,7 @@ startAutomaticSessionCheck();
       return `
       <div class="rekap-row">
         <div class="rekap-user">
-          <span class="rekap-avatar">${escapeHTML(r.avatar)}</span>
+          <span class="rekap-avatar" data-photo-student="${escapeHTML(r.id)}">${escapeHTML(r.avatar)}</span>
           <div>
             <div class="rekap-name">
               ${escapeHTML(r.nama)}
@@ -1210,6 +1421,7 @@ startAutomaticSessionCheck();
               ${isAdmin ? `<span class="guru-badge">Guru: ${escapeHTML(r.guruNama)}</span>` : ""}
             </div>
             <div class="rekap-meta">${starSummary}</div>
+            <div class="rekap-meta">🎂 ${escapeHTML(r.tanggalLahir || "Tanggal lahir belum diisi")} · 👨‍👩‍👧 ${escapeHTML(r.namaWali || "Wali belum diisi")}</div>
             <div class="rekap-meta">🔓 Izin Modul: <b>${escapeHTML(formatAksesRingkas(r.aksesModul))}</b></div>
             <div class="rekap-meta" style="margin-top:3px;">${formatAktifBadge(r.aktifSampai)}</div>
           </div>
@@ -1226,6 +1438,22 @@ startAutomaticSessionCheck();
         </div>
       </div>`;
     }).join("");
+
+    // Foto dimuat hanya melalui API yang memeriksa sesi dan hak akses staff.
+    listEl.querySelectorAll("[data-photo-student]").forEach(async (avatarEl) => {
+      const rec = cachedRekap.find((item) => String(item.id) === String(avatarEl.dataset.photoStudent));
+      if (!rec) return;
+      if (rec.photoDataUrl) {
+        avatarEl.innerHTML = `<img src="${rec.photoDataUrl}" alt="Foto ${escapeHTML(rec.nama)}" class="rekap-student-photo">`;
+      } else if (IS_ONLINE && rec.fotoDriveId) {
+        try {
+          const photoRes = await apiCall({ action: "get_student_photo", actorId: sess.id, userId: rec.id });
+          if (photoRes?.ok && photoRes.photoDataUrl) {
+            avatarEl.innerHTML = `<img src="${photoRes.photoDataUrl}" alt="Foto ${escapeHTML(rec.nama)}" class="rekap-student-photo">`;
+          }
+        } catch (ignored) {}
+      }
+    });
 
     listEl.querySelectorAll("[data-assign-student]").forEach((sel) => {
       sel.addEventListener("change", async () => {
@@ -1269,6 +1497,28 @@ startAutomaticSessionCheck();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    const bindPhotoPreview = (inputId, previewId) => {
+      const input = document.getElementById(inputId);
+      const preview = document.getElementById(previewId);
+      if (!input || !preview) return;
+      input.addEventListener("change", async () => {
+        const file = input.files?.[0];
+        if (!file) { preview.removeAttribute("src"); preview.classList.add("hidden"); return; }
+        try {
+          const dataUrl = await fileToDataUrl(file);
+          preview.src = dataUrl;
+          preview.classList.remove("hidden");
+        } catch (err) {
+          input.value = "";
+          preview.removeAttribute("src");
+          preview.classList.add("hidden");
+          showToast(err.message || "Foto tidak valid");
+        }
+      });
+    };
+    bindPhotoPreview("newStudentPhoto", "newStudentPhotoPreview");
+    bindPhotoPreview("editStudentPhoto", "editStudentPhotoPreview");
+
     const bgmHome = document.getElementById("bgmHome");
     const btnMusic = document.getElementById("btnMusic");
     const musicIcon = document.getElementById("musicIcon");
@@ -1566,6 +1816,15 @@ startAutomaticSessionCheck();
         : (document.getElementById("newStudentGuru")?.value || cachedTeachers[0]?.id || "");
       const aksesModul = readCheckedModules("newAksesCheckboxes");
       const aktifSampai = normalizeDateStr(document.getElementById("newStudentAktifSampai")?.value);
+      const tanggalLahir = normalizeDateStr(document.getElementById("newStudentTanggalLahir")?.value);
+      const jenisKelamin = document.getElementById("newStudentJenisKelamin")?.value || "";
+      const namaWali = (document.getElementById("newStudentNamaWali")?.value || "").trim();
+      const kontakWali = (document.getElementById("newStudentKontakWali")?.value || "").trim();
+      const catatanGuru = (document.getElementById("newStudentCatatanGuru")?.value || "").trim();
+      const photoFile = document.getElementById("newStudentPhoto")?.files?.[0] || null;
+      if (photoFile && (!/^image\/(jpeg|png|webp)$/.test(photoFile.type || "") || photoFile.size > 12 * 1024 * 1024)) {
+        return showToast("Pilih foto JPG/PNG/WebP dengan ukuran asli maksimal 12 MB");
+      }
 
       if (!nama || !username || password.length < 4) {
         return showToast("Lengkapi nama lengkap, username, dan password (min 4 karakter)");
@@ -1584,9 +1843,22 @@ startAutomaticSessionCheck();
           avatar,
           guruId,
           aksesModul,
-          aktifSampai
+          aktifSampai,
+          tanggalLahir,
+          jenisKelamin,
+          namaWali,
+          kontakWali,
+          catatanGuru
         });
         if (!res.ok) return showToast(res.error || "Gagal menambah siswa");
+        if (photoFile && res.id) {
+          try {
+            const photoRes = await saveStudentPhotoForStaff(sess.id, res.id, photoFile);
+            if (!photoRes.ok) showToast(photoRes.error || "Siswa dibuat, tetapi foto belum tersimpan");
+          } catch (photoError) {
+            showToast("Siswa dibuat, tetapi foto gagal disimpan: " + (photoError.message || "periksa foto"));
+          }
+        }
       } else {
         const db = loadLocalDB();
         if ([...db.admins, ...db.teachers, ...db.students].some((u) => normUsername(u.username || u.nama) === username)) {
@@ -1601,12 +1873,16 @@ startAutomaticSessionCheck();
           guruId,
           aksesModul,
           aktifSampai,
+          tanggalLahir, jenisKelamin, namaWali, kontakWali, catatanGuru,
+          photoDataUrl: photoFile ? await fileToDataUrl(photoFile).catch(() => "") : "",
           stars: emptyStars()
         });
         saveLocalDB(db);
       }
 
       addStudentForm.reset();
+      const addPhotoPreview = document.getElementById("newStudentPhotoPreview");
+      if (addPhotoPreview) { addPhotoPreview.removeAttribute("src"); addPhotoPreview.classList.add("hidden"); }
       showToast(`Siswa ${nama} (@${username}) ditambahkan!`);
       renderTeacherRekap();
     });
@@ -1627,6 +1903,15 @@ startAutomaticSessionCheck();
       const guruId = document.getElementById("editUserGuru").value;
       const aksesModul = role === "siswa" ? readCheckedModules("editAksesCheckboxes") : ["ALL"];
       const aktifSampai = role === "siswa" ? normalizeDateStr(document.getElementById("editUserAktifSampai")?.value) : "";
+      const tanggalLahir = role === "siswa" ? normalizeDateStr(document.getElementById("editStudentTanggalLahir")?.value) : "";
+      const jenisKelamin = role === "siswa" ? (document.getElementById("editStudentJenisKelamin")?.value || "") : "";
+      const namaWali = role === "siswa" ? (document.getElementById("editStudentNamaWali")?.value || "").trim() : "";
+      const kontakWali = role === "siswa" ? (document.getElementById("editStudentKontakWali")?.value || "").trim() : "";
+      const catatanGuru = role === "siswa" ? (document.getElementById("editStudentCatatanGuru")?.value || "").trim() : "";
+      const photoFile = role === "siswa" ? (document.getElementById("editStudentPhoto")?.files?.[0] || null) : null;
+      if (photoFile && (!/^image\/(jpeg|png|webp)$/.test(photoFile.type || "") || photoFile.size > 12 * 1024 * 1024)) {
+        return showToast("Pilih foto JPG/PNG/WebP dengan ukuran asli maksimal 12 MB");
+      }
 
       if (!nama || !username || !/^[a-z0-9._-]{3,24}$/.test(username)) {
         return showToast("Nama wajib diisi & username 3–24 karakter tanpa spasi");
@@ -1646,13 +1931,17 @@ startAutomaticSessionCheck();
         } else if (role === "guru") {
           payload = { ...payload, action: "update_teacher", teacherId: id, kelas, avatar };
         } else {
-          payload = { ...payload, action: "update_student", userId: id, avatar, guruId, aksesModul, aktifSampai };
+          payload = { ...payload, action: "update_student", userId: id, avatar, guruId, aksesModul, aktifSampai, tanggalLahir, jenisKelamin, namaWali, kontakWali, catatanGuru };
         }
         try {
           const res = await apiCall(payload);
           if (!res.ok) return showToast(res.error || "Gagal menyimpan perubahan");
-        } catch {
-          return showToast("Gagal terhubung ke server");
+          if (photoFile && role === "siswa") {
+            const photoRes = await saveStudentPhotoForStaff(sess.id, id, photoFile);
+            if (!photoRes.ok) return showToast(photoRes.error || "Profil tersimpan, tetapi foto gagal disimpan");
+          }
+        } catch (saveError) {
+          return showToast(saveError?.message || "Gagal terhubung ke server");
         }
       } else {
         const db = loadLocalDB();
@@ -1672,6 +1961,9 @@ startAutomaticSessionCheck();
             rec.nama = nama; rec.username = username; rec.avatar = avatar;
             rec.aksesModul = aksesModul;
             rec.aktifSampai = aktifSampai;
+            rec.tanggalLahir = tanggalLahir; rec.jenisKelamin = jenisKelamin;
+            rec.namaWali = namaWali; rec.kontakWali = kontakWali; rec.catatanGuru = catatanGuru;
+            if (photoFile) rec.photoDataUrl = await fileToDataUrl(photoFile).catch(() => rec.photoDataUrl || "");
             if (password) rec.password = password;
             if (sess.role === "admin" && guruId) rec.guruId = guruId;
           }
