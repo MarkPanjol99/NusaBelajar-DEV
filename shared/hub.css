@@ -2036,3 +2036,23 @@ canvas {
     max-height: calc(100dvh - 170px);
   }
 }
+
+
+/* NUSA DEV v46 — remove the bright top edge/overlay effect from mobile bottom navigation.
+   Keep the fixed tabs, but use a solid surface without border, blur, or inset highlight. */
+@media (max-width: 767px) {
+  #studentBottomNav.student-bottom-nav {
+    border: 0 !important;
+    outline: 0 !important;
+    background: #fbfaff !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 -2px 10px rgba(105, 91, 157, 0.04), 0 8px 22px rgba(105, 91, 157, 0.12) !important;
+    background-clip: padding-box !important;
+  }
+  #studentBottomNav.student-bottom-nav::before,
+  #studentBottomNav.student-bottom-nav::after {
+    content: none !important;
+    display: none !important;
+  }
+}
