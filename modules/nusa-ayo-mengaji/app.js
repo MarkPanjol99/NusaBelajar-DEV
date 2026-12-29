@@ -1102,51 +1102,16 @@ async function fetchSurahFromEquran(nomor) {
   return json.data;
 }
 
-// DEV candidate only: full-surah recordings listed on Blog Abu Umamah / Internet Archive.
-// Verify reuse permission before production deployment. Per-ayah audio remains from EQuran.
-const CHILD_QARI_FULL_SURAH = {
-  78: "02-SurahAn-naba.mp3",
-  79: "03-SurahAn-naaziaat.mp3",
-  80: "04-SurahAbasa.mp3",
-  81: "05-SurahAt-takweer.mp3",
-  82: "06-SurahAl-infitaar.mp3",
-  83: "07-SurahAl-mutaffiffeen.mp3",
-  84: "08-SurahInshiqaaq.mp3",
-  85: "09-SurahAl-burooj.mp3",
-  86: "10-SurahAt-taariq.mp3",
-  87: "11-SurahAl-alaa.mp3",
-  88: "12-SurahAl-ghaashiyah.mp3",
-  89: "13-SurahAl-fajr.mp3",
-  90: "14-SurahAl-balad.mp3",
-  91: "15-SurahAsh-shams.mp3",
-  92: "16-SurahAl-layl.mp3",
-  93: "17-SurahAd-duhaa.mp3",
-  94: "18-SurahAsh-sharh.mp3",
-  95: "19-SurahAt-teen.mp3",
-  96: "20-SurahAl-alaq.mp3",
-  97: "21-SurahAl-qadr.mp3",
-  98: "22-SurahAl-bayyinah.mp3",
-  99: "23-SurahAz-zalzaalah.mp3",
-  100: "24-SurahAl-aadiyaat.mp3",
-  101: "25-SurahAl-qaariah.mp3",
-  102: "26-SurahAt-takaathur.mp3",
-  103: "27-SurahAl-asr.mp3",
-  104: "28-SurahAl-humazah.mp3",
-  105: "29-SurahAl-feel.mp3",
-  106: "30-SurahQuraysh.mp3",
-  107: "31-SurahAl-maaun.mp3",
-  108: "32-SurahAl-kawthar.mp3",
-  109: "33-SurahAl-kaafirun.mp3",
-  110: "34-SurahAn-nasr.mp3",
-  111: "35-SurahAl-masad.mp3",
-  112: "36-SurahAl-ikhlaas.mp3",
-  113: "37-SurahAl-falaq.mp3",
-  114: "38-SurahAn-naas.mp3"
+// DEV candidate: user-approved source is Anak Cerdas Indonesia (ACI), Murottal Anak Metode Ummi.
+// YouTube embeds are used only for individually verified ACI videos; no unrelated qari fallback.
+const ACI_CHILD_QARI_VIDEOS = {
+  89:  { id: "nSLbAgxGzr0", title: "Al-Fajr" },       // ACI - Surat Al-Fajr
+  94:  { id: "lOYLcZcY_i0", title: "Asy-Syarh / Al-Insyirah" }, // ACI - Surat Al-Insyorah
+  104: { id: "z0QKXGr6wIc", title: "Al-Humazah" },    // ACI - Surat Al-Humazah
+  112: { id: "WjtAXEiowUE", title: "Al-Ikhlas" }      // ACI - Surat Al-Ikhlas
 };
-const CHILD_QARI_ARCHIVE_BASE = "https://www.archive.org/download/murottal-bangdani/aljunayd/juz30/";
-function getChildQariFullSurahUrl(nomor) {
-  const filename = CHILD_QARI_FULL_SURAH[Number(nomor)];
-  return filename ? CHILD_QARI_ARCHIVE_BASE + filename : "";
+function getAciChildQariVideo(nomor) {
+  return ACI_CHILD_QARI_VIDEOS[Number(nomor)] || null;
 }
 
 async function renderSurahStage(data) {
@@ -1184,20 +1149,12 @@ async function renderSurahStage(data) {
   const bodyEl = document.getElementById("surahBody");
   try {
     const surah = await fetchSurahFromEquran(current.nomor);
-    const childQariUrl = getChildQariFullSurahUrl(current.nomor);
-    const equranFullAudioUrl = surah.audioFull?.["05"] || surah.audioFull?.["01"] || "";
-    const fullAudioUrl = childQariUrl || equranFullAudioUrl;
-    const fullAudioLabel = childQariUrl
-      ? "▶️ Putar Murottal Qari Cilik"
-      : "▶️ Putar Murottal (Qari EQuran)";
+    const aciVideo = getAciChildQariVideo(current.nomor);
     const ayahsHtml = surah.ayat
       .map(
         (a) => `
         <div class="ayah-card">
-          <div class="ayah-head">
-            <span class="ayah-num">Ayat ${a.nomorAyat}</span>
-            <button class="ayah-play-btn" data-audio="${escapeHtml(a.audio?.["05"] || a.audio?.["01"] || "")}" data-arab="${escapeHtml(a.teksArab)}">🔊 Putar Ayat (EQuran)</button>
-          </div>
+          <div class="ayah-head"><span class="ayah-num">Ayat ${a.nomorAyat}</span></div>
           <p class="ayah-arab">${escapeHtml(a.teksArab)}</p>
           <p class="ayah-latin">${escapeHtml(a.teksLatin)}</p>
           <p class="ayah-id">${escapeHtml(a.teksIndonesia)}</p>
@@ -1208,28 +1165,17 @@ async function renderSurahStage(data) {
     bodyEl.innerHTML = `
       <h3 style="margin:6px 0 4px;color:#065f46;">${escapeHtml(surah.namaLatin)} (${escapeHtml(surah.nama)}) ${isDone ? `<span class="item-done-pill" style="margin-left:6px;vertical-align:middle;">✓ Hafal</span>` : ""}</h3>
       <p style="margin:0 0 12px;font-weight:700;color:var(--muted);">${escapeHtml(surah.arti)} · ${surah.jumlahAyat} ayat</p>
-      <p class="meaning-text" style="margin:0 0 10px;">${childQariUrl ? "Audio surat penuh: Muhammad Thaha Al-Junayd (sumber arsip; izin integrasi aplikasi masih perlu diverifikasi)." : "Audio surat penuh: qari EQuran."} Audio per ayat menggunakan sumber EQuran.</p>
+      ${aciVideo ? `
+        <p class="meaning-text" style="margin:0 0 10px;">Murottal anak pilihan: Anak Cerdas Indonesia — Metode Ummi. Video ditampilkan dari YouTube; perlu koneksi internet.</p>
+        <div style="position:relative;width:100%;aspect-ratio:16/9;margin:0 0 14px;border-radius:14px;overflow:hidden;background:#111;">
+          <iframe title="Murottal anak ACI ${escapeHtml(aciVideo.title)}" src="https://www.youtube-nocookie.com/embed/${aciVideo.id}?rel=0" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>` : `<p class="meaning-text" style="margin:0 0 10px;">Rekaman Anak Cerdas Indonesia untuk surat ini belum terverifikasi. Kami tidak menggantinya diam-diam dengan qari lain. Teks ayat tetap tersedia sambil menunggu rekaman yang cocok.</p>`}
       <div class="action-row" style="margin-bottom:14px;">
-        <button id="btnPlayFullSurah" class="btn btn-primary">${fullAudioLabel}</button>
-        <button id="btnStopSurah" class="btn btn-secondary">⏹️ Berhenti</button>
         <button id="btnSurahStar" class="btn btn-accent">⭐ Sudah Hafal!</button>
       </div>
       <div class="ayah-list">${ayahsHtml}</div>
     `;
 
-    document.getElementById("btnPlayFullSurah").addEventListener("click", () => {
-      if (!fullAudioUrl) {
-        showToast("Audio surat belum tersedia. Periksa koneksi internet.");
-        return;
-      }
-      playAudioUrl(fullAudioUrl, "", "ar-SA");
-      showToast(childQariUrl
-        ? `Memutar murottal qari cilik: ${surah.namaLatin}`
-        : `Memutar murottal EQuran: ${surah.namaLatin}`);
-    });
-    document.getElementById("btnStopSurah").addEventListener("click", () => {
-      stopAllAudio();
-    });
     document.getElementById("btnSurahStar").addEventListener("click", () => {
       addStar(1, `MasyaAllah! Surat ${surah.namaLatin} ⭐`, {
         levelKey: "level10",
@@ -1238,17 +1184,11 @@ async function renderSurahStage(data) {
       });
       renderSurahStage(data);
     });
-    bodyEl.querySelectorAll(".ayah-play-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        // Do not substitute device TTS for Qur'an recitation if the MP3 fails.
-        playAudioUrl(btn.dataset.audio, "", "ar-SA");
-      });
-    });
   } catch (err) {
     bodyEl.innerHTML = `
       <div class="arab-stage-box">
         <h3 style="margin:0 0 6px;">${escapeHtml(current.nama)}</h3>
-        <p class="meaning-text">Koneksi internet diperlukan untuk memuat ayat dan audio murottal. Jika audio qari cilik tidak tersedia, surat tertentu menggunakan audio EQuran.</p>
+        <p class="meaning-text">Koneksi internet diperlukan untuk memuat teks ayat dari EQuran. Rekaman ACI hanya ditampilkan untuk surat yang sumber videonya sudah diverifikasi.</p>
       </div>
     `;
   }
