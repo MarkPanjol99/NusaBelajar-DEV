@@ -2052,32 +2052,39 @@ canvas {
 }
 
 
-/* NUSA DEV v51 — navigasi khusus staf, berbeda dari navbar anak. */
-.staff-dashboard-nav {
-  position: sticky; top: 8px; z-index: 30; display: flex; align-items: center; gap: 8px;
-  width: 100%; padding: 8px; overflow-x: auto; overscroll-behavior-x: contain;
-  background: rgba(255,255,255,.94); border: 1px solid #e2ddf7; border-radius: 18px;
-  box-shadow: 0 8px 22px rgba(55,40,100,.09); backdrop-filter: blur(14px);
-  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+/* NUSA DEV v52 — navbar bawah staf, satu pola dengan navbar anak tetapi fungsi terpisah. */
+#staffBottomNav.staff-bottom-nav {
+  position: fixed; z-index: 1100; left: 50%; bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%); width: min(680px, calc(100vw - 28px)); box-sizing: border-box;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
+  padding: 7px; margin: 0; border: 1px solid rgba(226,220,247,.9); border-radius: 24px;
+  background: rgba(251,250,255,.97); box-shadow: 0 8px 28px rgba(69,52,122,.17);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
-.staff-dashboard-nav::-webkit-scrollbar { display: none; }
-.staff-nav-link {
-  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  min-height: 44px; padding: 10px 15px; border-radius: 12px; text-decoration: none;
-  color: #514879; background: #f7f5ff; border: 1px solid #ebe7fb;
-  font-size: .88rem; font-weight: 800; white-space: nowrap; transition: background .18s ease, color .18s ease, transform .18s ease;
+.staff-bottom-item {
+  min-width: 0; min-height: 58px; padding: 5px 2px; border-radius: 17px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  text-decoration: none; text-align: center; color: #77738a; font-size: .72rem; font-weight: 800;
+  line-height: 1.15; white-space: nowrap; transition: background .18s ease, color .18s ease, transform .18s ease;
 }
-.staff-nav-link:hover, .staff-nav-link:focus-visible { background: #ede8ff; color: #5b35b5; outline: 2px solid #c4b5fd; outline-offset: 1px; }
-.staff-nav-link:active { transform: translateY(1px); }
-.staff-nav-link span:first-child { font-size: 1.08rem; line-height: 1; }
-/* Admin-only links follow the existing role-controlled visibility of admin panels. */
-#teacherDashboard:has(#adminAccountPanel.hidden) .staff-nav-admin { display: none; }
-#tdOverview, #tdStudents, #tdStudentRecap, #tdActivityLogs, #adminTeacherPanel, #adminAccountPanel { scroll-margin-top: 84px; }
+.staff-bottom-icon { font-size: 1.35rem; line-height: 1; }
+.staff-bottom-item.is-active, .staff-bottom-item[aria-current="location"] { color: #6747bd; background: #eee8ff; }
+.staff-bottom-item:hover, .staff-bottom-item:focus-visible { color: #5b35b5; background: #f0ebff; outline: 2px solid #c4b5fd; outline-offset: 1px; }
+.staff-bottom-item:active { transform: translateY(1px); }
+/* Make room for the fixed bar only while staff dashboard is visible. */
+body:has(#teacherDashboard:not(.hidden)) { padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
+#teacherDashboard { scroll-padding-bottom: 120px; }
+#tdOverview, #tdStudents, #tdStudentRecap, #tdActivityLogs, #adminTeacherPanel, #adminAccountPanel { scroll-margin-top: 18px; scroll-margin-bottom: 120px; }
+/* Existing role logic hides the Kelola tab for non-admin accounts. */
+#teacherDashboard:has(#adminAccountPanel.hidden) .staff-bottom-admin { display: none !important; }
 @media (max-width: 640px) {
-  .staff-dashboard-nav { top: 4px; gap: 6px; padding: 6px; border-radius: 15px; }
-  .staff-nav-link { min-height: 42px; padding: 9px 12px; font-size: .8rem; border-radius: 11px; }
-  .staff-nav-link span:first-child { font-size: 1rem; }
-  .teacher-dash { gap: 14px; }
-  .td-hero { padding: 18px 16px; border-radius: 22px; }
+  #staffBottomNav.staff-bottom-nav { width: calc(100vw - 24px); bottom: max(8px, env(safe-area-inset-bottom, 0px)); padding: 6px; border-radius: 22px; gap: 2px; }
+  .staff-bottom-item { min-height: 54px; padding: 4px 1px; border-radius: 16px; font-size: clamp(.58rem, 2.6vw, .7rem); }
+  .staff-bottom-icon { font-size: clamp(1.1rem, 5vw, 1.35rem); }
+  body:has(#teacherDashboard:not(.hidden)) { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
 }
-@media (prefers-reduced-motion: reduce) { .staff-nav-link { transition: none; } }
+@media (max-width: 360px) {
+  #staffBottomNav.staff-bottom-nav { width: calc(100vw - 14px); }
+  .staff-bottom-item { font-size: .54rem; }
+}
+@media (prefers-reduced-motion: reduce) { .staff-bottom-item { transition: none; } }
