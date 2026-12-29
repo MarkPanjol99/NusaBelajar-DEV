@@ -2000,7 +2000,7 @@ canvas {
 }
 
 
-/* NUSA DEV v51 — keep the header visible like the bottom navbar, without taking it out of document flow.
+/* NUSA DEV v50 — keep the header visible like the bottom navbar, without taking it out of document flow.
    Sticky header remains in layout; bottom navigation stays fixed. */
 @media (max-width: 767px) {
   html, body { height: auto !important; min-height: 100% !important; overflow-x: clip !important; overflow-y: auto !important; }
@@ -2052,39 +2052,32 @@ canvas {
 }
 
 
-/* NUSA DEV v52 — fixed mobile header to match persistent bottom navigation.
-   Reserve the same height in document flow so content begins below the header. */
-@media (max-width: 767px) {
-  :root { --nusa-mobile-header-height: 58px; }
-  body { padding-top: var(--nusa-mobile-header-height) !important; }
-  .topbar {
-    position: fixed !important;
-    top: 0 !important; left: 0 !important; right: 0 !important;
-    width: 100% !important;
-    z-index: 1100 !important;
-    margin: 0 !important;
-    transform: none !important;
-    background: rgba(248, 246, 255, .98) !important;
-    border-bottom: 1px solid rgba(226, 220, 247, .65) !important;
-    box-shadow: 0 3px 12px rgba(105, 91, 157, .08) !important;
-    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
-  }
-  .topbar-inner {
-    min-height: var(--nusa-mobile-header-height) !important;
-    height: var(--nusa-mobile-header-height) !important;
-    padding: 5px 10px !important;
-    gap: 6px !important;
-  }
-  #studentHub, .hub-container {
-    padding-top: 12px !important;
-    scroll-padding-top: calc(var(--nusa-mobile-header-height) + 12px) !important;
-  }
+/* NUSA DEV v51 — navigasi khusus staf, berbeda dari navbar anak. */
+.staff-dashboard-nav {
+  position: sticky; top: 8px; z-index: 30; display: flex; align-items: center; gap: 8px;
+  width: 100%; padding: 8px; overflow-x: auto; overscroll-behavior-x: contain;
+  background: rgba(255,255,255,.94); border: 1px solid #e2ddf7; border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(55,40,100,.09); backdrop-filter: blur(14px);
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
-@media (max-width: 390px) {
-  :root { --nusa-mobile-header-height: 54px; }
-  .topbar-inner {
-    min-height: var(--nusa-mobile-header-height) !important;
-    height: var(--nusa-mobile-header-height) !important;
-    padding-inline: 8px !important;
-  }
+.staff-dashboard-nav::-webkit-scrollbar { display: none; }
+.staff-nav-link {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 10px 15px; border-radius: 12px; text-decoration: none;
+  color: #514879; background: #f7f5ff; border: 1px solid #ebe7fb;
+  font-size: .88rem; font-weight: 800; white-space: nowrap; transition: background .18s ease, color .18s ease, transform .18s ease;
 }
+.staff-nav-link:hover, .staff-nav-link:focus-visible { background: #ede8ff; color: #5b35b5; outline: 2px solid #c4b5fd; outline-offset: 1px; }
+.staff-nav-link:active { transform: translateY(1px); }
+.staff-nav-link span:first-child { font-size: 1.08rem; line-height: 1; }
+/* Admin-only links follow the existing role-controlled visibility of admin panels. */
+#teacherDashboard:has(#adminAccountPanel.hidden) .staff-nav-admin { display: none; }
+#tdOverview, #tdStudents, #tdStudentRecap, #tdActivityLogs, #adminTeacherPanel, #adminAccountPanel { scroll-margin-top: 84px; }
+@media (max-width: 640px) {
+  .staff-dashboard-nav { top: 4px; gap: 6px; padding: 6px; border-radius: 15px; }
+  .staff-nav-link { min-height: 42px; padding: 9px 12px; font-size: .8rem; border-radius: 11px; }
+  .staff-nav-link span:first-child { font-size: 1rem; }
+  .teacher-dash { gap: 14px; }
+  .td-hero { padding: 18px 16px; border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .staff-nav-link { transition: none; } }
