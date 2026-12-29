@@ -1578,101 +1578,144 @@ canvas {
 }
 
 
-/* =========================================================
-   NUSA DEV v38 — login & profile palette alignment
-   Palet selaras beranda: lavender, ungu, putih, pastel.
-   CSS only: tidak mengubah autentikasi atau alur data.
-   ========================================================= */
-:root {
-  --nusa-bg-soft: #F5F2FF;
-  --nusa-purple: #6045B5;
-  --nusa-purple-dark: #48377E;
-  --nusa-purple-light: #E8E1FF;
-  --nusa-ink: #30264A;
-  --nusa-muted: #77758D;
-  --nusa-green-soft: #E3F6E8;
-  --nusa-peach-soft: #FFF0DD;
+/* ============================================================
+   NUSA MOBILE-FIRST COMPACT HOME v39
+   Scope: small screens/tablets in portrait only. Desktop untouched.
+   Reduce hero height, remove orbit-chip overlap, avoid duplicate pills.
+   ============================================================ */
+@media (max-width: 767px) {
+  .hub-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px 12px 118px;
+    margin: 0 auto;
+  }
+
+  .topbar-inner {
+    padding: 9px 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .brand { gap: 8px; flex: 1 1 auto; min-width: 0; }
+  .brand-logo-badge { width: 38px; height: 38px; border-radius: 12px; }
+  .brand-title {
+    font-size: clamp(.78rem, 2.7vw, .98rem);
+    line-height: 1.18;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .brand-sub { font-size: .65rem; line-height: 1.15; }
+  .topbar-actions { gap: 5px; flex: 0 0 auto; }
+  .topbar-actions .pill-login { display: none; }
+  .icon-control { width: 38px; height: 38px; }
+  .star-badge { min-width: 43px; padding: 6px 7px; }
+
+  .hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    padding: 15px 13px 17px !important;
+    margin: 0 0 13px !important;
+    border-radius: 22px !important;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-art {
+    order: -1;
+    width: 100%;
+    min-height: 106px !important;
+    height: 106px;
+    margin: 0 auto 2px !important;
+    overflow: hidden !important;
+  }
+  .mascot-glow { width: 105px; height: 105px; filter: blur(5px); }
+  .mascot-ring {
+    width: 102px !important;
+    height: 102px !important;
+    animation: none !important;
+  }
+  .mascot-img { object-fit: contain; }
+  .floating-chip { display: none !important; }
+
+  .hero-copy { width: 100%; min-width: 0; }
+  .hero-eyebrow {
+    font-size: .66rem;
+    line-height: 1.2;
+    padding: 5px 9px;
+    margin: 0 auto 8px;
+    max-width: 100%;
+  }
+  .hero-copy h1 {
+    font-size: clamp(1.2rem, 4.8vw, 1.55rem) !important;
+    line-height: 1.17 !important;
+    margin: 0 0 7px !important;
+    letter-spacing: -.025em;
+  }
+  .hero-mainline { display: block; }
+  .hero-subline {
+    display: block;
+    margin-top: 4px;
+    font-size: .76em !important;
+    line-height: 1.25;
+  }
+  .hero-sub {
+    max-width: 42ch;
+    margin: 0 auto 2px !important;
+    font-size: .82rem !important;
+    line-height: 1.42 !important;
+  }
+  /* The sound/module/reward chips repeat information already visible elsewhere. */
+  .guest-highlights { display: none !important; }
+  #guestActions { display: none !important; }
+  .hero-stats { justify-content: center; gap: 7px; }
+  .hstat { padding: 8px 10px; border-radius: 14px; }
+
+  .home-overview { gap: 12px !important; margin-top: 0 !important; }
+  .home-shortcuts { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 7px; }
+  .home-shortcut {
+    min-height: 65px !important;
+    padding: 7px 3px;
+    gap: 4px !important;
+    border-radius: 14px !important;
+    font-size: .66rem !important;
+    overflow-wrap: anywhere;
+  }
+  .shortcut-ico { width: 29px !important; height: 29px !important; font-size: 1rem !important; }
+  .daily-goal-card { min-height: 100px !important; padding: 12px 13px !important; border-radius: 17px !important; }
+  .daily-goal-card h2 { font-size: .92rem !important; line-height: 1.2; }
+  .daily-goal-card p { font-size: .76rem; margin: 4px 0; }
+  .daily-goal-star { font-size: 2.35rem !important; }
+  .home-section-heading { margin: 2px 0 0; }
+  .home-section-heading h2 { font-size: 1.05rem; }
+  .continue-learning-card { padding: 11px; gap: 10px; }
+  .continue-art { width: 50px !important; height: 50px !important; flex-basis: 50px !important; font-size: 1.65rem !important; }
+
+  .worlds-grid { grid-template-columns: minmax(0,1fr) !important; gap: 10px !important; }
+  .world-card { padding: 11px !important; border-radius: 16px !important; }
+  .wc-icon { width: 46px !important; height: 46px !important; flex-basis: 46px !important; font-size: 1.55rem !important; }
+  .wc-info h2 { font-size: 1rem; }
+  .wc-info p { font-size: .76rem; line-height: 1.35; }
+
+  .student-bottom-nav {
+    width: calc(100vw - 24px) !important;
+    max-width: 540px !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    padding: 6px !important;
+    border-radius: 21px !important;
+    gap: 3px;
+  }
+  .bottom-nav-item { min-height: 52px !important; padding: 4px 2px !important; font-size: .64rem !important; }
+  .bottom-nav-icon { font-size: 1.25rem !important; }
 }
 
-/* Login overlay */
-.login-overlay {
-  background:
-    radial-gradient(circle at 12% 12%, rgba(232,225,255,.95), transparent 38%),
-    radial-gradient(circle at 88% 18%, rgba(255,240,221,.82), transparent 34%),
-    linear-gradient(180deg, #F5F2FF 0%, #FBFAFF 100%);
-}
-.login-card {
-  border: 1px solid #E1D9FA;
-  background: rgba(255,255,255,.98);
-  box-shadow: 0 24px 60px rgba(72,55,126,.16), 0 6px 0 #E8E1FF;
-}
-.login-head h2 { color: var(--nusa-purple-dark); }
-.backend-pill { background: #F0EDFF; color: var(--nusa-purple-dark); }
-.backend-pill.online { background: var(--nusa-green-soft); color: #25633B; }
-.login-tabs { background: #F2EEFF; }
-.login-tab { color: #77718E; }
-.login-tab.active {
-  background: #FFFFFF;
-  color: var(--nusa-purple);
-  box-shadow: 0 3px 10px rgba(96,69,181,.14);
-}
-.form-input, .name-form input {
-  border-color: #DCD5F3;
-  background: #FFFFFF;
-  color: var(--nusa-ink);
-}
-.form-input:focus, .name-form input:focus {
-  border-color: var(--nusa-purple);
-  box-shadow: 0 0 0 4px rgba(96,69,181,.14);
-}
-.btn-login-submit {
-  background: linear-gradient(135deg, #765DD0, #6045B5);
-  box-shadow: 0 4px 0 #48377E;
-}
-.btn-teacher-submit {
-  background: linear-gradient(135deg, #6045B5, #48377E);
-  box-shadow: 0 4px 0 #392B68;
-}
-.form-error { background: #FFF0F0; color: #A52828; }
-.modal-close {
-  color: #625B7D;
-  background: #F2EEFF;
-  border-color: #E1D9FA;
-}
-.modal-close:hover { background: #E8E1FF; }
-
-/* Profile entry point and child-name editing modal */
-.name-chip {
-  color: var(--nusa-purple-dark);
-  background: #F0EDFF;
-  border-color: #DCD3FA;
-}
-.name-chip:hover { background: #E8E1FF; }
-#nameModal .modal-card {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FBFAFF 100%);
-  border: 1px solid #E1D9FA;
-  box-shadow: 0 24px 60px rgba(72,55,126,.18);
-}
-#nameModal .modal-header h3 { color: var(--nusa-purple-dark); }
-#nameModal .modal-sub { color: var(--nusa-muted); }
-#nameModal .name-form .btn-save {
-  background: linear-gradient(135deg, #765DD0, #6045B5);
-  color: #FFFFFF;
-  box-shadow: 0 4px 0 #48377E;
-}
-#nameModal .name-form .btn-save:hover { filter: brightness(1.04); }
-
-/* Keep accessible focus visible */
-.login-tab:focus-visible,
-.btn-login-submit:focus-visible,
-.name-chip:focus-visible,
-#nameModal .name-form .btn-save:focus-visible {
-  outline: 3px solid #A99AF0;
-  outline-offset: 3px;
-}
-
-@media (max-width: 520px) {
-  .login-overlay { padding: 14px; }
-  .login-card { border-radius: 24px; padding: 24px 18px 20px; }
-  .login-mascot { width: 78px; height: 78px; }
+@media (max-width: 390px) {
+  .hub-container { padding-inline: 9px; }
+  .hero { padding: 13px 10px 15px !important; }
+  .hero-art { min-height: 94px !important; height: 94px; }
+  .mascot-ring { width: 90px !important; height: 90px !important; }
+  .home-shortcut { font-size: .61rem !important; }
+  .bottom-nav-item { font-size: .59rem !important; }
 }
