@@ -2000,11 +2000,16 @@ canvas {
 }
 
 
-/* NUSA DEV v49 — flexible bottom navigation, restore normal document scrolling.
-   Based on the approved v44 layout; intentionally avoids the isolated scroll viewport from v48. */
+/* NUSA DEV v50 — keep the header visible like the bottom navbar, without taking it out of document flow.
+   Sticky header remains in layout; bottom navigation stays fixed. */
 @media (max-width: 767px) {
   html, body { height: auto !important; min-height: 100% !important; overflow-x: clip !important; overflow-y: auto !important; }
-  .topbar { position: relative !important; top: auto !important; }
+  .topbar {
+    position: sticky !important; top: 0 !important; z-index: 900 !important;
+    background: rgba(248, 246, 255, .98) !important;
+    border-bottom: 1px solid rgba(226, 220, 247, .65) !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
   #studentHub, .hub-container {
     height: auto !important; min-height: 0 !important; max-height: none !important;
     overflow: visible !important; padding-top: 12px !important;
