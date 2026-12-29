@@ -1531,3 +1531,48 @@ canvas {
 .world-card {
   overflow-wrap: anywhere;
 }
+
+
+/* === Beranda bersih DEV v37: kontrol sekunder ringkas === */
+.topbar-actions { gap: 7px; }
+.pill-login, #btnHeroLogin { display: none !important; }
+.audio-settings-wrap { position: relative; display: inline-flex; align-items: center; }
+.icon-control {
+  width: 42px; height: 42px; display: inline-grid; place-items: center;
+  border: 1px solid rgba(148,163,184,.35); border-radius: 14px;
+  background: rgba(255,255,255,.92); color: var(--ink); font-size: 1.15rem;
+  cursor: pointer; box-shadow: 0 3px 10px rgba(15,23,42,.06);
+  transition: transform .15s ease, background .15s ease;
+}
+.icon-control:hover { transform: translateY(-1px); background: #fff; }
+.icon-control[aria-expanded="true"] { background: #ede9fe; border-color: #c4b5fd; }
+.audio-settings-panel {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 90;
+  width: min(250px, calc(100vw - 28px)); padding: 12px;
+  display: flex; flex-direction: column; gap: 9px;
+  border: 1px solid rgba(148,163,184,.3); border-radius: 18px;
+  background: rgba(255,255,255,.98); box-shadow: 0 16px 38px rgba(15,23,42,.16);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.audio-settings-panel.hidden { display: none !important; }
+.audio-panel-heading { padding: 2px 4px 4px; font-size: .82rem; font-weight: 900; color: var(--muted); }
+.audio-setting-btn { width: 100%; justify-content: flex-start; box-shadow: none; border-width: 1px; padding: 10px 12px; }
+.audio-setting-btn .pill-txt { display: inline !important; }
+.star-badge { min-width: 54px; padding: 8px 11px; gap: 4px; font-size: .92rem; border-width: 1px; box-shadow: 0 2px 0 #eab308; }
+.star-ico { font-size: 1rem; }
+@media (max-width: 699px) {
+  .topbar-inner { padding: 9px 12px; gap: 8px; }
+  .brand { gap: 7px; min-width: 0; }
+  .brand-logo-badge { width: 36px; height: 36px; border-radius: 11px; }
+  .brand-title { font-size: .96rem; }
+  .brand-sub { font-size: .66rem; }
+  .topbar-actions { gap: 6px; flex-shrink: 0; }
+  .icon-control { width: 38px; height: 38px; border-radius: 12px; }
+  .star-badge { min-width: 48px; padding: 7px 8px; }
+}
+@media (max-width: 380px) {
+  .brand-title { font-size: .84rem; }
+  .brand-sub { font-size: .61rem; }
+  .brand-logo-badge { width: 32px; height: 32px; }
+  .icon-control { width: 35px; height: 35px; }
+}
