@@ -2232,3 +2232,111 @@ html, body {
   }
   #teacherDashboard { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* NUSA DEV v55 — robust fix for clipped Add Student button.
+   Keep this block at the END of hub.css so it wins against earlier layout rules. */
+#teacherDashboard .btn-add-siswa,
+#teacherDashboard .btn-add-student,
+#teacherDashboard #btnAddStudent,
+#teacherDashboard #addStudentBtn,
+#teacherDashboard button[onclick*="addStudent"],
+#teacherDashboard button[onclick*="saveStudent"],
+#teacherDashboard button[onclick*="tambahSiswa"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-width: 160px !important;
+  max-width: 100% !important;
+  min-height: 48px !important;
+  padding: 12px 22px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  flex: 0 0 auto !important;
+  justify-self: start !important;
+  align-self: start !important;
+  position: relative;
+  z-index: 1;
+}
+/* Prevent a narrow grid track or clipping parent from cutting off the button. */
+#teacherDashboard .add-student-grid,
+#teacherDashboard form:has(#newAksesCheckboxes),
+#teacherDashboard form:has(#newAksesCheckboxes) > *,
+#teacherDashboard #newAksesCheckboxes {
+  min-width: 0;
+}
+#teacherDashboard form:has(#newAksesCheckboxes),
+#teacherDashboard .add-student-grid {
+  overflow: visible !important;
+}
+#teacherDashboard #newAksesCheckboxes {
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  #teacherDashboard .btn-add-siswa,
+  #teacherDashboard .btn-add-student,
+  #teacherDashboard #btnAddStudent,
+  #teacherDashboard #addStudentBtn,
+  #teacherDashboard button[onclick*="addStudent"],
+  #teacherDashboard button[onclick*="saveStudent"],
+  #teacherDashboard button[onclick*="tambahSiswa"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    justify-self: stretch !important;
+  }
+}
+
+/* NUSA DEV v56 — keep staff header visible while dashboard content scrolls.
+   Scoped to Admin/Guru dashboard only; student homepage/module header is untouched. */
+@media (max-width: 767px) {
+  body:has(#teacherDashboard:not(.hidden)) {
+    padding-top: 74px !important;
+    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body:has(#teacherDashboard:not(.hidden)) > .topbar,
+  body:has(#teacherDashboard:not(.hidden)) .topbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1200 !important;
+    margin: 0 !important;
+    background: rgba(248, 246, 255, .98) !important;
+    border-bottom: 1px solid rgba(226, 220, 247, .8) !important;
+    box-shadow: 0 5px 18px rgba(105, 91, 157, .10) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  body:has(#teacherDashboard:not(.hidden)) .topbar-inner {
+    min-height: 62px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  body:has(#teacherDashboard:not(.hidden)) #teacherDashboard {
+    scroll-padding-top: 82px !important;
+  }
+}
+@media (min-width: 768px) {
+  body:has(#teacherDashboard:not(.hidden)) {
+    padding-top: 72px !important;
+    padding-bottom: 120px !important;
+  }
+  body:has(#teacherDashboard:not(.hidden)) > .topbar,
+  body:has(#teacherDashboard:not(.hidden)) .topbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1200 !important;
+    margin: 0 !important;
+  }
+  body:has(#teacherDashboard:not(.hidden)) #teacherDashboard {
+    scroll-padding-top: 82px !important;
+  }
+}
+
