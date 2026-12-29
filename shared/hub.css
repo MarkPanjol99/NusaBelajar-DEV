@@ -1977,3 +1977,24 @@ canvas {
   .topbar-actions { gap: 4px !important; }
   .icon-control, .topbar-actions .pill-btn, .star-badge { min-width: 32px !important; height: 34px !important; padding: 4px 6px !important; }
 }
+
+
+/* NUSA DEV v44 — prevent mobile sticky header from covering scrolled content;
+   reserve a clear scroll tail for the fixed bottom navigation. CSS-only. */
+@media (max-width: 767px) {
+  .topbar {
+    position: relative !important;
+    top: auto !important;
+    z-index: 40 !important;
+  }
+  #studentHub, .hub-container {
+    padding-top: 12px !important;
+    padding-bottom: calc(205px + env(safe-area-inset-bottom, 0px)) !important;
+    scroll-padding-top: 12px !important;
+    scroll-padding-bottom: calc(205px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .student-bottom-nav {
+    bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: max(7px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
