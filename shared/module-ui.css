@@ -164,3 +164,68 @@ img, svg, video, canvas { max-width:100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+
+/* NUSA Bottom Navigation v36 — same five tabs as the home screen */
+.nusa-bottom-nav {
+  position: fixed;
+  z-index: 9999;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(540px, calc(100vw - 24px));
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  padding: 7px 8px;
+  border: 1px solid rgba(255,255,255,.98);
+  border-radius: 23px;
+  background: rgba(250,249,255,.95);
+  box-shadow: 0 9px 30px rgba(105,91,157,.20), inset 0 1px 0 #fff;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  font-family: inherit;
+}
+.nusa-bottom-nav-item {
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  color: #9894aa;
+  text-decoration: none !important;
+  font-size: .63rem;
+  line-height: 1.15;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.nusa-bottom-nav-item:hover,
+.nusa-bottom-nav-item:focus-visible { color: #7555dc; text-decoration: none !important; }
+.nusa-bottom-nav-item.is-active {
+  color: #7555dc;
+  background: #eee9ff;
+}
+.nusa-bottom-nav-icon { font-size: 1.35rem; line-height: 1.1; }
+body { padding-bottom: max(100px, calc(94px + env(safe-area-inset-bottom))) !important; }
+@media (min-width: 900px) {
+  .nusa-bottom-nav { width: min(540px, calc(100vw - 32px)); }
+  .nusa-bottom-nav-item { min-height: 50px; font-size: .68rem; }
+}
+@media (max-width: 380px) {
+  .nusa-bottom-nav { width: calc(100vw - 16px); padding: 6px 5px; gap: 2px; }
+  .nusa-bottom-nav-item { font-size: .58rem; border-radius: 12px; }
+  .nusa-bottom-nav-icon { font-size: 1.22rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nusa-bottom-nav-item { transition: color .16s ease, background .16s ease, transform .16s ease; }
+  .nusa-bottom-nav-item:active { transform: scale(.96); }
+}
