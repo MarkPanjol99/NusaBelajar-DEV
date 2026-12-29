@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../shared/style.css?v=24" />
   <link rel="stylesheet" href="style.css?v=22" />
-  <link rel="stylesheet" href="../../shared/module-ui.css?v=53" />
+  <link rel="stylesheet" href="../../shared/module-ui.css?v=54" />
   <script src="../../config.js?v=21"></script>
   <script src="../../shared/progress_sync.js?v=20"></script>
   <script>window.checkNusaAccess('mengaji', '../../index.html');</script>
@@ -228,5 +228,24 @@
   <script src="../../shared/nusa_tts.js?v=2"></script>
   <script src="../../shared/learning_results.js?v=1"></script>
   <script src="app.js?v=7"></script>
+<!-- NUSA shared bottom navigation, matching the main home UI -->
+  <nav class="nusa-bottom-nav" id="nusaModuleBottomNav" aria-label="Navigasi utama NUSA">
+    <a class="nusa-bottom-nav-item" data-nusa-tab="home" href="../../index.html?nusaTab=home" aria-label="Home">
+      <span class="nusa-bottom-nav-icon" aria-hidden="true">⌂</span><span>Home</span>
+    </a>
+    <a class="nusa-bottom-nav-item is-active" data-nusa-tab="learn" href="../../index.html?nusaTab=learn" aria-current="page" aria-label="Learn">
+      <span class="nusa-bottom-nav-icon" aria-hidden="true">🎓</span><span>Learn</span>
+    </a>
+    <a class="nusa-bottom-nav-item" data-nusa-tab="games" href="../../index.html?nusaTab=games" aria-label="Games">
+      <span class="nusa-bottom-nav-icon" aria-hidden="true">🎮</span><span>Games</span>
+    </a>
+    <a class="nusa-bottom-nav-item" data-nusa-tab="rewards" href="../../index.html?nusaTab=rewards" aria-label="Rewards">
+      <span class="nusa-bottom-nav-icon" aria-hidden="true">★</span><span>Rewards</span>
+    </a>
+    <a class="nusa-bottom-nav-item" data-nusa-tab="profile" href="../../index.html?nusaTab=profile" aria-label="Profile">
+      <span class="nusa-bottom-nav-icon" aria-hidden="true">♙</span><span>Profile</span>
+    </a>
+  </nav>
+  <script src="../../shared/module-nav.js?v=54" defer></script>
 </body>
 </html>
