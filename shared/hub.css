@@ -2000,54 +2000,16 @@ canvas {
 }
 
 
-/* NUSA DEV v45 — isolate the mobile learning viewport from the fixed tab bar.
-   Root cause: a fixed bottom nav overlays normal document content while the
-   document itself scrolls behind it. On mobile, the student hub becomes the
-   scroll container; the fixed nav stays outside its visible content area. */
-@media (max-width: 767px) {
-  html, body {
-    height: 100%;
-    min-height: 100%;
-    overscroll-behavior-y: none;
-  }
-  #studentHub {
-    height: calc(100dvh - 218px);
-    max-height: calc(100dvh - 218px);
-    min-height: 280px;
-    overflow-x: clip !important;
-    overflow-y: auto !important;
-    overscroll-behavior-y: contain;
-    -webkit-overflow-scrolling: touch;
-    padding-top: 12px !important;
-    padding-bottom: 28px !important;
-    scroll-padding-top: 12px !important;
-    scroll-padding-bottom: 28px !important;
-  }
-  .student-bottom-nav {
-    position: fixed !important;
-    z-index: 1000 !important;
-    bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
-    padding-bottom: max(7px, env(safe-area-inset-bottom, 0px)) !important;
-  }
-}
-@media (max-width: 767px) and (max-height: 600px) {
-  #studentHub {
-    height: calc(100dvh - 170px);
-    max-height: calc(100dvh - 170px);
-  }
-}
-
-
-/* NUSA DEV v46 — remove the bright top edge/overlay effect from mobile bottom navigation.
-   Keep the fixed tabs, but use a solid surface without border, blur, or inset highlight. */
+/* NUSA DEV v47 — keep v44 layout; soften only the mobile navbar edge.
+   Deliberately avoids v45's isolated scroll viewport and large blank region. */
 @media (max-width: 767px) {
   #studentBottomNav.student-bottom-nav {
-    border: 0 !important;
+    border: 1px solid rgba(226, 220, 247, 0.72) !important;
     outline: 0 !important;
     background: #fbfaff !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-    box-shadow: 0 -2px 10px rgba(105, 91, 157, 0.04), 0 8px 22px rgba(105, 91, 157, 0.12) !important;
+    box-shadow: 0 5px 18px rgba(105, 91, 157, 0.10) !important;
     background-clip: padding-box !important;
   }
   #studentBottomNav.student-bottom-nav::before,
