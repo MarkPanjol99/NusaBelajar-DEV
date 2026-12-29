@@ -415,6 +415,88 @@ startAutomaticSessionCheck();
     return MODULE_IDS.reduce((a, k) => a + (Number(stars[k]) || 0), 0);
   }
 
+  // Halaman profil baca-saja untuk akun siswa; data dibatasi pada sesi siswa aktif.
+  let studentProfileRenderSeq = 0;
+  window.NUSA_RENDER_STUDENT_PROFILE = async function renderStudentProfile() {
+    const host = document.getElementById("studentProfileContent");
+    if (!host) return;
+    const seq = ++studentProfileRenderSeq;
+    const sess = loadSession();
+    if (!sess || sess.role !== "siswa") {
+      host.innerHTML = '<div class="student-profile-empty"><span>🔐</span><strong>Profil siswa tersedia setelah masuk sebagai siswa.</strong><p>Silakan masuk dengan akun siswa untuk melihat profil pribadi.</p></div>';
+      return;
+    }
+
+    const safe = (value) => escapeHTML(String(value == null ? "" : value).trim());
+    const dateLabel = (value) => {
+      const date = normalizeDateStr(value);
+      if (!date) return "Belum diisi";
+      const parts = date.split("-").map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    };
+    let photo = "";
+    if (IS_ONLINE && sess.id && sess.sessionToken) {
+      try {
+        const res = await apiCall({ action: "get_student_photo", actorId: sess.id, userId: sess.id });
+        if (seq !== studentProfileRenderSeq) return;
+        if (res && res.ok && res.photoDataUrl) photo = res.photoDataUrl;
+      } catch (err) {
+        console.warn("Foto profil siswa tidak dapat dimuat:", err);
+      }
+    }
+    if (seq !== studentProfileRenderSeq) return;
+
+    const stars = { ...emptyStars(), ...(sess.stars || {}) };
+    const total = getTotalStars(stars);
+    const unlocked = TROPHIES.filter(t => total >= t.need).length;
+    const avatar = safe(sess.avatar || "🧒");
+    const image = photo
+      ? `<img class="student-profile-photo" src="${photo}" alt="Foto profil ${safe(sess.nama)}" />`
+      : `<div class="student-profile-avatar" aria-label="Avatar siswa">${avatar}</div>`;
+    const moduleLabels = {
+      membaca: ["📖", "Membaca"], menulis: ["✏️", "Menulis"], berhitung: ["🔢", "Berhitung"],
+      menggambar: ["🎨", "Menggambar"], mewarnai: ["🖌️", "Mewarnai"], mengaji: ["🕌", "Mengaji"],
+      bahasa: ["🌍", "4 Bahasa"], logika: ["🧩", "Logika"]
+    };
+    const moduleRows = MODULE_IDS.map(id => `<div class="student-profile-module"><span class="student-profile-module-icon">${moduleLabels[id][0]}</span><span class="student-profile-module-name">${moduleLabels[id][1]}</span><strong>${Number(stars[id]) || 0} ⭐</strong></div>`).join("");
+    const birth = normalizeDateStr(sess.tanggalLahir);
+    let age = "Belum diisi";
+    if (birth) {
+      const parts = birth.split("-").map(Number);
+      const now = new Date();
+      let years = now.getFullYear() - parts[0];
+      if (now.getMonth() + 1 < parts[1] || (now.getMonth() + 1 === parts[1] && now.getDate() < parts[2])) years--;
+      age = years >= 0 && years < 120 ? `${years} tahun` : "Belum diisi";
+    }
+    host.innerHTML = `
+      <article class="student-profile-identity">
+        <div class="student-profile-avatar-wrap">${image}<span class="student-profile-online-dot" aria-hidden="true"></span></div>
+        <div class="student-profile-identity-copy"><span class="student-profile-welcome">Halo, teman hebat! 👋</span><h3>${safe(sess.nama || "Siswa NUSA")}</h3><p>${safe(sess.kelas || "Kelas belum diisi")}</p><span class="student-profile-badge">🌈 Sahabat NUSA</span></div>
+      </article>
+      <div class="student-profile-stat-grid">
+        <div class="student-profile-stat"><span>⭐</span><strong>${total}</strong><small>Total bintang</small></div>
+        <div class="student-profile-stat"><span>🏆</span><strong>${unlocked}/${TROPHIES.length}</strong><small>Piala terbuka</small></div>
+        <div class="student-profile-stat"><span>📚</span><strong>${MODULE_IDS.filter(id => (Number(stars[id]) || 0) > 0).length}/8</strong><small>Modul dicoba</small></div>
+      </div>
+      <article class="student-profile-card"><h3>🧒 Tentang Saya</h3><div class="student-profile-details">
+        <div><span>Nama lengkap</span><strong>${safe(sess.nama || "Belum diisi")}</strong></div>
+        <div><span>Username</span><strong>${safe(sess.username || "Belum diisi")}</strong></div>
+        <div><span>Tanggal lahir</span><strong>${dateLabel(birth)}</strong></div>
+        <div><span>Usia</span><strong>${age}</strong></div>
+        <div><span>Jenis kelamin</span><strong>${safe(sess.jenisKelamin || "Belum diisi")}</strong></div>
+        <div><span>Kelas</span><strong>${safe(sess.kelas || "Belum diisi")}</strong></div>
+        <div><span>Guru pendamping</span><strong>${safe(sess.guruNama || "Belum ditetapkan")}</strong></div>
+        <div><span>Masa aktif akun</span><strong>${sess.aktifSampai ? dateLabel(sess.aktifSampai) : "Aktif selamanya"}</strong></div>
+      </div><p class="student-profile-note">Untuk memperbarui data diri atau foto, minta bantuan guru atau admin.</p></article>
+      <article class="student-profile-card"><div class="student-profile-card-heading"><h3>🌟 Bintang Belajarku</h3><span>Terus semangat!</span></div><div class="student-profile-module-list">${moduleRows}</div></article>
+      <button type="button" class="student-profile-home-button" id="studentProfileHomeButton">⌂ Kembali ke Beranda</button>`;
+    const homeButton = document.getElementById("studentProfileHomeButton");
+    homeButton?.addEventListener("click", () => {
+      const homeTab = document.querySelector('.bottom-nav-item[data-tab="home"]');
+      homeTab?.click();
+    });
+  };
+
   function speak(text) {
     const db = loadLocalDB();
     if (!db.sfx || !("speechSynthesis" in window) || !text) return;
