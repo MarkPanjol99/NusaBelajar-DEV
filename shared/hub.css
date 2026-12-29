@@ -1087,3 +1087,94 @@ html, body {
     font-size: clamp(1.3rem, 5.2vw, 1.7rem);
   }
 }
+
+/* ================= NUSA HUB MOBILE-FIRST DEV CANDIDATE (v29) =================
+   Lapisan override visual sahaja. Tidak mengubah logika JavaScript, ID, atau hak akses.
+*/
+:root {
+  --nusa-mobile-gutter: clamp(12px, 3.5vw, 22px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 84px; }
+body { min-width: 320px; }
+
+.worlds-section { width: 100%; min-width: 0; }
+.worlds-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(12px, 1.8vw, 18px);
+}
+.world-card { min-width: 0; padding: clamp(14px, 2vw, 22px); }
+.wc-body { min-width: 0; align-items: flex-start; gap: clamp(10px, 1.5vw, 16px); }
+.wc-icon { width: clamp(52px, 6vw, 72px); height: clamp(52px, 6vw, 72px); border-radius: 18px; font-size: clamp(1.7rem, 3vw, 2.35rem); }
+.wc-info { min-width: 0; }
+.wc-info h2 { font-size: clamp(1.08rem, 1.7vw, 1.45rem); overflow-wrap: anywhere; }
+.wc-info p { font-size: clamp(.82rem, 1.1vw, .92rem); }
+.wc-footer { align-items: center; flex-wrap: wrap; }
+.wc-cta { white-space: normal; }
+
+/* Tombol header tetap dapat dijangkau tanpa membuat halaman melebar. */
+.topbar-inner { width: 100%; padding: 10px var(--nusa-mobile-gutter); }
+.topbar-actions { min-width: 0; }
+.pill-btn { min-height: 40px; }
+.pill-ico { display: inline-grid; place-items: center; min-width: 1.15em; }
+
+/* Dashboard: panel, formulir, daftar, dan tabel tidak memaksa lebar layar. */
+.teacher-dash, .teacher-dash > *, .td-hero-copy, .td-hero-actions { min-width: 0; }
+.td-hero-copy { flex: 1 1 300px; }
+.td-hero-actions { flex: 0 1 auto; }
+.td-rekap-list, .rekap-list { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.teacher-dash input, .teacher-dash select, .teacher-dash textarea,
+.teacher-dash button { max-width: 100%; }
+.teacher-dash table { width: 100%; }
+
+@media (max-width: 760px) {
+  .hub-container { padding: 16px var(--nusa-mobile-gutter) 28px; }
+  .topbar-inner { align-items: center; }
+  .brand { flex: 1 1 180px; }
+  .brand-logo-badge { width: 38px; height: 38px; border-radius: 12px; }
+  .brand-title { font-size: 1rem; }
+  .brand-sub { font-size: .68rem; }
+  .topbar-actions { flex: 1 1 100%; justify-content: flex-start; }
+  .topbar-actions .pill-btn { flex: 0 1 auto; padding: 8px 10px; }
+  .hero { margin-bottom: 18px; border-radius: 22px; padding: 22px 16px; }
+  .hero-art { min-height: 190px; max-width: 100%; overflow: visible; }
+  .mascot-ring { width: clamp(132px, 36vw, 165px); height: clamp(132px, 36vw, 165px); }
+  .floating-chip { font-size: .7rem; padding: 5px 8px; }
+  .hero-copy h1 { line-height: 1.2; }
+  .hero-cta-row .btn, .hero-cta-row button { max-width: 100%; }
+  .td-hero { align-items: stretch; flex-direction: column; padding: 20px 16px; border-radius: 22px; }
+  .td-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .td-hero-actions button { white-space: normal; min-height: 44px; }
+  .td-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .td-stat-card { min-width: 0; padding: 13px; gap: 10px; border-radius: 17px; }
+  .td-stat-ico { width: 42px; height: 42px; font-size: 1.5rem; flex: 0 0 42px; }
+  .td-stat-card strong { font-size: 1.35rem; overflow-wrap: anywhere; }
+  .add-admin-grid, .add-teacher-grid, .add-student-grid, .add-student-grid.is-admin { grid-template-columns: minmax(0, 1fr) !important; }
+  .td-rekap-list { overflow-x: auto; }
+}
+
+@media (max-width: 560px) {
+  .worlds-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+  .world-card { padding: 16px; gap: 13px; border-radius: 20px; }
+  .wc-body { align-items: center; }
+  .wc-info h2 { font-size: 1.2rem; }
+  .wc-info p { font-size: .86rem; }
+  .wc-chips span { font-size: .68rem; }
+  .wc-footer { gap: 9px; }
+  .wc-cta { font-size: .84rem; }
+  .hero-art { min-height: 165px; }
+  .floating-chip { font-size: .64rem; }
+  .hero-stats { gap: 8px; }
+  .topbar-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topbar-actions .pill-btn, .topbar-actions .star-badge { justify-content: center; min-width: 0; width: 100%; font-size: .78rem; padding: 8px 7px; }
+  .td-stats { grid-template-columns: minmax(0, 1fr); }
+  .td-hero-actions { grid-template-columns: minmax(0, 1fr); }
+  .hub-footer { padding-bottom: 18px; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
