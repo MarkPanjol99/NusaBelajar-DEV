@@ -2088,3 +2088,68 @@ body:has(#teacherDashboard:not(.hidden)) { padding-bottom: calc(108px + env(safe
   .staff-bottom-item { font-size: .54rem; }
 }
 @media (prefers-reduced-motion: reduce) { .staff-bottom-item { transition: none; } }
+
+
+/* NUSA DEV v53 — staff dashboard palette aligned with the approved child home UI.
+   Visual-only overrides; no login, role, data, or API logic changed. */
+:root {
+  --bg-top: #f8f6ff;
+  --bg-mid: #f1edff;
+  --bg-bot: #f8f6ff;
+  --ink: #29243e;
+  --muted: #77728d;
+  --surface: rgba(255,255,255,.96);
+  --border: rgba(210,202,239,.72);
+  --green-1: #8f73f2;
+  --green-2: #6747bd;
+  --green-ring: #d9ceff;
+}
+html, body {
+  color: #29243e !important;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.94), transparent 34rem),
+    radial-gradient(ellipse at 88% 25%, rgba(224,216,255,.40), transparent 36rem),
+    linear-gradient(145deg,#f8f6ff 0%,#efebff 54%,#f8f6ff 100%) !important;
+}
+.topbar { background: rgba(247,245,255,.96) !important; border-bottom-color: rgba(255,255,255,.95) !important; }
+.brand-logo-badge { border-color: #eee8ff !important; box-shadow: 0 4px 12px rgba(126,94,229,.12) !important; }
+.brand-title { color: #302a4a !important; }
+.pill-btn.is-on, .pill-login {
+  background: linear-gradient(135deg,#a18aff,#7859e8) !important;
+  color: #fff !important; border-color: transparent !important;
+  box-shadow: 0 4px 12px rgba(126,94,229,.18) !important;
+}
+/* Purple replaces green as the primary action color; success/error feedback stays distinct. */
+.btn-save, .btn-add-siswa, .btn-add-admin, .btn-add-guru, .btn-add-teacher,
+.btn-primary, .btn-submit, .btn-login-submit:not(.btn-teacher-submit),
+.btn-hero-primary, .btn-td-primary-action {
+  background: linear-gradient(135deg,#9678f1,#6f50d6) !important;
+  color: #fff !important; border-color: transparent !important;
+  box-shadow: 0 4px 0 #5b3db6, 0 7px 14px rgba(111,80,214,.16) !important;
+}
+.btn-save:hover, .btn-add-siswa:hover, .btn-add-admin:hover, .btn-add-guru:hover, .btn-add-teacher:hover,
+.btn-primary:hover, .btn-submit:hover { filter: brightness(1.04); }
+.form-input:focus, .name-form input:focus, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  border-color: #9b83ed !important; box-shadow: 0 0 0 4px rgba(139,113,232,.16) !important;
+}
+.td-panel { border-color: #e8e2fb !important; box-shadow: 0 10px 26px rgba(105,91,157,.07) !important; }
+.td-panel-head h2 { color: #302a4a !important; }
+.td-panel-head p { color: #77728d !important; }
+.td-stat-card { border-color: #e9e3fb !important; box-shadow: 0 8px 20px rgba(105,91,157,.06) !important; }
+.td-stat-ico { background: #f3efff !important; }
+.td-stat-card strong { color: #5b35b5 !important; }
+.akses-box, .rekap-row { background: #faf9ff !important; border-color: #e7e1f8 !important; }
+.akses-chip { border-color: #ded7f2 !important; }
+.akses-chip input { accent-color: #7959df !important; }
+.form-input, .name-form input, .inline-guru-select { border-color: #ddd7ef !important; }
+.btn-mini-edit { border-color: #d4c8ff !important; background: #f1edff !important; color: #5b35b5 !important; }
+.btn-mini-edit:hover { background: #e8e0ff !important; }
+.login-card { border-color: #e5ddff !important; box-shadow: 0 24px 60px rgba(105,91,157,.14), 0 8px 0 #ded5ff !important; }
+.login-head h2 { color: #29243e !important; }
+.login-tabs { background: #f0ecff !important; }
+.login-tab.active { color: #6747bd !important; }
+.backend-pill.online { background: #e4f9ee !important; color: #16764a !important; }
+#staffBottomNav.staff-bottom-nav { background: rgba(251,250,255,.98) !important; border-color: rgba(226,220,247,.96) !important; box-shadow: 0 8px 28px rgba(105,91,157,.14) !important; }
+.staff-bottom-item.is-active, .staff-bottom-item[aria-current="location"] { color: #6747bd !important; background: #eee8ff !important; }
+.staff-bottom-item:hover, .staff-bottom-item:focus-visible { color: #5b35b5 !important; background: #f0ebff !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
