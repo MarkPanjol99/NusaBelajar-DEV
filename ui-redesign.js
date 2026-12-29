@@ -83,5 +83,17 @@
     });
     observer.observe(dashboard, {attributes:true,attributeFilter:['class']});
   }
-  setTab('home',{noScroll:true});
+  let initialTab = 'home';
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get('nusaTab');
+    const remembered = sessionStorage.getItem('nusa:returnTab');
+    if (['home','learn','games','rewards','profile'].includes(requested)) initialTab = requested;
+    else if (['home','learn','games','rewards','profile'].includes(remembered)) initialTab = remembered;
+    sessionStorage.removeItem('nusa:returnTab');
+  } catch (_) {}
+  setTab(initialTab,{noScroll:true});
+  if (window.location.search.includes('nusaTab=')) {
+    try { window.history.replaceState({}, '', window.location.pathname); } catch (_) {}
+  }
 })();
