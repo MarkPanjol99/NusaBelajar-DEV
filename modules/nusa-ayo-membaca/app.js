@@ -275,14 +275,18 @@ const state = {
   musicEnabled: localStorage.getItem("paud_baca_music") !== "off",
   quizQuestion: null,
   quizLocked: false,
-  quizBatchCorrect: 0,
-  quizBatchAnswered: 0,
-  quizBatchNumber: 1
+  quizRunQuestions: [],
+  quizRunIndex: 0,
+  quizRunCorrect: 0,
+  quizRunAnswered: 0,
+  quizRunNumber: 1,
+  quizRunLevel: null,
+  quizRunToken: 0,
+  quizSaving: false
 };
 
 // Token untuk menghentikan rangkaian audio karaoke/cerita ketika user berpindah layar
 let playSeqId = 0;
-let quizAutoAdvanceTimer = null;
 
 function stopSpeechAndSeq() {
   playSeqId++;
@@ -828,8 +832,6 @@ function saveRoute(screenName, levelKey = "") {
 }
 
 function showScreen(screenName, title = "NUSA Ayo Baca") {
-  clearTimeout(quizAutoAdvanceTimer);
-  quizAutoAdvanceTimer = null;
   if (screenName === "home") { screenName = "menu"; title = "NUSA Ayo Baca"; }
   stopSpeechAndSeq();
   state.screen = screenName;
@@ -906,11 +908,16 @@ async function loadLevelData(levelKey) {
 
 async function openLevel(levelKey, opts = {}) {
   if (!LEVEL_META[levelKey]) return;
-  if (state.currentLevel && state.quizBatchAnswered > 0) saveReadingQuizBatch(state.currentLevel);
   state.currentLevel = levelKey;
-  state.quizBatchCorrect = 0;
-  state.quizBatchAnswered = 0;
-  state.quizBatchNumber = 1;
+  // Putaran kuis baru dimulai dengan jumlah soal sesuai materi aktif.
+  state.quizRunQuestions = [];
+  state.quizRunIndex = 0;
+  state.quizRunCorrect = 0;
+  state.quizRunAnswered = 0;
+  state.quizRunNumber = 1;
+  state.quizRunLevel = null;
+  state.quizRunToken += 1;
+  state.quizSaving = false;
   state.azFilter = "all";
   const prog = loadProgressData();
   const isResume = Boolean(opts.resume && prog.lastLevel === levelKey);
@@ -937,9 +944,9 @@ async function openLevel(levelKey, opts = {}) {
 }
 
 function setMode(mode) {
-  clearTimeout(quizAutoAdvanceTimer);
-  quizAutoAdvanceTimer = null;
   stopSpeechAndSeq();
+  // Batalkan timer auto-next bila anak meninggalkan mode kuis.
+  if (mode !== "quiz") state.quizRunToken += 1;
   state.mode = mode;
   els.tabLearn.classList.toggle("active", mode === "learn");
   els.tabQuiz.classList.toggle("active", mode === "quiz");
@@ -1474,51 +1481,115 @@ function getQuizPool(key) {
   }));
 }
 
-function saveReadingQuizBatch(levelKey) {
-  const total = state.quizBatchAnswered;
-  if (!total) return;
-  const batchNumber = state.quizBatchNumber;
-  const correct = state.quizBatchCorrect;
-  const title = `${LEVEL_META[levelKey] ? LEVEL_META[levelKey].title : levelKey} — Kuis ${batchNumber} (${total} soal)`;
+function shuffleQuizQuestions(items) {
+  const arr = items.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startReadingQuizRound(levelKey) {
+  const pool = getQuizPool(levelKey);
+  state.quizRunQuestions = shuffleQuizQuestions(pool);
+  state.quizRunIndex = 0;
+  state.quizRunCorrect = 0;
+  state.quizRunAnswered = 0;
+  state.quizRunLevel = levelKey;
+  state.quizRunToken += 1;
+  state.quizSaving = false;
+  return state.quizRunQuestions.length;
+}
+
+function updateQuizRunStatus() {
+  const el = document.getElementById("quizRunStatus");
+  if (!el) return;
+  const total = state.quizRunQuestions.length;
+  const current = Math.min(state.quizRunAnswered + 1, total);
+  el.textContent = total ? `📝 Soal ${current} dari ${total}` : "Belum ada soal tersedia";
+}
+
+function completeReadingQuizRound(levelKey) {
+  if (state.quizSaving) return;
+  state.quizSaving = true;
+  const correct = state.quizRunCorrect;
+  const total = state.quizRunQuestions.length;
+  const percentage = total ? Math.round((correct / total) * 100) : 0;
+  state.quizRunToken += 1;
+
+  els.levelContent.innerHTML = `
+    <div class="stage-card">
+      <div class="stage-emoji-box"><div class="stage-emoji">🏆</div></div>
+      <h3 class="quiz-prompt">Kuis Selesai!</h3>
+      <p class="mb-stage-hint">Kamu menjawab ${state.quizRunAnswered} dari ${total} soal.</p>
+      <div class="quiz-result-score">${correct} / ${total}</div>
+      <p class="mb-stage-hint">Nilai kamu: <strong>${percentage}</strong></p>
+      <div class="quiz-result-actions">
+        <button id="btnRetryQuiz" class="btn btn-primary">Ulangi Kuis 🔄</button>
+        <button id="btnBackLearn" class="btn btn-secondary">Kembali Belajar 📖</button>
+      </div>
+    </div>`;
+
+  const retry = document.getElementById("btnRetryQuiz");
+  const back = document.getElementById("btnBackLearn");
+  if (retry) retry.addEventListener("click", () => {
+    sfx.pop();
+    startReadingQuizRound(levelKey);
+    renderQuiz();
+  });
+  if (back) back.addEventListener("click", () => {
+    sfx.pop();
+    setMode("learn");
+  });
+
   if (typeof window.nusaSaveLearningResult === "function") {
     window.nusaSaveLearningResult({
       modul: "membaca",
-      modulId: `${levelKey}-kuis-${batchNumber}`,
-      judulModul: title,
+      modulId: `${levelKey}-kuis-${state.quizRunNumber}-${Date.now()}`,
+      judulModul: `${LEVEL_META[levelKey] ? LEVEL_META[levelKey].title : levelKey} — Kuis (${total} soal)`,
       skorBenar: correct,
       totalSoal: total
     });
+  } else {
+    showToast("Kuis selesai, tetapi layanan simpan rekap belum tersedia di aplikasi ini.");
   }
-  state.quizBatchNumber += 1;
-  state.quizBatchCorrect = 0;
-  state.quizBatchAnswered = 0;
+  state.quizRunNumber += 1;
+  showToast(`📚 Kuis selesai: ${correct}/${total} — nilai ${percentage}`);
 }
 
 function registerReadingQuizAnswer(levelKey, isCorrect) {
-  state.quizBatchAnswered += 1;
-  if (isCorrect) state.quizBatchCorrect += 1;
-  if (state.quizBatchAnswered >= 10) saveReadingQuizBatch(levelKey);
+  if (state.quizSaving || state.quizRunLevel !== levelKey) return;
+  state.quizRunAnswered += 1;
+  if (isCorrect) state.quizRunCorrect += 1;
+  updateQuizRunStatus();
+  if (state.quizRunAnswered >= state.quizRunQuestions.length) {
+    completeReadingQuizRound(levelKey);
+  }
 }
 
 function renderQuiz() {
-  clearTimeout(quizAutoAdvanceTimer);
-  quizAutoAdvanceTimer = null;
   const key = state.currentLevel;
   const pool = getQuizPool(key);
   if (!pool.length) {
     els.levelContent.innerHTML = `<div class="stage-card"><p>Materi kuis belum tersedia.</p></div>`;
     return;
   }
-  const correct = pool[Math.floor(Math.random() * pool.length)];
-  const options = correct.options ? [...correct.options] : [correct.answer];
-
-  if (!correct.options) {
-    while (options.length < Math.min(3, pool.length)) {
-      const pick = pool[Math.floor(Math.random() * pool.length)].answer;
-      if (!options.includes(pick)) options.push(pick);
-    }
+  if (state.quizRunLevel !== key || !Array.isArray(state.quizRunQuestions) || !state.quizRunQuestions.length) {
+    startReadingQuizRound(key);
   }
-  options.sort(() => Math.random() - 0.5);
+  if (state.quizRunIndex >= state.quizRunQuestions.length) {
+    completeReadingQuizRound(key);
+    return;
+  }
+  const correct = state.quizRunQuestions[state.quizRunIndex];
+  let options = correct.options ? [...new Set(correct.options)] : [correct.answer];
+  if (!correct.options) {
+    const uniqueAnswers = [...new Set(pool.map((item) => item.answer).filter((answer) => answer !== undefined && answer !== null))];
+    const distractors = shuffleQuizQuestions(uniqueAnswers.filter((answer) => answer !== correct.answer));
+    options = [correct.answer, ...distractors.slice(0, Math.max(0, Math.min(2, uniqueAnswers.length - 1)))];
+  }
+  options = shuffleQuizQuestions(options);
 
   state.quizQuestion = correct;
   state.quizLocked = false;
@@ -1530,6 +1601,7 @@ function renderQuiz() {
       </div>
       <h3 class="quiz-prompt">${escapeHtml(correct.prompt)}</h3>
       <button id="btnRepeatQ" class="btn btn-secondary">🔊 Ulangi Soal</button>
+      <div id="quizRunStatus" class="mb-stage-hint">📝 Soal ${state.quizRunIndex + 1} dari ${state.quizRunQuestions.length}</div>
       <div class="quiz-options">
         ${options.map((opt) => `<button class="quiz-opt" data-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`).join("")}
       </div>
@@ -1554,19 +1626,22 @@ function renderQuiz() {
     sfx.pop();
     bacaKuis();
   });
+  const runTokenAtRender = state.quizRunToken;
   document.getElementById("btnNextQ").addEventListener("click", () => {
+    if (!state.quizLocked || state.quizRunToken !== runTokenAtRender || state.quizSaving) return;
     stopSpeechAndSeq();
     sfx.pop();
+    state.quizRunIndex += 1;
     renderQuiz();
   });
 
   optButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (state.quizLocked) return;
+      if (state.quizLocked || state.quizSaving || state.quizRunToken !== runTokenAtRender) return;
       stopSpeechAndSeq();
       state.quizLocked = true;
+      optButtons.forEach((optionButton) => { optionButton.disabled = true; });
       const chosen = btn.dataset.opt;
-      registerReadingQuizAnswer(key, chosen === correct.answer);
       if (chosen === correct.answer) {
         btn.classList.add("correct");
         addStar(1, "Benar! +1 Bintang ⭐", {
@@ -1582,17 +1657,19 @@ function renderQuiz() {
         if (rightBtn) rightBtn.classList.add("correct");
         speak(`Jawaban yang benar adalah ${correct.answer}`, 0.9);
       }
+      registerReadingQuizAnswer(key, chosen === correct.answer);
+
+      // Pindah otomatis setelah jawaban; putaran berhenti setelah soal terakhir.
+      if (state.quizSaving || state.quizRunAnswered >= state.quizRunQuestions.length) return;
       const nextBtn = document.getElementById("btnNextQ");
-      nextBtn.classList.remove("hidden");
-      nextBtn.disabled = true;
-      nextBtn.textContent = "Soal berikutnya otomatis…";
-      clearTimeout(quizAutoAdvanceTimer);
-      quizAutoAdvanceTimer = setTimeout(() => {
-        quizAutoAdvanceTimer = null;
-        if (state.screen !== "level" || state.mode !== "quiz" || !state.quizLocked) return;
+      if (nextBtn) nextBtn.classList.remove("hidden");
+      const token = state.quizRunToken;
+      window.setTimeout(() => {
+        if (state.quizRunToken !== token || state.currentLevel !== key || state.mode !== "quiz" || state.screen !== "level" || !state.quizLocked || state.quizSaving) return;
         stopSpeechAndSeq();
+        state.quizRunIndex += 1;
         renderQuiz();
-      }, 1800);
+      }, 1100);
     });
   });
 }
