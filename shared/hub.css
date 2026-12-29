@@ -1719,3 +1719,115 @@ canvas {
   .home-shortcut { font-size: .61rem !important; }
   .bottom-nav-item { font-size: .59rem !important; }
 }
+
+
+/* =========================================================
+   NUSA DEV v40 — enforce lavender/purple palette for Login + Profile
+   Overrides original green styles; no JavaScript/auth/data changes.
+   ========================================================= */
+:root {
+  --nusa-bg-soft: #F5F2FF;
+  --nusa-purple: #6045B5;
+  --nusa-purple-dark: #48377E;
+  --nusa-purple-light: #E8E1FF;
+  --nusa-ink: #30264A;
+  --nusa-muted: #77758D;
+}
+
+/* Login screen background and card */
+.login-overlay {
+  background:
+    radial-gradient(circle at 12% 12%, rgba(232,225,255,.96), transparent 38%),
+    radial-gradient(circle at 88% 18%, rgba(255,240,221,.78), transparent 34%),
+    linear-gradient(180deg, #F5F2FF 0%, #FBFAFF 100%) !important;
+}
+.login-card {
+  border: 2px solid #E1D9FA !important;
+  background: rgba(255,255,255,.99) !important;
+  box-shadow: 0 24px 60px rgba(72,55,126,.16), 0 8px 0 #E8E1FF !important;
+}
+.login-head h2 { color: #48377E !important; }
+.backend-pill {
+  background: #F0EDFF !important;
+  color: #48377E !important;
+}
+.backend-pill.online {
+  background: #E8E1FF !important;
+  color: #48377E !important;
+}
+.login-tabs { background: #F2EEFF !important; }
+.login-tab { color: #77718E !important; }
+.login-tab.active {
+  background: #FFFFFF !important;
+  color: #6045B5 !important;
+  box-shadow: 0 3px 10px rgba(96,69,181,.14) !important;
+}
+.form-input, .name-form input {
+  border-color: #DCD5F3 !important;
+  background: #FFFFFF !important;
+  color: #30264A !important;
+}
+.form-input:focus, .name-form input:focus {
+  border-color: #6045B5 !important;
+  box-shadow: 0 0 0 4px rgba(96,69,181,.14) !important;
+}
+
+/* Override original green primary buttons */
+.btn-login-submit,
+.btn-login-submit:hover,
+.btn-login-submit:active {
+  background: linear-gradient(135deg, #765DD0 0%, #6045B5 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 0 #48377E !important;
+}
+.btn-teacher-submit,
+.btn-teacher-submit:hover,
+.btn-teacher-submit:active {
+  background: linear-gradient(135deg, #6045B5 0%, #48377E 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 0 #392B68 !important;
+}
+
+/* Edit child name / profile modal */
+#nameModal .modal-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBFAFF 100%) !important;
+  border: 1px solid #E1D9FA !important;
+  box-shadow: 0 24px 60px rgba(72,55,126,.18) !important;
+}
+#nameModal .modal-header h3 { color: #48377E !important; }
+#nameModal .modal-sub { color: #77758D !important; }
+#nameModal .name-form .btn-save,
+#nameModal .name-form .btn-save:hover,
+#nameModal .name-form .btn-save:active {
+  background: linear-gradient(135deg, #765DD0 0%, #6045B5 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 0 #48377E !important;
+}
+#nameModal .name-form input {
+  border-color: #DCD5F3 !important;
+}
+#nameModal .name-form input:focus {
+  border-color: #6045B5 !important;
+  box-shadow: 0 0 0 4px rgba(96,69,181,.14) !important;
+}
+
+/* Other profile/action controls share the same palette */
+.name-chip {
+  color: #48377E !important;
+  background: #F0EDFF !important;
+  border-color: #DCD3FA !important;
+}
+.name-chip:hover { background: #E8E1FF !important; }
+.modal-close {
+  color: #625B7D !important;
+  background: #F2EEFF !important;
+  border-color: #E1D9FA !important;
+}
+.modal-close:hover { background: #E8E1FF !important; }
+.login-tab:focus-visible,
+.btn-login-submit:focus-visible,
+.name-chip:focus-visible,
+#nameModal .name-form .btn-save:focus-visible {
+  outline: 3px solid #A99AF0 !important;
+  outline-offset: 3px;
+}
