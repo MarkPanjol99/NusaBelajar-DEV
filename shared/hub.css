@@ -1308,3 +1308,226 @@ body {
   .daily-goal-star { font-size:2.6rem; }
   .bottom-nav-item { font-size:.58rem; }
 }
+
+
+
+/* ============================================================
+   RESPONSIVE LAYOUT FIX v34
+   Corrects desktop whitespace and keeps a mobile-first layout.
+   CSS-only layout refinement; no app logic or backend changes.
+   ============================================================ */
+.hub-container {
+  width: min(100% - 32px, 1240px);
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 0;
+  box-sizing: border-box;
+}
+.hero,
+.home-overview,
+.worlds-section,
+.teacher-dash {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.home-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.home-shortcuts {
+  width: 100%;
+  max-width: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.home-shortcut {
+  min-width: 0;
+}
+.daily-goal-card {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+.continue-learning-card,
+.recommended-grid,
+.home-section-heading {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+.recommended-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.recommended-card {
+  min-width: 0;
+}
+.recommended-illustration {
+  width: 100%;
+}
+.student-bottom-nav {
+  box-sizing: border-box;
+  max-width: calc(100vw - 24px);
+}
+#studentHub {
+  min-width: 0;
+}
+
+/* Mid-size devices: preserve comfortable reading width */
+@media (min-width: 680px) and (max-width: 899px) {
+  .hub-container {
+    width: min(100% - 36px, 900px);
+  }
+  .home-overview {
+    gap: 17px;
+  }
+  .home-shortcuts {
+    gap: 12px;
+  }
+  .home-shortcut {
+    min-height: 90px;
+  }
+  .worlds-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .recommended-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Desktop / landscape tablet: use the available width intelligently */
+@media (min-width: 900px) {
+  .hub-container {
+    width: min(100% - 56px, 1240px);
+  }
+  .home-overview {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 22px;
+    row-gap: 18px;
+  }
+  .home-shortcuts {
+    grid-column: 1 / -1;
+    max-width: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .daily-goal-card {
+    grid-column: 1 / -1;
+  }
+  .home-section-heading:not(.recommended-heading) {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: end;
+  }
+  .continue-learning-card {
+    grid-column: 1;
+    grid-row: 4;
+    align-self: start;
+  }
+  .recommended-heading {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+  }
+  .recommended-grid {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: start;
+    max-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .recommended-illustration {
+    min-height: clamp(110px, 12vw, 155px);
+  }
+  .student-bottom-nav {
+    width: min(540px, calc(100vw - 32px));
+  }
+  .worlds-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Large desktop: slightly more breathing room, not oversized controls */
+@media (min-width: 1200px) {
+  .hub-container {
+    width: min(100% - 72px, 1240px);
+  }
+  .hero {
+    padding: 30px 34px;
+  }
+  .home-overview {
+    column-gap: 26px;
+    row-gap: 20px;
+  }
+  .worlds-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* Phone: one-column content, full-width cards, four shortcut tiles */
+@media (max-width: 679px) {
+  .hub-container {
+    width: calc(100% - 24px);
+    padding-top: 12px;
+    padding-bottom: 112px;
+  }
+  .home-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .home-shortcuts {
+    grid-column: auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .home-shortcut {
+    min-height: 76px;
+    padding: 8px 3px;
+    border-radius: 15px;
+    font-size: .68rem;
+  }
+  .daily-goal-card,
+  .home-section-heading,
+  .continue-learning-card,
+  .recommended-grid {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .home-section-heading:not(.recommended-heading),
+  .recommended-heading {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .recommended-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .recommended-illustration {
+    min-height: clamp(76px, 24vw, 110px);
+  }
+  .worlds-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Avoid horizontal overflow on all screen sizes */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+.home-shortcut,
+.continue-learning-card,
+.recommended-card,
+.world-card {
+  overflow-wrap: anywhere;
+}
