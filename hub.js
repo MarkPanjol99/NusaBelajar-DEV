@@ -106,8 +106,19 @@
       return;
     }
     if (nameEl) nameEl.textContent = String(sess.nama || "Profil").trim().split(/\s+/)[0].slice(0, 16) || "Profil";
-    if (fallbackEl) { fallbackEl.textContent = String(sess.avatar || "🧒"); fallbackEl.classList.remove("hidden"); }
-    if (photoEl) { photoEl.onerror = () => { photoEl.removeAttribute("src"); photoEl.classList.add("hidden"); fallbackEl?.classList.remove("hidden"); }; }
+    if (fallbackEl) {
+      fallbackEl.textContent = String(sess.avatar || "🧒");
+      // Avatar hanya ditampilkan setelah dipastikan foto memang tidak tersedia.
+      fallbackEl.classList.add("hidden");
+    }
+    if (photoEl) {
+      photoEl.onerror = () => {
+        photoEl.removeAttribute("src");
+        photoEl.classList.add("hidden");
+        fallbackEl?.classList.remove("hidden");
+      };
+    }
+
     const requestId = String(sess.id || "");
     const cached = getCachedStudentPhoto(requestId) ||
       (headerPhotoForStudentId === requestId ? headerPhotoDataUrl : "");
@@ -116,7 +127,19 @@
       if (fallbackEl) fallbackEl.classList.add("hidden");
       return;
     }
-    if (!IS_ONLINE || !requestId || !sess.sessionToken || headerPhotoRequestId === requestId) return;
+
+    // Jika sudah ada hasil cache kosong, baru tampilkan avatar fallback.
+    if (studentPhotoCache.has(requestId)) {
+      if (photoEl) { photoEl.removeAttribute("src"); photoEl.classList.add("hidden"); }
+      if (fallbackEl) fallbackEl.classList.remove("hidden");
+      return;
+    }
+
+    if (!IS_ONLINE || !requestId || !sess.sessionToken) {
+      if (fallbackEl) fallbackEl.classList.remove("hidden");
+      return;
+    }
+    if (headerPhotoRequestId === requestId) return;
     headerPhotoRequestId = requestId;
     const seq = ++headerPhotoRequestSeq;
     try {
@@ -127,6 +150,9 @@
         headerPhotoDataUrl = photo;
         if (photoEl) { photoEl.src = photo; photoEl.classList.remove("hidden"); }
         if (fallbackEl) fallbackEl.classList.add("hidden");
+      } else {
+        if (photoEl) { photoEl.removeAttribute("src"); photoEl.classList.add("hidden"); }
+        if (fallbackEl) fallbackEl.classList.remove("hidden");
       }
     } finally {
       if (headerPhotoRequestId === requestId) headerPhotoRequestId = "";
@@ -525,7 +551,7 @@ startAutomaticSessionCheck();
     const avatar = safe(sess.avatar || "🧒");
     const image = photo
       ? `<img class="student-profile-photo" src="${photo}" alt="Foto profil ${safe(sess.nama)}" />`
-      : `<div class="student-profile-avatar" aria-label="Avatar siswa">${avatar}</div>`;
+      : `<div class="student-profile-photo-pending" aria-label="Memuat foto profil" aria-busy="true"></div>`;
     const moduleLabels = {
       membaca: ["📖", "Membaca"], menulis: ["✏️", "Menulis"], berhitung: ["🔢", "Berhitung"],
       menggambar: ["🎨", "Menggambar"], mewarnai: ["🖌️", "Mewarnai"], mengaji: ["🕌", "Mengaji"],
@@ -569,25 +595,50 @@ startAutomaticSessionCheck();
       homeTab?.click();
     });
 
-    // Foto dimuat di latar belakang setelah profil sudah terlihat. Header memakai request/cache yang sama.
-    if (!photo && IS_ONLINE && sess.id && sess.sessionToken) {
-      loadStudentPhoto(sess).then((loadedPhoto) => {
-        if (!loadedPhoto || seq !== studentProfileRenderSeq) return;
+    // Utamakan foto asli. Avatar hanya dibuat setelah server menyatakan foto tidak tersedia.
+    if (!photo) {
+      const showAvatarFallback = () => {
+        if (seq !== studentProfileRenderSeq) return;
         const activeSession = loadSession();
         if (String(activeSession?.id || "") !== String(sess.id)) return;
         const wrap = host.querySelector(".student-profile-avatar-wrap");
         if (!wrap || wrap.querySelector("img.student-profile-photo")) return;
-        const avatarEl = wrap.querySelector(".student-profile-avatar");
-        if (!avatarEl) return;
-        const img = document.createElement("img");
-        img.className = "student-profile-photo";
-        img.alt = "Foto profil " + String(sess.nama || "siswa");
-        img.decoding = "async";
-        img.loading = "eager";
-        img.src = loadedPhoto;
-        img.onerror = () => { img.remove(); };
-        avatarEl.replaceWith(img);
-      });
+        const pending = wrap.querySelector(".student-profile-photo-pending");
+        if (!pending) return;
+        const avatarEl = document.createElement("div");
+        avatarEl.className = "student-profile-avatar";
+        avatarEl.setAttribute("aria-label", "Avatar siswa");
+        avatarEl.textContent = avatar;
+        pending.replaceWith(avatarEl);
+      };
+
+      if (IS_ONLINE && sess.id && sess.sessionToken) {
+        loadStudentPhoto(sess).then((loadedPhoto) => {
+          if (seq !== studentProfileRenderSeq) return;
+          const activeSession = loadSession();
+          if (String(activeSession?.id || "") !== String(sess.id)) return;
+          const wrap = host.querySelector(".student-profile-avatar-wrap");
+          const pending = wrap?.querySelector(".student-profile-photo-pending");
+          if (!pending) return;
+          if (!loadedPhoto) {
+            showAvatarFallback();
+            return;
+          }
+          const img = document.createElement("img");
+          img.className = "student-profile-photo";
+          img.alt = "Foto profil " + String(sess.nama || "siswa");
+          img.decoding = "async";
+          img.loading = "eager";
+          img.src = loadedPhoto;
+          img.onerror = () => {
+            img.remove();
+            showAvatarFallback();
+          };
+          pending.replaceWith(img);
+        }).catch(showAvatarFallback);
+      } else {
+        showAvatarFallback();
+      }
     }
   };
 
