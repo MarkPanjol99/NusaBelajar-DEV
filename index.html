@@ -96,6 +96,25 @@
       font-size: .58rem;
     }
   }
+
+  /* DEV V7: kartu modul dibuat lebih ringkas dan memanjang, bukan kotak besar. */
+  .worlds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .world-card { box-sizing: border-box; padding: 16px; gap: 10px; border-radius: 18px; }
+  .wc-body { gap: 12px; align-items: flex-start; }
+  .wc-icon { width: 58px; height: 58px; border-radius: 17px; font-size: 1.9rem; }
+  .wc-info h2 { font-size: 1.22rem; line-height: 1.15; margin-bottom: 5px; }
+  .world-card .wc-info > p:not(.module-motivation) { margin-bottom: 8px; line-height: 1.45; }
+  .world-card .wc-info .module-motivation { margin: 7px 0 5px; padding: 7px 9px; font-size: .80rem; line-height: 1.38; border-left-width: 3px; border-radius: 8px; box-shadow: none; }
+  .world-card .wc-info .module-motivation::before { font-size: .55rem; margin-bottom: 2px; }
+  .world-card .wc-info .wc-chips { margin-top: 8px; gap: 5px; }
+  @media (max-width: 640px) {
+    .worlds-grid { grid-template-columns: 1fr; gap: 12px; }
+    .world-card { padding: 14px; gap: 9px; }
+    .wc-icon { width: 54px; height: 54px; border-radius: 15px; font-size: 1.75rem; }
+    .world-card .wc-info .module-motivation { font-size: .79rem; padding: 7px 8px; }
+  }
+
+</style>
 </head>
 <body>
   <!-- Musik Latar Beranda -->
