@@ -10,6 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="shared/hub.css?v=61" />
+<style>
+  /* DEV: kalimat motivasi khusus tiap modul */
+  .module-motivation { margin-top: .45rem; font-size: .88em; line-height: 1.45; color: #536579; font-weight: 500; }
+</style>
 </head>
 <body>
   <!-- Musik Latar Beranda -->
@@ -87,14 +91,14 @@
           <span>8 Modul Terpadu · Belajar Interaktif</span>
         </div>
         <h1 id="heroTitleGuest">
-          <span class="hero-mainline">Belajar Seru Bersama <span class="hero-nowrap"><span class="hero-accent">NUSA</span>!</span></span>
-          <span class="hero-subline">Main, Coba &amp; Kumpulkan Bintang <span class="hero-star-twinkle">⭐</span></span>
+          <span class="hero-mainline">Selamat Datang di Dunia <span class="hero-nowrap"><span class="hero-accent">NUSA</span>!</span></span>
+          <span class="hero-subline">Belajar Seru, Bertumbuh Hebat! <span class="hero-star-twinkle">⭐</span></span>
         </h1>
         <h1 id="heroTitleUser" class="hidden">
           <span class="hero-mainline">Halo, <span class="hero-nowrap"><button id="btnEditName" class="name-chip" type="button" title="Klik untuk ganti nama"><span id="childNameDisplay">Teman Kecil</span> <span class="edit-pen">✎</span></button>!</span></span>
           <span class="hero-subline">Mau main &amp; belajar apa hari ini?</span>
         </h1>
-        <p class="hero-sub">Pilih satu dunia belajar di bawah ini. Semua dilengkapi suara pemandu Bahasa Indonesia, aktivitas seru, dan hadiah bintang.</p>
+        <p class="hero-sub">Ayo membaca, berhitung, berkarya, mengaji, dan bermain. Berani mencoba, terus berlatih, dan banggalah pada setiap kemajuanmu!</p>
 
         <div id="guestActions" class="hero-cta-row">
           <button id="btnHeroLogin" class="btn-hero-primary" type="button" aria-hidden="true" tabindex="-1">🔑 Masuk untuk Mulai Belajar</button>
@@ -174,24 +178,24 @@
     <section id="homeOverview" class="home-overview" aria-label="Beranda belajar">
       <div class="home-shortcuts" aria-label="Kategori belajar cepat">
         <a class="home-shortcut shortcut-stories" href="modules/nusa-ayo-membaca/index.html">
-          <span class="shortcut-ico">📚</span><span>Stories</span>
+          <span class="shortcut-ico">📚</span><span>Membaca</span>
         </a>
         <a class="home-shortcut shortcut-math" href="modules/nusa-ayo-berhitung/index.html">
-          <span class="shortcut-ico">🔢</span><span>Math</span>
+          <span class="shortcut-ico">🔢</span><span>Berhitung</span>
         </a>
         <a class="home-shortcut shortcut-science" href="modules/nusa-ayo-logika/index.html">
-          <span class="shortcut-ico">🧪</span><span>Science</span>
+          <span class="shortcut-ico">🧪</span><span>Logika</span>
         </a>
         <a class="home-shortcut shortcut-arts" href="modules/nusa-ayo-menggambar/index.html">
-          <span class="shortcut-ico">🎨</span><span>Arts</span>
+          <span class="shortcut-ico">🎨</span><span>Menggambar</span>
         </a>
       </div>
 
       <section class="daily-goal-card" aria-label="Target belajar harian">
         <div class="daily-goal-copy">
-          <span class="section-kicker">DAILY GOAL</span>
+          <span class="section-kicker">TARGET HARIAN</span>
           <h2>Ayo kumpulkan bintang hari ini!</h2>
-          <p>Terus berlatih, kamu makin hebat.</p>
+          <p>Terus berlatih, kamu makin hebat. Setiap usaha adalah langkah menuju hal baru!</p>
           <div class="daily-goal-progress"><span></span></div>
           <small id="dailyGoalCaption">Mulai belajar untuk mengisi targetmu</small>
         </div>
@@ -199,38 +203,38 @@
       </section>
 
       <div class="home-section-heading">
-        <div><span class="section-kicker">LANJUTKAN</span><h2>Continue Learning</h2></div>
-        <button type="button" class="home-see-all" data-open-tab="learn">See all</button>
+        <div><span class="section-kicker">LANJUTKAN</span><h2>Lanjutkan Belajar</h2></div>
+        <button type="button" class="home-see-all" data-open-tab="learn">Lihat Semua</button>
       </div>
       <a class="continue-learning-card" href="modules/nusa-ayo-membaca/index.html">
         <span class="continue-art continue-art-book">📖</span>
         <span class="continue-copy">
           <strong id="continueLearningTitle">Petualangan Membaca</strong>
-          <small>Story · Ayo Membaca</small>
+          <small>Yuk kenali huruf dan temukan cerita seru!</small>
           <span class="continue-progress"><i></i></span>
         </span>
         <span class="continue-play" aria-hidden="true">▶</span>
       </a>
 
       <div class="home-section-heading recommended-heading">
-        <div><span class="section-kicker">DIPILIH UNTUKMU</span><h2>Recommended for You</h2></div>
-        <button type="button" class="home-see-all" data-open-tab="learn">See all</button>
+        <div><span class="section-kicker">DIPILIH UNTUKMU</span><h2>Rekomendasi Untukmu</h2></div>
+        <button type="button" class="home-see-all" data-open-tab="learn">Lihat Semua</button>
       </div>
       <div class="recommended-grid">
         <a class="recommended-card recommended-space" href="modules/nusa-ayo-logika/index.html">
           <span class="recommended-illustration">🚀</span>
-          <strong>Jelajah Angkasa</strong><small>Logika</small>
+          <strong>Jelajah Angkasa</strong><small>Amati, pikirkan, dan temukan jawabannya!</small>
         </a>
         <a class="recommended-card recommended-dino" href="modules/nusa-ayo-berhitung/index.html">
           <span class="recommended-illustration">🦕</span>
-          <strong>Dunia Angka</strong><small>Berhitung</small>
+          <strong>Dunia Angka</strong><small>Hitung satu demi satu, kamu makin hebat!</small>
         </a>
       </div>
     </section>
 
     <section id="learnPageHeading" class="learn-page-heading view-hidden">
       <span class="section-kicker">PILIH PETUALANGANMU</span>
-      <h2>What do you want to learn?</h2>
+      <h2>Mau belajar apa hari ini?</h2>
       <p>Pilih modul, selesaikan aktivitas, dan kumpulkan bintang.</p>
     </section>
 
@@ -247,7 +251,7 @@
             <div class="wc-icon">📖</div>
             <div class="wc-info">
               <h2>Ayo Membaca</h2>
-              <p>Papan huruf A–Z, bunyi fonik, suku kata, hingga Level 10.</p>
+              <p>Papan huruf A–Z, bunyi fonik, suku kata, hingga Level 10.</p><p class="module-motivation">Yuk, kenali huruf dan temukan cerita seru! Setiap huruf membawa petualangan baru.</p>
               <div class="wc-chips"><span>A–Z</span><span>Suku Kata</span><span>Level 1–10</span></div>
             </div>
           </div>
@@ -267,7 +271,7 @@
             <div class="wc-icon">✏️</div>
             <div class="wc-info">
               <h2>Ayo Menulis</h2>
-              <p>Pra-menulis, huruf besar/kecil, angka, kata, dan mode dikte.</p>
+              <p>Pra-menulis, huruf besar/kecil, angka, kata, dan mode dikte.</p><p class="module-motivation">Ayo gerakkan pensilmu! Setiap latihan membuatmu makin terampil.</p>
               <div class="wc-chips"><span>Pra-Menulis</span><span>Huruf</span><span>Dikte</span></div>
             </div>
           </div>
@@ -287,7 +291,7 @@
             <div class="wc-icon">🔢</div>
             <div class="wc-info">
               <h2>Ayo Berhitung</h2>
-              <p>Papan angka 0–20 dan latihan berhitung bertahap Level 1–10.</p>
+              <p>Papan angka 0–20 dan latihan berhitung bertahap Level 1–10.</p><p class="module-motivation">Ayo hitung bersama! Satu demi satu, kamu makin pintar mengenal angka.</p>
               <div class="wc-chips"><span>Angka 0–20</span><span>Hitung</span><span>Level 1–10</span></div>
             </div>
           </div>
@@ -307,7 +311,7 @@
             <div class="wc-icon">🎨</div>
             <div class="wc-info">
               <h2>Ayo Menggambar</h2>
-              <p>Bentuk dasar &amp; panduan menggambar kreatif Level 1–10.</p>
+              <p>Bentuk dasar &amp; panduan menggambar kreatif Level 1–10.</p><p class="module-motivation">Tuangkan idemu di atas kertas! Setiap gambar punya cerita istimewa.</p>
               <div class="wc-chips"><span>Bentuk Dasar</span><span>Kreatif</span><span>Level 1–10</span></div>
             </div>
           </div>
@@ -327,7 +331,7 @@
             <div class="wc-icon">🖌️</div>
             <div class="wc-info">
               <h2>Ayo Mewarnai</h2>
-              <p>Mewarnai template bertahap dengan kuas dan campuran warna.</p>
+              <p>Mewarnai template bertahap dengan kuas dan campuran warna.</p><p class="module-motivation">Pilih warna kesukaanmu dan ciptakan dunia yang penuh warna!</p>
               <div class="wc-chips"><span>Kuas</span><span>Campur Warna</span><span>Level 1–4</span></div>
             </div>
           </div>
@@ -347,7 +351,7 @@
             <div class="wc-icon">🕌</div>
             <div class="wc-info">
               <h2>Ayo Mengaji</h2>
-              <p>Huruf hijaiyah, audio pelafalan, dan doa harian anak.</p>
+              <p>Huruf hijaiyah, audio pelafalan, dan doa harian anak.</p><p class="module-motivation">Yuk, belajar huruf hijaiyah dan doa harian dengan hati gembira.</p>
               <div class="wc-chips"><span>Hijaiyah</span><span>Doa Harian</span><span>Level 1–10</span></div>
             </div>
           </div>
@@ -367,7 +371,7 @@
             <div class="wc-icon">🌍</div>
             <div class="wc-info">
               <h2>Belajar 4 Bahasa</h2>
-              <p>Kosakata dasar Indonesia, Inggris, Jawa, dan Arab.</p>
+              <p>Kosakata dasar Indonesia, Inggris, Jawa, dan Arab.</p><p class="module-motivation">Ayo kenal kata-kata baru dan belajar menyapa dalam berbagai bahasa!</p>
               <div class="wc-chips"><span>ID &amp; EN</span><span>Jawa</span><span>Arab</span></div>
             </div>
           </div>
@@ -387,7 +391,7 @@
             <div class="wc-icon">🧩</div>
             <div class="wc-info">
               <h2>Ayo Logika &amp; Puzzle</h2>
-              <p>Cari yang beda, bayangan, pola, ingat gambar, hingga sebab-akibat.</p>
+              <p>Cari yang beda, bayangan, pola, ingat gambar, hingga sebab-akibat.</p><p class="module-motivation">Amati, pikirkan, lalu coba! Setiap teka-teki mengajakmu menemukan jawaban.</p>
               <div class="wc-chips"><span>Memory Card</span><span>Pola</span><span>Level 1–10</span></div>
             </div>
           </div>
@@ -840,41 +844,6 @@
   <script src="../../shared/nusa_tts.js?v=1"></script>
 
 <script>
-/* DEV audio fix: open/close the homepage music and voice controls. */
-(function () {
-  const button = document.getElementById('btnAudioSettings');
-  const panel = document.getElementById('audioSettingsPanel');
-  if (!button || !panel || button.dataset.audioPanelBound === '1') return;
-  button.dataset.audioPanelBound = '1';
-
-  function setOpen(open) {
-    panel.classList.toggle('hidden', !open);
-    button.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-
-  button.addEventListener('click', function (event) {
-    event.preventDefault();
-    event.stopPropagation();
-    setOpen(panel.classList.contains('hidden'));
-  });
-
-  panel.addEventListener('click', function (event) {
-    event.stopPropagation();
-  });
-
-  document.addEventListener('click', function (event) {
-    if (!panel.contains(event.target) && !button.contains(event.target)) {
-      setOpen(false);
-    }
-  });
-
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') setOpen(false);
-  });
-
-  setOpen(false);
-})();
-
 /* DEV v52: highlight the selected staff bottom-nav item without changing app/API logic. */
 (function () {
   const nav = document.getElementById('staffBottomNav');
