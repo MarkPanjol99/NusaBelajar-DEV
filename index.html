@@ -187,6 +187,69 @@
 @media(max-width:640px){#homeOverview .shortcut-ico.home-art-icon{height:62px}#homeOverview .shortcut-ico .home-reused-art{width:68px;height:60px}#homeOverview .continue-art.home-reused-art{flex-basis:66px;width:66px;height:66px}#homeOverview .recommended-illustration.home-reused-art{width:72px;height:70px;flex-basis:72px}}
 @media(prefers-reduced-motion:reduce){#homeOverview .home-reused-art{animation:none!important}}
 </style>
+
+<style id="nusa-home-gradient-v16">
+/* V16 DEV: ilustrasi Belajar yang sama, kini menyatu dengan kartu bergradasi ceria. */
+#homeOverview .home-shortcut{
+  position:relative; isolation:isolate; overflow:hidden;
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:22px;
+  box-shadow:0 7px 18px rgba(45,74,110,.10), inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+#homeOverview .home-shortcut::before{
+  content:""; position:absolute; z-index:-1; width:104px; height:104px; right:-30px; top:-35px;
+  border-radius:50%; background:rgba(255,255,255,.40); pointer-events:none;
+}
+#homeOverview .home-shortcut::after{
+  content:""; position:absolute; z-index:-1; width:46px; height:46px; left:-18px; bottom:-20px;
+  border-radius:50%; background:rgba(255,255,255,.30); pointer-events:none;
+}
+#homeOverview .shortcut-stories{background:linear-gradient(145deg,#E4F4FF 0%,#BFE5FF 52%,#D8F4FF 100%);}
+#homeOverview .shortcut-math{background:linear-gradient(145deg,#FFF2D8 0%,#FFE1A1 52%,#FFF0C7 100%);}
+#homeOverview .shortcut-science{background:linear-gradient(145deg,#E3FAEE 0%,#BCEFD6 52%,#E0FFF1 100%);}
+#homeOverview .shortcut-arts{background:linear-gradient(145deg,#FCE8F2 0%,#F8CFE4 52%,#FFEAF5 100%);}
+#homeOverview .shortcut-ico.home-art-icon{
+  position:relative; isolation:isolate; border-radius:17px; margin-bottom:7px;
+  background:linear-gradient(135deg,rgba(255,255,255,.52),rgba(255,255,255,.12));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+}
+#homeOverview .shortcut-ico .home-reused-art{position:relative;z-index:1;filter:drop-shadow(0 5px 4px rgba(49,73,98,.16));}
+#homeOverview .home-shortcut > span:last-child{position:relative;z-index:1;font-weight:800;color:#24384F;}
+#homeOverview .daily-goal-card{
+  position:relative; isolation:isolate; overflow:hidden;
+  background:linear-gradient(118deg,#FFF0C9 0%,#FFE2A1 40%,#FFD6E7 100%);
+  border:1px solid rgba(255,255,255,.9); border-radius:24px;
+  box-shadow:0 9px 22px rgba(104,81,67,.10),inset 0 1px 0 rgba(255,255,255,.85);
+}
+#homeOverview .daily-goal-card::before{content:"";position:absolute;z-index:-1;width:170px;height:170px;right:-45px;top:-65px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.72),rgba(255,255,255,0) 70%);}
+#homeOverview .daily-goal-card::after{content:"";position:absolute;z-index:-1;width:90px;height:90px;right:22%;bottom:-62px;border-radius:50%;background:rgba(255,255,255,.25);}
+#homeOverview .daily-goal-star{filter:drop-shadow(0 5px 5px rgba(171,119,24,.2));animation:nusaHomeStarBob 2.6s ease-in-out infinite;}
+#homeOverview .continue-learning-card{
+  position:relative; isolation:isolate; overflow:hidden;
+  background:linear-gradient(115deg,#DDF3FF 0%,#C8E8FF 46%,#E5E3FF 100%);
+  border:1px solid rgba(255,255,255,.95);border-radius:24px;
+  box-shadow:0 8px 20px rgba(48,88,125,.10),inset 0 1px 0 rgba(255,255,255,.85);
+}
+#homeOverview .continue-learning-card::before{content:"";position:absolute;z-index:-1;right:48px;top:-54px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.38);}
+#homeOverview .continue-art.home-reused-art{position:relative;z-index:1;filter:drop-shadow(0 6px 5px rgba(35,66,96,.16));}
+#homeOverview .continue-play{box-shadow:0 4px 10px rgba(43,93,138,.15);}
+#homeOverview .recommended-card{
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid rgba(255,255,255,.94);border-radius:22px;
+  box-shadow:0 7px 18px rgba(45,74,110,.09),inset 0 1px 0 rgba(255,255,255,.85);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+#homeOverview .recommended-space{background:linear-gradient(145deg,#E3F4FF 0%,#C8E8FF 48%,#E7E5FF 100%);}
+#homeOverview .recommended-dino{background:linear-gradient(145deg,#E2F9E9 0%,#C4F0D1 48%,#FFF1C8 100%);}
+#homeOverview .recommended-card::before{content:"";position:absolute;z-index:-1;width:120px;height:120px;right:-32px;top:-44px;border-radius:50%;background:rgba(255,255,255,.42);}
+#homeOverview .recommended-illustration.home-reused-art{position:relative;z-index:1;filter:drop-shadow(0 5px 5px rgba(42,69,94,.16));}
+@keyframes nusaHomeStarBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+@media(hover:hover){#homeOverview .home-shortcut:hover,#homeOverview .recommended-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(45,74,110,.15),inset 0 1px 0 rgba(255,255,255,.9)}#homeOverview .continue-learning-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(45,74,110,.15)}}
+@media(max-width:640px){#homeOverview .home-shortcut{border-radius:18px}#homeOverview .shortcut-ico.home-art-icon{border-radius:14px}#homeOverview .daily-goal-card,#homeOverview .continue-learning-card{border-radius:20px}#homeOverview .recommended-card{border-radius:18px}}
+@media(prefers-reduced-motion:reduce){#homeOverview .daily-goal-star{animation:none!important}#homeOverview .home-shortcut,#homeOverview .recommended-card,#homeOverview .continue-learning-card{transition:none!important}}
+</style>
+
 </head>
 <body>
   <!-- Musik Latar Beranda -->
