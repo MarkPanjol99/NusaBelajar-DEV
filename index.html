@@ -32,7 +32,7 @@
     box-shadow: 0 4px 12px rgba(35, 55, 80, .07);
   }
   .world-card .wc-info .module-motivation::before {
-    content: "PESAN SEMANGAT  ✨";
+    content: "✨ SEMANGAT!";
     display: block;
     margin-bottom: 3px;
     color: var(--motivation-accent, #3b82f6);
@@ -99,19 +99,19 @@
 
   /* DEV V7: kartu modul dibuat lebih ringkas dan memanjang, bukan kotak besar. */
   .worlds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
-  .world-card { box-sizing: border-box; padding: 16px; gap: 10px; border-radius: 18px; }
-  .wc-body { gap: 12px; align-items: flex-start; }
-  .wc-icon { width: 58px; height: 58px; border-radius: 17px; font-size: 1.9rem; }
-  .wc-info h2 { font-size: 1.22rem; line-height: 1.15; margin-bottom: 5px; }
+  .world-card { box-sizing: border-box; padding: 13px; gap: 7px; border-radius: 17px; }
+  .wc-body { gap: 9px; align-items: flex-start; }
+  .wc-icon { width: 50px; height: 50px; border-radius: 15px; font-size: 1.65rem; }
+  .wc-info h2 { font-size: 1.12rem; line-height: 1.15; margin-bottom: 4px; }
   .world-card .wc-info > p:not(.module-motivation) { margin-bottom: 8px; line-height: 1.45; }
-  .world-card .wc-info .module-motivation { margin: 7px 0 5px; padding: 7px 9px; font-size: .80rem; line-height: 1.38; border-left-width: 3px; border-radius: 8px; box-shadow: none; }
-  .world-card .wc-info .module-motivation::before { font-size: .55rem; margin-bottom: 2px; }
-  .world-card .wc-info .wc-chips { margin-top: 8px; gap: 5px; }
+  .world-card .wc-info .module-motivation { margin: 5px 0 4px; padding: 5px 7px; font-size: .76rem; line-height: 1.28; border-left-width: 3px; border-radius: 8px; box-shadow: none; }
+  .world-card .wc-info .module-motivation::before { font-size: .52rem; margin-bottom: 1px; }
+  .world-card .wc-info .wc-chips { margin-top: 5px; gap: 4px; }
   @media (max-width: 640px) {
     .worlds-grid { grid-template-columns: 1fr; gap: 12px; }
-    .world-card { padding: 14px; gap: 9px; }
-    .wc-icon { width: 54px; height: 54px; border-radius: 15px; font-size: 1.75rem; }
-    .world-card .wc-info .module-motivation { font-size: .79rem; padding: 7px 8px; }
+    .world-card { padding: 11px; gap: 7px; }
+    .wc-icon { width: 46px; height: 46px; border-radius: 13px; font-size: 1.5rem; }
+    .world-card .wc-info .module-motivation { font-size: .75rem; padding: 5px 7px; }
   }
 
 </style>
@@ -352,7 +352,7 @@
             <div class="wc-icon">📖</div>
             <div class="wc-info">
               <h2>Ayo Membaca</h2>
-              <p>Papan huruf A–Z, bunyi fonik, suku kata, hingga Level 10.</p><p class="module-motivation">Yuk, kenali huruf dan temukan cerita seru! Setiap huruf membawa petualangan baru.</p>
+              <p>Papan huruf A–Z, bunyi fonik, suku kata, hingga Level 10.</p><p class="module-motivation">Yuk, kenali huruf dan temukan cerita seru!</p>
               <div class="wc-chips"><span>A–Z</span><span>Suku Kata</span><span>Level 1–10</span></div>
             </div>
           </div>
@@ -372,7 +372,7 @@
             <div class="wc-icon">✏️</div>
             <div class="wc-info">
               <h2>Ayo Menulis</h2>
-              <p>Pra-menulis, huruf besar/kecil, angka, kata, dan mode dikte.</p><p class="module-motivation">Ayo gerakkan pensilmu! Setiap latihan membuatmu makin terampil.</p>
+              <p>Pra-menulis, huruf besar/kecil, angka, kata, dan mode dikte.</p><p class="module-motivation">Ayo menulis! Pensilmu siap beraksi!</p>
               <div class="wc-chips"><span>Pra-Menulis</span><span>Huruf</span><span>Dikte</span></div>
             </div>
           </div>
@@ -392,7 +392,7 @@
             <div class="wc-icon">🔢</div>
             <div class="wc-info">
               <h2>Ayo Berhitung</h2>
-              <p>Papan angka 0–20 dan latihan berhitung bertahap Level 1–10.</p><p class="module-motivation">Ayo hitung bersama! Satu demi satu, kamu makin pintar mengenal angka.</p>
+              <p>Papan angka 0–20 dan latihan berhitung bertahap Level 1–10.</p><p class="module-motivation">Ayo berhitung! Angka jadi menyenangkan!</p>
               <div class="wc-chips"><span>Angka 0–20</span><span>Hitung</span><span>Level 1–10</span></div>
             </div>
           </div>
@@ -412,7 +412,7 @@
             <div class="wc-icon">🎨</div>
             <div class="wc-info">
               <h2>Ayo Menggambar</h2>
-              <p>Bentuk dasar &amp; panduan menggambar kreatif Level 1–10.</p><p class="module-motivation">Tuangkan idemu di atas kertas! Setiap gambar punya cerita istimewa.</p>
+              <p>Bentuk dasar &amp; panduan menggambar kreatif Level 1–10.</p><p class="module-motivation">Gambarkan ide hebatmu!</p>
               <div class="wc-chips"><span>Bentuk Dasar</span><span>Kreatif</span><span>Level 1–10</span></div>
             </div>
           </div>
@@ -432,7 +432,7 @@
             <div class="wc-icon">🖌️</div>
             <div class="wc-info">
               <h2>Ayo Mewarnai</h2>
-              <p>Mewarnai template bertahap dengan kuas dan campuran warna.</p><p class="module-motivation">Pilih warna kesukaanmu dan ciptakan dunia yang penuh warna!</p>
+              <p>Mewarnai template bertahap dengan kuas dan campuran warna.</p><p class="module-motivation">Warnai dunia dengan warna favoritmu!</p>
               <div class="wc-chips"><span>Kuas</span><span>Campur Warna</span><span>Level 1–4</span></div>
             </div>
           </div>
@@ -452,7 +452,7 @@
             <div class="wc-icon">🕌</div>
             <div class="wc-info">
               <h2>Ayo Mengaji</h2>
-              <p>Huruf hijaiyah, audio pelafalan, dan doa harian anak.</p><p class="module-motivation">Yuk, belajar huruf hijaiyah dan doa harian dengan hati gembira.</p>
+              <p>Huruf hijaiyah, audio pelafalan, dan doa harian anak.</p><p class="module-motivation">Yuk, mengaji dengan gembira!</p>
               <div class="wc-chips"><span>Hijaiyah</span><span>Doa Harian</span><span>Level 1–10</span></div>
             </div>
           </div>
@@ -472,7 +472,7 @@
             <div class="wc-icon">🌍</div>
             <div class="wc-info">
               <h2>Belajar 4 Bahasa</h2>
-              <p>Kosakata dasar Indonesia, Inggris, Jawa, dan Arab.</p><p class="module-motivation">Ayo kenal kata-kata baru dan belajar menyapa dalam berbagai bahasa!</p>
+              <p>Kosakata dasar Indonesia, Inggris, Jawa, dan Arab.</p><p class="module-motivation">Yuk, kenali kata baru dalam banyak bahasa!</p>
               <div class="wc-chips"><span>ID &amp; EN</span><span>Jawa</span><span>Arab</span></div>
             </div>
           </div>
@@ -492,7 +492,7 @@
             <div class="wc-icon">🧩</div>
             <div class="wc-info">
               <h2>Ayo Logika &amp; Puzzle</h2>
-              <p>Cari yang beda, bayangan, pola, ingat gambar, hingga sebab-akibat.</p><p class="module-motivation">Amati, pikirkan, lalu coba! Setiap teka-teki mengajakmu menemukan jawaban.</p>
+              <p>Cari yang beda, bayangan, pola, ingat gambar, hingga sebab-akibat.</p><p class="module-motivation">Amati, pikirkan, dan pecahkan puzzlemu!</p>
               <div class="wc-chips"><span>Memory Card</span><span>Pola</span><span>Level 1–10</span></div>
             </div>
           </div>
@@ -996,6 +996,34 @@
   });
 
   setOpen(false);
+})();
+</script>
+
+
+<script>
+/* DEV language guard: restore Indonesian headings if a cached/external UI script overwrites them. */
+(function () {
+  const replacements = new Map([
+    ['What do you want to learn?', 'Mau belajar apa hari ini?'],
+    ["Let's Play a Game!", 'Ayo bermain sambil belajar!'],
+    ['Let’s Play a Game!', 'Ayo bermain sambil belajar!'],
+    ['Learn', 'Belajar'],
+    ['Games', 'Permainan']
+  ]);
+  function translateTextNodes(root) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      const value = node.nodeValue.trim();
+      if (replacements.has(value)) node.nodeValue = node.nodeValue.replace(value, replacements.get(value));
+    });
+  }
+  function apply() { translateTextNodes(document.body); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+  const observer = new MutationObserver(function () { apply(); });
+  observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
 })();
 </script>
 
