@@ -1190,5 +1190,56 @@
 })();
 </script>
 
+
+<script>
+/* DEV FIX: pertahankan tab navbar siswa setelah refresh, tanpa menyentuh backend. */
+(function () {
+  const KEY = 'nusa_student_tab_before_refresh_v1';
+  const validTabs = ['home', 'learn', 'games', 'rewards', 'profile'];
+  function getNav() { return document.getElementById('studentBottomNav'); }
+  function rememberTab(tab) {
+    if (validTabs.includes(tab)) {
+      try { sessionStorage.setItem(KEY, tab); } catch (e) {}
+    }
+  }
+  function bindRemember() {
+    const nav = getNav();
+    if (!nav || nav.dataset.refreshTabBound === '1') return;
+    nav.dataset.refreshTabBound = '1';
+    nav.addEventListener('click', function (event) {
+      const item = event.target.closest('[data-tab]');
+      if (item) rememberTab(item.getAttribute('data-tab'));
+    }, true);
+  }
+  function restoreTab() {
+    bindRemember();
+    const nav = getNav();
+    if (!nav) return false;
+    let wanted = 'home';
+    try { wanted = sessionStorage.getItem(KEY) || 'home'; } catch (e) {}
+    if (!validTabs.includes(wanted) || wanted === 'home') return true;
+    const target = nav.querySelector('[data-tab="' + wanted + '"]');
+    if (!target) return false;
+    const active = nav.querySelector('[data-tab].is-active, [data-tab][aria-current="page"]');
+    if (active && active.getAttribute('data-tab') === wanted) return true;
+    // Tunggu skrip navigasi utama siap, lalu gunakan aksi tab yang sama seperti klik pengguna.
+    target.click();
+    return true;
+  }
+  function startRestore() {
+    bindRemember();
+    let attempts = 0;
+    const retry = function () {
+      attempts += 1;
+      if (restoreTab() || attempts >= 30) return;
+      requestAnimationFrame(retry);
+    };
+    requestAnimationFrame(retry);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startRestore, { once: true });
+  else startRestore();
+})();
+</script>
+
 </body>
 </html>
