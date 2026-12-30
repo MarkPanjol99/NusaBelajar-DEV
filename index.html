@@ -250,6 +250,19 @@
 @media(prefers-reduced-motion:reduce){#homeOverview .daily-goal-star{animation:none!important}#homeOverview .home-shortcut,#homeOverview .recommended-card,#homeOverview .continue-learning-card{transition:none!important}}
 </style>
 
+
+<style id="nusa-home-performance-v17">
+/* V17 DEV: optimasi performa Beranda; gradasi dan animasi internal ilustrasi dipertahankan. */
+#homeOverview .home-reused-art{animation:none!important;filter:none!important;}
+#homeOverview .daily-goal-star{animation:none!important;filter:none!important;}
+#homeOverview .home-shortcut,#homeOverview .recommended-card{box-shadow:0 3px 10px rgba(45,74,110,.08)!important;transition:none!important;}
+#homeOverview .continue-learning-card,#homeOverview .daily-goal-card{box-shadow:0 3px 12px rgba(45,74,110,.08)!important;}
+#homeOverview .home-shortcut::before,#homeOverview .home-shortcut::after,#homeOverview .daily-goal-card::before,#homeOverview .daily-goal-card::after,#homeOverview .continue-learning-card::before,#homeOverview .recommended-card::before{display:none!important;}
+#homeOverview .shortcut-ico.home-art-icon{box-shadow:none!important;}
+#homeOverview .continue-play{box-shadow:none!important;}
+@media(hover:hover){#homeOverview .home-shortcut:hover,#homeOverview .recommended-card:hover,#homeOverview .continue-learning-card:hover{transform:none!important;box-shadow:0 3px 12px rgba(45,74,110,.08)!important;}}
+</style>
+
 </head>
 <body>
   <!-- Musik Latar Beranda -->
