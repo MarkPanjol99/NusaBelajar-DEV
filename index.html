@@ -176,10 +176,26 @@
   }
 
 
-  /* DEV V19: cegah kilasan Beranda saat memulihkan tab, lalu tampilkan dengan fade ringan. */
-  #studentHub { transition: opacity .16s ease-out; }
-  html.nusa-tab-restore-pending #studentHub { opacity: 0; pointer-events: none; }
-  @media (prefers-reduced-motion: reduce) { #studentHub { transition: none !important; } }
+  /* DEV V20: pemulihan tab lebih halus—fade + gerak mikro, tanpa kilasan Beranda. */
+  #studentHub {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+    transition:
+      opacity 260ms cubic-bezier(.22, 1, .36, 1),
+      transform 260ms cubic-bezier(.22, 1, .36, 1),
+      filter 220ms ease-out;
+    will-change: opacity, transform;
+  }
+  html.nusa-tab-restore-pending #studentHub {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+    filter: blur(1.5px);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #studentHub { transition: none !important; transform: none !important; filter: none !important; }
+  }
 
   /* DEV V11: di HP, sembunyikan hero/maskot NUSA saat membuka tab selain Beranda. */
   @media (max-width: 640px) {
@@ -1241,18 +1257,27 @@
     // Gunakan aksi tab asli, lalu tampilkan aplikasi setelah tab tujuan mulai aktif.
     target.click();
     let checks = 0;
+    let finished = false;
+    const reveal = function () {
+      if (finished) return;
+      finished = true;
+      document.documentElement.classList.remove('nusa-tab-restore-pending');
+    };
     const revealWhenReady = function () {
+      if (finished) return;
       checks += 1;
       const current = nav.querySelector('[data-tab].is-active, [data-tab][aria-current="page"]');
-      if ((current && current.getAttribute('data-tab') === wanted) || checks >= 12) {
-        document.documentElement.classList.remove('nusa-tab-restore-pending');
+      if (current && current.getAttribute('data-tab') === wanted) {
+        // Beri browser satu frame tambahan agar kelas aktif dan panel konten sempat dirender.
+        requestAnimationFrame(reveal);
         return;
       }
+      if (checks >= 60) { reveal(); return; }
       requestAnimationFrame(revealWhenReady);
     };
     requestAnimationFrame(revealWhenReady);
-    // Failsafe agar aplikasi tidak pernah tertinggal tersembunyi.
-    setTimeout(function () { document.documentElement.classList.remove('nusa-tab-restore-pending'); }, 450);
+    // Failsafe lebih longgar untuk perangkat HP yang lambat; tidak pernah menyembunyikan aplikasi terus-menerus.
+    setTimeout(reveal, 700);
     return true;
   }
   function startRestore() {
