@@ -62,6 +62,36 @@
   let headerPhotoRequestId = "";
   let headerPhotoDataUrl = "";
   let headerPhotoRequestSeq = 0;
+  // Cache bersama agar foto header dan halaman profil tidak meminta foto yang sama dua kali.
+  const studentPhotoCache = new Map();
+  const studentPhotoInflight = new Map();
+
+  function getCachedStudentPhoto(studentId) {
+    const key = String(studentId || "");
+    return key && studentPhotoCache.has(key) ? (studentPhotoCache.get(key) || "") : "";
+  }
+
+  function loadStudentPhoto(sess) {
+    const id = String(sess?.id || "");
+    if (!IS_ONLINE || !id || !sess?.sessionToken) return Promise.resolve("");
+    if (studentPhotoCache.has(id)) return Promise.resolve(studentPhotoCache.get(id) || "");
+    if (studentPhotoInflight.has(id)) return studentPhotoInflight.get(id);
+
+    const request = apiCall({ action: "get_student_photo", actorId: id, userId: id })
+      .then((res) => {
+        const photo = res && res.ok && typeof res.photoDataUrl === "string" ? res.photoDataUrl : "";
+        // Cache juga hasil kosong agar profil tanpa foto tidak terus memanggil server setiap dibuka.
+        studentPhotoCache.set(id, photo);
+        return photo;
+      })
+      .catch((err) => {
+        console.warn("Foto siswa tidak dapat dimuat:", err);
+        return "";
+      })
+      .finally(() => studentPhotoInflight.delete(id));
+    studentPhotoInflight.set(id, request);
+    return request;
+  }
 
   async function updateStudentHeaderProfile(sess) {
     const button = document.getElementById("studentHeaderProfile");
@@ -78,26 +108,26 @@
     if (nameEl) nameEl.textContent = String(sess.nama || "Profil").trim().split(/\s+/)[0].slice(0, 16) || "Profil";
     if (fallbackEl) { fallbackEl.textContent = String(sess.avatar || "🧒"); fallbackEl.classList.remove("hidden"); }
     if (photoEl) { photoEl.onerror = () => { photoEl.removeAttribute("src"); photoEl.classList.add("hidden"); fallbackEl?.classList.remove("hidden"); }; }
-    if (headerPhotoForStudentId === String(sess.id || "") && headerPhotoDataUrl) {
-      if (photoEl) { photoEl.src = headerPhotoDataUrl; photoEl.classList.remove("hidden"); }
+    const requestId = String(sess.id || "");
+    const cached = getCachedStudentPhoto(requestId) ||
+      (headerPhotoForStudentId === requestId ? headerPhotoDataUrl : "");
+    if (cached) {
+      if (photoEl) { photoEl.src = cached; photoEl.classList.remove("hidden"); }
       if (fallbackEl) fallbackEl.classList.add("hidden");
       return;
     }
-    if (!IS_ONLINE || !sess.id || !sess.sessionToken || headerPhotoRequestId === String(sess.id)) return;
-    const requestId = String(sess.id);
+    if (!IS_ONLINE || !requestId || !sess.sessionToken || headerPhotoRequestId === requestId) return;
     headerPhotoRequestId = requestId;
     const seq = ++headerPhotoRequestSeq;
     try {
-      const res = await apiCall({ action: "get_student_photo", actorId: sess.id, userId: sess.id });
+      const photo = await loadStudentPhoto(sess);
       if (seq !== headerPhotoRequestSeq || String(loadSession()?.id || "") !== requestId) return;
-      if (res && res.ok && res.photoDataUrl) {
+      if (photo) {
         headerPhotoForStudentId = requestId;
-        headerPhotoDataUrl = res.photoDataUrl;
-        if (photoEl) { photoEl.src = headerPhotoDataUrl; photoEl.classList.remove("hidden"); }
+        headerPhotoDataUrl = photo;
+        if (photoEl) { photoEl.src = photo; photoEl.classList.remove("hidden"); }
         if (fallbackEl) fallbackEl.classList.add("hidden");
       }
-    } catch (err) {
-      console.warn("Foto header siswa tidak dapat dimuat:", err);
     } finally {
       if (headerPhotoRequestId === requestId) headerPhotoRequestId = "";
     }
@@ -295,7 +325,14 @@ async function fileToDataUrl(file) {
 async function saveStudentPhotoForStaff(actorId, userId, file) {
   if (!file) return { ok: true };
   const photoDataUrl = await fileToDataUrl(file);
-  return await apiCall({ action: "save_student_photo", actorId, userId, photoDataUrl });
+  const result = await apiCall({ action: "save_student_photo", actorId, userId, photoDataUrl });
+  if (result && result.ok) {
+    const id = String(userId || "");
+    studentPhotoCache?.delete?.(id);
+    studentPhotoInflight?.delete?.(id);
+    if (headerPhotoForStudentId === id) { headerPhotoForStudentId = ""; headerPhotoDataUrl = ""; }
+  }
+  return result;
 }
 
 async function apiCall(payload) {
@@ -478,17 +515,9 @@ startAutomaticSessionCheck();
       const parts = date.split("-").map(Number);
       return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
     };
-    let photo = "";
-    if (IS_ONLINE && sess.id && sess.sessionToken) {
-      try {
-        const res = await apiCall({ action: "get_student_photo", actorId: sess.id, userId: sess.id });
-        if (seq !== studentProfileRenderSeq) return;
-        if (res && res.ok && res.photoDataUrl) photo = res.photoDataUrl;
-      } catch (err) {
-        console.warn("Foto profil siswa tidak dapat dimuat:", err);
-      }
-    }
-    if (seq !== studentProfileRenderSeq) return;
+    // Render profil langsung memakai cache/fallback; jangan menunggu server foto sebelum isi profil tampil.
+    const photo = getCachedStudentPhoto(sess.id) ||
+      (headerPhotoForStudentId === String(sess.id || "") ? headerPhotoDataUrl : "");
 
     const stars = { ...emptyStars(), ...(sess.stars || {}) };
     const total = getTotalStars(stars);
@@ -539,6 +568,27 @@ startAutomaticSessionCheck();
       const homeTab = document.querySelector('.bottom-nav-item[data-tab="home"]');
       homeTab?.click();
     });
+
+    // Foto dimuat di latar belakang setelah profil sudah terlihat. Header memakai request/cache yang sama.
+    if (!photo && IS_ONLINE && sess.id && sess.sessionToken) {
+      loadStudentPhoto(sess).then((loadedPhoto) => {
+        if (!loadedPhoto || seq !== studentProfileRenderSeq) return;
+        const activeSession = loadSession();
+        if (String(activeSession?.id || "") !== String(sess.id)) return;
+        const wrap = host.querySelector(".student-profile-avatar-wrap");
+        if (!wrap || wrap.querySelector("img.student-profile-photo")) return;
+        const avatarEl = wrap.querySelector(".student-profile-avatar");
+        if (!avatarEl) return;
+        const img = document.createElement("img");
+        img.className = "student-profile-photo";
+        img.alt = "Foto profil " + String(sess.nama || "siswa");
+        img.decoding = "async";
+        img.loading = "eager";
+        img.src = loadedPhoto;
+        img.onerror = () => { img.remove(); };
+        avatarEl.replaceWith(img);
+      });
+    }
   };
 
   function speak(text) {
