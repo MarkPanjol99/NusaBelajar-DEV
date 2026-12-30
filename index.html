@@ -175,70 +175,207 @@
 
 
 
-  /* DEV V12: penyegaran Beranda saja — ceria, terstruktur, mobile-first. */
+  /* DEV V12: penyegaran visual Beranda saja — navbar dan fungsi aplikasi tetap. */
   #studentHub > .hero {
     position: relative;
-    overflow: hidden;
     isolation: isolate;
-    border: 1px solid rgba(255,255,255,.85);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.82);
     border-radius: 28px;
-    background: radial-gradient(circle at 82% 20%, rgba(255,255,255,.95), transparent 25%),
-                linear-gradient(125deg, #e5f4ff 0%, #f1efff 52%, #fff4d8 100%);
-    box-shadow: 0 12px 32px rgba(57, 91, 145, .11);
-    padding: clamp(20px, 3vw, 34px);
-    margin-bottom: 22px;
+    background: linear-gradient(125deg, #fffdf7 0%, #f1f8ff 53%, #f3fff7 100%);
+    box-shadow: 0 16px 38px rgba(35, 65, 105, .09);
   }
-  #studentHub > .hero::before,
-  #studentHub > .hero::after {
-    content: ""; position: absolute; z-index: -1; border-radius: 999px;
+  #studentHub > .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 270px; height: 270px;
+    right: 9%; top: -145px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,220,112,.28), rgba(255,220,112,0) 72%);
     pointer-events: none;
   }
-  #studentHub > .hero::before { width: 190px; height: 190px; right: 23%; top: -105px; background: rgba(255,255,255,.45); }
-  #studentHub > .hero::after { width: 120px; height: 120px; left: 38%; bottom: -82px; background: rgba(255,214,102,.18); }
-  #studentHub .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.76); border: 1px solid rgba(125,155,205,.18); font-weight: 900; letter-spacing: .045em; }
-  #studentHub .hero-mainline { text-wrap: balance; }
-  #studentHub .hero-sub { max-width: 54ch; line-height: 1.65; }
-  #studentHub .hero-art { filter: drop-shadow(0 12px 14px rgba(57,78,130,.13)); }
-  #studentHub .mascot-ring { box-shadow: 0 0 0 8px rgba(255,255,255,.45), 0 12px 30px rgba(56,83,135,.12); }
-  #homeOverview { display: grid; gap: 18px; }
-  #homeOverview .home-shortcuts { gap: 10px; }
-  #homeOverview .home-shortcut { min-height: 70px; border: 1px solid rgba(255,255,255,.9); box-shadow: 0 5px 16px rgba(46,73,115,.07); transition: transform .18s ease, box-shadow .18s ease; }
-  #homeOverview .home-shortcut:active,
-  #homeOverview .recommended-card:active,
-  #homeOverview .continue-learning-card:active { transform: scale(.985); }
-  #homeOverview .shortcut-ico { filter: drop-shadow(0 2px 2px rgba(35,55,80,.12)); }
-  #homeOverview .daily-goal-card { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.9); border-radius: 22px; background: linear-gradient(115deg,#fff5cf 0%,#fff9e9 55%,#e7f7ff 100%); box-shadow: 0 8px 24px rgba(130,105,38,.09); }
-  #homeOverview .daily-goal-card::after { content:""; position:absolute; width:150px; height:150px; right:-52px; top:-64px; border-radius:50%; background:rgba(255,255,255,.48); pointer-events:none; }
-  #homeOverview .daily-goal-star { animation: homeStarBob 3s ease-in-out infinite; filter: drop-shadow(0 5px 8px rgba(218,161,25,.2)); }
-  @keyframes homeStarBob { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-5px) rotate(4deg); } }
-  #homeOverview .home-section-heading { margin-top: 3px; }
-  #homeOverview .home-section-heading h2 { letter-spacing: -.025em; }
-  #homeOverview .continue-learning-card { border: 1px solid #dceaff; border-radius: 20px; box-shadow: 0 7px 20px rgba(54,98,165,.08); transition: transform .18s ease, box-shadow .18s ease; }
-  #homeOverview .recommended-card { border: 1px solid rgba(255,255,255,.95); border-radius: 20px; box-shadow: 0 7px 20px rgba(54,98,165,.08); transition: transform .18s ease, box-shadow .18s ease; }
-  #homeOverview .home-see-all { border-radius: 999px; padding: 8px 12px; background: #eef5ff; color: #285aa2; font-weight: 900; }
+  #studentHub > .hero .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border: 1px solid rgba(81, 145, 114, .18);
+    border-radius: 999px;
+    background: rgba(255,255,255,.78);
+    color: #286b4d;
+    font-size: .78rem;
+    font-weight: 900;
+    letter-spacing: .025em;
+  }
+  #studentHub > .hero .hero-sub {
+    max-width: 56ch;
+    color: #506174;
+    line-height: 1.7;
+  }
+  #studentHub > .hero .hero-stats .hstat {
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 16px;
+    background: rgba(255,255,255,.82);
+    box-shadow: 0 5px 16px rgba(34, 64, 92, .055);
+  }
+  #studentHub > .hero .mascot-ring {
+    box-shadow: 0 0 0 10px rgba(255,255,255,.38), 0 18px 40px rgba(54, 90, 120, .12);
+  }
+
+  #homeOverview {
+    display: grid;
+    gap: 22px;
+    margin-top: 22px;
+  }
+  #homeOverview .home-shortcuts {
+    gap: 12px;
+  }
+  #homeOverview .home-shortcut {
+    min-width: 0;
+    border: 1px solid rgba(224, 232, 241, .95);
+    border-radius: 18px;
+    background: rgba(255,255,255,.94);
+    box-shadow: 0 5px 16px rgba(31, 58, 88, .045);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  #homeOverview .home-shortcut:focus-visible,
+  #homeOverview .continue-learning-card:focus-visible,
+  #homeOverview .recommended-card:focus-visible {
+    outline: 3px solid #76a9fa;
+    outline-offset: 3px;
+  }
+  #homeOverview .home-shortcut .shortcut-ico {
+    filter: drop-shadow(0 3px 2px rgba(40, 55, 80, .08));
+  }
+  #homeOverview .daily-goal-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.88);
+    border-radius: 23px;
+    background: linear-gradient(115deg, #fff4cf 0%, #fffaf0 54%, #f0f9ff 100%);
+    box-shadow: 0 10px 26px rgba(75, 83, 90, .07);
+  }
+  #homeOverview .daily-goal-card::after {
+    content: "";
+    position: absolute;
+    width: 155px; height: 155px;
+    right: -48px; bottom: -75px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.5);
+    pointer-events: none;
+  }
+  #homeOverview .daily-goal-copy { position: relative; z-index: 1; }
+  #homeOverview .daily-goal-copy h2 {
+    color: #253b56;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  #homeOverview .daily-goal-copy p {
+    max-width: 54ch;
+    color: #657184;
+    line-height: 1.55;
+  }
+  #homeOverview .daily-goal-star {
+    filter: drop-shadow(0 7px 9px rgba(189, 137, 20, .2));
+  }
+  #homeOverview .home-section-heading {
+    align-items: end;
+    gap: 12px;
+    margin-bottom: -8px;
+  }
+  #homeOverview .home-section-heading h2 {
+    color: #23344b;
+    letter-spacing: -.025em;
+    line-height: 1.2;
+  }
+  #homeOverview .home-section-heading .section-kicker {
+    color: #668096;
+    letter-spacing: .11em;
+  }
+  #homeOverview .home-see-all {
+    flex-shrink: 0;
+    border-radius: 999px;
+    font-weight: 900;
+  }
+  #homeOverview .continue-learning-card {
+    border: 1px solid #e0eaf5;
+    border-radius: 22px;
+    background: linear-gradient(105deg, #fff 0%, #f5f9ff 100%);
+    box-shadow: 0 9px 24px rgba(34, 65, 100, .065);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  #homeOverview .continue-art {
+    border-radius: 17px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.6);
+  }
+  #homeOverview .continue-copy strong {
+    color: #253b56;
+    line-height: 1.3;
+  }
+  #homeOverview .continue-copy small {
+    color: #657184;
+    line-height: 1.45;
+  }
+  #homeOverview .continue-play {
+    box-shadow: 0 5px 12px rgba(44, 107, 206, .18);
+  }
+  #homeOverview .recommended-grid { gap: 14px; }
+  #homeOverview .recommended-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(226, 233, 243, .95);
+    border-radius: 21px;
+    box-shadow: 0 8px 22px rgba(34, 65, 100, .055);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  #homeOverview .recommended-card strong {
+    color: #263b55;
+    line-height: 1.25;
+  }
+  #homeOverview .recommended-card small {
+    color: #637286;
+    line-height: 1.45;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #homeOverview .home-shortcut:hover,
+    #homeOverview .continue-learning-card:hover,
+    #homeOverview .recommended-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 13px 28px rgba(31, 58, 88, .1);
+    }
+  }
   @media (max-width: 640px) {
-    #studentHub > .hero { border-radius: 22px; padding: 18px 16px; margin-bottom: 15px; }
-    #studentHub .hero-eyebrow { font-size: .68rem; padding: 6px 9px; }
-    #studentHub .hero-sub { font-size: .88rem; line-height: 1.5; margin-top: 8px; }
-    #studentHub .hero-art { transform: scale(.9); transform-origin: center top; }
-    #homeOverview { gap: 14px; }
-    #homeOverview .home-shortcuts { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 7px; }
-    #homeOverview .home-shortcut { min-height: 66px; padding: 8px 3px; border-radius: 14px; font-size: .7rem; gap: 3px; }
-    #homeOverview .shortcut-ico { font-size: 1.25rem; }
-    #homeOverview .daily-goal-card { border-radius: 18px; padding: 16px; }
-    #homeOverview .daily-goal-card h2 { font-size: 1.08rem; line-height: 1.25; }
-    #homeOverview .daily-goal-card p { font-size: .8rem; line-height: 1.45; }
-    #homeOverview .daily-goal-star { font-size: 2.6rem; }
-    #homeOverview .home-section-heading h2 { font-size: 1.05rem; }
-    #homeOverview .home-see-all { font-size: .72rem; padding: 7px 9px; }
-    #homeOverview .continue-learning-card { border-radius: 16px; padding: 12px; gap: 10px; }
+    #studentHub > .hero {
+      border-radius: 21px;
+      box-shadow: 0 9px 24px rgba(35, 65, 105, .075);
+    }
+    #studentHub > .hero .hero-eyebrow { font-size: .69rem; padding: 6px 9px; }
+    #studentHub > .hero .hero-sub { font-size: .9rem; line-height: 1.55; }
+    #studentHub > .hero .hero-stats { gap: 8px; }
+    #studentHub > .hero .hero-stats .hstat { border-radius: 13px; }
+    #homeOverview { gap: 17px; margin-top: 15px; }
+    #homeOverview .home-shortcuts { gap: 8px; }
+    #homeOverview .home-shortcut { border-radius: 14px; }
+    #homeOverview .daily-goal-card { border-radius: 18px; }
+    #homeOverview .daily-goal-copy h2 { font-size: clamp(1.05rem, 4.2vw, 1.3rem); }
+    #homeOverview .daily-goal-copy p { font-size: .82rem; }
+    #homeOverview .home-section-heading { margin-bottom: -5px; }
+    #homeOverview .home-section-heading h2 { font-size: 1.12rem; }
+    #homeOverview .home-section-heading .section-kicker { font-size: .62rem; }
+    #homeOverview .home-see-all { font-size: .75rem; padding: 7px 10px; }
+    #homeOverview .continue-learning-card { border-radius: 17px; }
+    #homeOverview .continue-copy strong { font-size: .95rem; }
+    #homeOverview .continue-copy small { font-size: .78rem; }
     #homeOverview .recommended-grid { gap: 10px; }
-    #homeOverview .recommended-card { border-radius: 16px; padding: 12px; }
-    #homeOverview .recommended-illustration { font-size: 1.8rem; }
+    #homeOverview .recommended-card { border-radius: 17px; }
+    #homeOverview .recommended-card strong { font-size: .92rem; }
+    #homeOverview .recommended-card small { font-size: .76rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    #homeOverview .daily-goal-star { animation: none !important; }
-    #homeOverview .home-shortcut, #homeOverview .continue-learning-card, #homeOverview .recommended-card { transition: none !important; }
+    #homeOverview .home-shortcut,
+    #homeOverview .continue-learning-card,
+    #homeOverview .recommended-card { transition: none !important; }
   }
 
 </style>
