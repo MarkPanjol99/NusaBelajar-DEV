@@ -175,207 +175,125 @@
 
 
 
-  /* DEV V12: penyegaran visual Beranda saja — navbar dan fungsi aplikasi tetap. */
-  #studentHub > .hero {
+  /* DEV V13: Beranda ceria beranimasi — hanya tampilan, tidak mengubah navigasi atau logika. */
+  .hero {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    border: 1px solid rgba(255,255,255,.82);
-    border-radius: 28px;
-    background: linear-gradient(125deg, #fffdf7 0%, #f1f8ff 53%, #f3fff7 100%);
-    box-shadow: 0 16px 38px rgba(35, 65, 105, .09);
+    border: 1px solid rgba(255,255,255,.9) !important;
+    background: linear-gradient(125deg,#fff9dc 0%,#fff0f5 32%,#eaf7ff 68%,#edfff2 100%) !important;
+    box-shadow: 0 18px 46px rgba(71,105,156,.14), inset 0 1px 0 rgba(255,255,255,.95) !important;
+    animation: nusaHomeGlow 9s ease-in-out infinite alternate;
   }
-  #studentHub > .hero::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: 270px; height: 270px;
-    right: 9%; top: -145px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,220,112,.28), rgba(255,220,112,0) 72%);
-    pointer-events: none;
+  .hero::before {
+    content:""; position:absolute; z-index:-1; width:250px; height:250px; border-radius:50%;
+    top:-105px; right:18%; background:radial-gradient(circle,rgba(255,211,91,.38),rgba(255,211,91,0) 70%);
+    animation:nusaSunDrift 8s ease-in-out infinite alternate; pointer-events:none;
   }
-  #studentHub > .hero .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 12px;
-    border: 1px solid rgba(81, 145, 114, .18);
-    border-radius: 999px;
-    background: rgba(255,255,255,.78);
-    color: #286b4d;
-    font-size: .78rem;
-    font-weight: 900;
-    letter-spacing: .025em;
+  .hero::after {
+    content:"✦  ·  ✨  ·  ★"; position:absolute; z-index:0; right:24px; top:18px;
+    color:rgba(244,166,49,.62); font-size:clamp(15px,2vw,24px); letter-spacing:12px;
+    pointer-events:none; animation:nusaSparkle 3.4s ease-in-out infinite;
   }
-  #studentHub > .hero .hero-sub {
-    max-width: 56ch;
-    color: #506174;
-    line-height: 1.7;
-  }
-  #studentHub > .hero .hero-stats .hstat {
-    border: 1px solid rgba(255,255,255,.92);
-    border-radius: 16px;
-    background: rgba(255,255,255,.82);
-    box-shadow: 0 5px 16px rgba(34, 64, 92, .055);
-  }
-  #studentHub > .hero .mascot-ring {
-    box-shadow: 0 0 0 10px rgba(255,255,255,.38), 0 18px 40px rgba(54, 90, 120, .12);
-  }
+  .hero-copy { position:relative; z-index:2; }
+  .hero-art { position:relative; z-index:1; animation:nusaHeroBob 4.2s ease-in-out infinite; }
+  .mascot-ring { animation:nusaRingPulse 4.8s ease-in-out infinite; }
+  .floating-chip { box-shadow:0 8px 20px rgba(62,87,125,.14); animation:nusaChipFloat 3.4s ease-in-out infinite; }
+  .floating-chip.chip-2 { animation-delay:-.7s; }
+  .floating-chip.chip-3 { animation-delay:-1.3s; }
+  .floating-chip.chip-4 { animation-delay:-1.8s; }
+  .floating-chip.chip-5 { animation-delay:-.4s; }
+  .floating-chip.chip-6 { animation-delay:-2s; }
+  .floating-chip.chip-7 { animation-delay:-1s; }
+  .floating-chip.chip-8 { animation-delay:-2.5s; }
 
-  #homeOverview {
-    display: grid;
-    gap: 22px;
-    margin-top: 22px;
+  .home-overview { position:relative; }
+  .home-shortcuts { gap:clamp(9px,1.6vw,16px) !important; }
+  .home-shortcut {
+    position:relative; overflow:hidden; isolation:isolate;
+    border:1px solid rgba(255,255,255,.95) !important;
+    box-shadow:0 8px 20px rgba(54,81,125,.09) !important;
+    transition:transform .24s ease,box-shadow .24s ease,filter .24s ease !important;
+    animation:nusaCardEnter .65s both;
   }
-  #homeOverview .home-shortcuts {
-    gap: 12px;
+  .home-shortcut:nth-child(2) { animation-delay:.08s; }
+  .home-shortcut:nth-child(3) { animation-delay:.16s; }
+  .home-shortcut:nth-child(4) { animation-delay:.24s; }
+  .home-shortcut::after, .recommended-card::after, .continue-learning-card::after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.38) 43%,transparent 62%);
+    transform:translateX(-130%); animation:nusaShimmer 7s ease-in-out infinite;
   }
-  #homeOverview .home-shortcut {
-    min-width: 0;
-    border: 1px solid rgba(224, 232, 241, .95);
-    border-radius: 18px;
-    background: rgba(255,255,255,.94);
-    box-shadow: 0 5px 16px rgba(31, 58, 88, .045);
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  .home-shortcut .shortcut-ico { display:inline-grid; place-items:center; transform-origin:50% 75%; animation:nusaIconBounce 3s ease-in-out infinite; }
+  .home-shortcut:nth-child(even) .shortcut-ico { animation-delay:-1.2s; }
+  .daily-goal-card {
+    position:relative; overflow:hidden; isolation:isolate;
+    border:1px solid rgba(255,255,255,.9) !important;
+    background:linear-gradient(115deg,#fff2bf 0%,#ffe5ed 45%,#e4f5ff 100%) !important;
+    box-shadow:0 14px 30px rgba(95,111,157,.13) !important;
+    animation:nusaCardEnter .7s .12s both;
   }
-  #homeOverview .home-shortcut:focus-visible,
-  #homeOverview .continue-learning-card:focus-visible,
-  #homeOverview .recommended-card:focus-visible {
-    outline: 3px solid #76a9fa;
-    outline-offset: 3px;
+  .daily-goal-card::before {
+    content:""; position:absolute; width:190px; height:190px; right:-42px; top:-70px; border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.78),rgba(255,255,255,0) 70%);
+    animation:nusaSunDrift 6s ease-in-out infinite alternate; pointer-events:none;
   }
-  #homeOverview .home-shortcut .shortcut-ico {
-    filter: drop-shadow(0 3px 2px rgba(40, 55, 80, .08));
+  .daily-goal-star { position:relative; animation:nusaStarDance 3.1s ease-in-out infinite; filter:drop-shadow(0 6px 8px rgba(231,167,37,.25)); }
+  .home-section-heading { animation:nusaFadeUp .55s both; }
+  .continue-learning-card {
+    position:relative; overflow:hidden; isolation:isolate;
+    border:1px solid rgba(255,255,255,.95) !important;
+    box-shadow:0 12px 28px rgba(54,81,125,.11) !important;
+    transition:transform .24s ease,box-shadow .24s ease !important;
+    animation:nusaCardEnter .7s .18s both;
   }
-  #homeOverview .daily-goal-card {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(255,255,255,.88);
-    border-radius: 23px;
-    background: linear-gradient(115deg, #fff4cf 0%, #fffaf0 54%, #f0f9ff 100%);
-    box-shadow: 0 10px 26px rgba(75, 83, 90, .07);
+  .continue-art { animation:nusaBookWiggle 3.5s ease-in-out infinite; transform-origin:50% 80%; }
+  .continue-play { animation:nusaPlayPulse 2s ease-in-out infinite; }
+  .recommended-card {
+    position:relative; overflow:hidden; isolation:isolate;
+    border:1px solid rgba(255,255,255,.95) !important;
+    box-shadow:0 10px 24px rgba(54,81,125,.10) !important;
+    transition:transform .24s ease,box-shadow .24s ease !important;
+    animation:nusaCardEnter .7s both;
   }
-  #homeOverview .daily-goal-card::after {
-    content: "";
-    position: absolute;
-    width: 155px; height: 155px;
-    right: -48px; bottom: -75px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.5);
-    pointer-events: none;
+  .recommended-card:nth-child(2) { animation-delay:.15s; }
+  .recommended-illustration { display:inline-block; animation:nusaHeroBob 3.8s ease-in-out infinite; }
+  .recommended-card:nth-child(2) .recommended-illustration { animation-delay:-1.4s; }
+  .home-see-all { transition:transform .2s ease,background .2s ease; }
+  @media (hover:hover) {
+    .home-shortcut:hover,.continue-learning-card:hover,.recommended-card:hover { transform:translateY(-5px) scale(1.012); box-shadow:0 16px 30px rgba(54,81,125,.17) !important; }
+    .home-see-all:hover { transform:translateX(3px); }
   }
-  #homeOverview .daily-goal-copy { position: relative; z-index: 1; }
-  #homeOverview .daily-goal-copy h2 {
-    color: #253b56;
-    line-height: 1.2;
-    text-wrap: balance;
-  }
-  #homeOverview .daily-goal-copy p {
-    max-width: 54ch;
-    color: #657184;
-    line-height: 1.55;
-  }
-  #homeOverview .daily-goal-star {
-    filter: drop-shadow(0 7px 9px rgba(189, 137, 20, .2));
-  }
-  #homeOverview .home-section-heading {
-    align-items: end;
-    gap: 12px;
-    margin-bottom: -8px;
-  }
-  #homeOverview .home-section-heading h2 {
-    color: #23344b;
-    letter-spacing: -.025em;
-    line-height: 1.2;
-  }
-  #homeOverview .home-section-heading .section-kicker {
-    color: #668096;
-    letter-spacing: .11em;
-  }
-  #homeOverview .home-see-all {
-    flex-shrink: 0;
-    border-radius: 999px;
-    font-weight: 900;
-  }
-  #homeOverview .continue-learning-card {
-    border: 1px solid #e0eaf5;
-    border-radius: 22px;
-    background: linear-gradient(105deg, #fff 0%, #f5f9ff 100%);
-    box-shadow: 0 9px 24px rgba(34, 65, 100, .065);
-    transition: transform .18s ease, box-shadow .18s ease;
-  }
-  #homeOverview .continue-art {
-    border-radius: 17px;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.6);
-  }
-  #homeOverview .continue-copy strong {
-    color: #253b56;
-    line-height: 1.3;
-  }
-  #homeOverview .continue-copy small {
-    color: #657184;
-    line-height: 1.45;
-  }
-  #homeOverview .continue-play {
-    box-shadow: 0 5px 12px rgba(44, 107, 206, .18);
-  }
-  #homeOverview .recommended-grid { gap: 14px; }
-  #homeOverview .recommended-card {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(226, 233, 243, .95);
-    border-radius: 21px;
-    box-shadow: 0 8px 22px rgba(34, 65, 100, .055);
-    transition: transform .18s ease, box-shadow .18s ease;
-  }
-  #homeOverview .recommended-card strong {
-    color: #263b55;
-    line-height: 1.25;
-  }
-  #homeOverview .recommended-card small {
-    color: #637286;
-    line-height: 1.45;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    #homeOverview .home-shortcut:hover,
-    #homeOverview .continue-learning-card:hover,
-    #homeOverview .recommended-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 13px 28px rgba(31, 58, 88, .1);
-    }
-  }
-  @media (max-width: 640px) {
-    #studentHub > .hero {
-      border-radius: 21px;
-      box-shadow: 0 9px 24px rgba(35, 65, 105, .075);
-    }
-    #studentHub > .hero .hero-eyebrow { font-size: .69rem; padding: 6px 9px; }
-    #studentHub > .hero .hero-sub { font-size: .9rem; line-height: 1.55; }
-    #studentHub > .hero .hero-stats { gap: 8px; }
-    #studentHub > .hero .hero-stats .hstat { border-radius: 13px; }
-    #homeOverview { gap: 17px; margin-top: 15px; }
-    #homeOverview .home-shortcuts { gap: 8px; }
-    #homeOverview .home-shortcut { border-radius: 14px; }
-    #homeOverview .daily-goal-card { border-radius: 18px; }
-    #homeOverview .daily-goal-copy h2 { font-size: clamp(1.05rem, 4.2vw, 1.3rem); }
-    #homeOverview .daily-goal-copy p { font-size: .82rem; }
-    #homeOverview .home-section-heading { margin-bottom: -5px; }
-    #homeOverview .home-section-heading h2 { font-size: 1.12rem; }
-    #homeOverview .home-section-heading .section-kicker { font-size: .62rem; }
-    #homeOverview .home-see-all { font-size: .75rem; padding: 7px 10px; }
-    #homeOverview .continue-learning-card { border-radius: 17px; }
-    #homeOverview .continue-copy strong { font-size: .95rem; }
-    #homeOverview .continue-copy small { font-size: .78rem; }
-    #homeOverview .recommended-grid { gap: 10px; }
-    #homeOverview .recommended-card { border-radius: 17px; }
-    #homeOverview .recommended-card strong { font-size: .92rem; }
-    #homeOverview .recommended-card small { font-size: .76rem; }
+  @keyframes nusaHomeGlow { from {filter:saturate(1)} to {filter:saturate(1.09)} }
+  @keyframes nusaSunDrift { from {transform:translate3d(-8px,0,0) scale(.95)} to {transform:translate3d(12px,10px,0) scale(1.08)} }
+  @keyframes nusaSparkle { 0%,100% {opacity:.45; transform:translateY(0) rotate(-3deg)} 50% {opacity:1; transform:translateY(-5px) rotate(4deg)} }
+  @keyframes nusaHeroBob { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-7px)} }
+  @keyframes nusaRingPulse { 0%,100% {filter:drop-shadow(0 0 0 rgba(255,196,72,0))} 50% {filter:drop-shadow(0 0 13px rgba(255,196,72,.35))} }
+  @keyframes nusaChipFloat { 0%,100% {transform:translateY(0) rotate(0)} 50% {transform:translateY(-5px) rotate(1.5deg)} }
+  @keyframes nusaCardEnter { from {opacity:0; transform:translateY(10px)} to {opacity:1; transform:translateY(0)} }
+  @keyframes nusaShimmer { 0%,62%,100% {transform:translateX(-130%)} 78% {transform:translateX(130%)} }
+  @keyframes nusaIconBounce { 0%,100% {transform:translateY(0) rotate(0)} 50% {transform:translateY(-3px) rotate(-4deg)} }
+  @keyframes nusaStarDance { 0%,100% {transform:rotate(-5deg) scale(1)} 50% {transform:rotate(7deg) scale(1.08)} }
+  @keyframes nusaBookWiggle { 0%,100% {transform:rotate(-2deg) translateY(0)} 50% {transform:rotate(2deg) translateY(-3px)} }
+  @keyframes nusaPlayPulse { 0%,100% {transform:scale(1)} 50% {transform:scale(1.1)} }
+  @keyframes nusaFadeUp { from {opacity:.6; transform:translateY(5px)} to {opacity:1; transform:translateY(0)} }
+  @media (max-width:640px) {
+    .hero { border-radius:22px !important; }
+    .hero::after { right:12px; top:10px; font-size:13px; letter-spacing:6px; }
+    .hero-art { transform-origin:center; }
+    .home-shortcuts { gap:8px !important; }
+    .home-shortcut { border-radius:15px !important; }
+    .daily-goal-card { border-radius:20px !important; }
+    .recommended-card,.continue-learning-card { border-radius:18px !important; }
   }
   @media (prefers-reduced-motion: reduce) {
-    #homeOverview .home-shortcut,
-    #homeOverview .continue-learning-card,
-    #homeOverview .recommended-card { transition: none !important; }
+    .hero,.hero::before,.hero::after,.hero-art,.mascot-ring,.floating-chip,
+    .home-shortcut,.home-shortcut::after,.home-shortcut .shortcut-ico,
+    .daily-goal-card,.daily-goal-card::before,.daily-goal-star,.home-section-heading,
+    .continue-learning-card,.continue-learning-card::after,.continue-art,.continue-play,
+    .recommended-card,.recommended-card::after,.recommended-illustration {
+      animation:none !important; transition:none !important;
+    }
   }
 
 </style>
