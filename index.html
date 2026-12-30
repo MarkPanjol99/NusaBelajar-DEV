@@ -840,6 +840,41 @@
   <script src="../../shared/nusa_tts.js?v=1"></script>
 
 <script>
+/* DEV audio fix: open/close the homepage music and voice controls. */
+(function () {
+  const button = document.getElementById('btnAudioSettings');
+  const panel = document.getElementById('audioSettingsPanel');
+  if (!button || !panel || button.dataset.audioPanelBound === '1') return;
+  button.dataset.audioPanelBound = '1';
+
+  function setOpen(open) {
+    panel.classList.toggle('hidden', !open);
+    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  button.addEventListener('click', function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    setOpen(panel.classList.contains('hidden'));
+  });
+
+  panel.addEventListener('click', function (event) {
+    event.stopPropagation();
+  });
+
+  document.addEventListener('click', function (event) {
+    if (!panel.contains(event.target) && !button.contains(event.target)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') setOpen(false);
+  });
+
+  setOpen(false);
+})();
+
 /* DEV v52: highlight the selected staff bottom-nav item without changing app/API logic. */
 (function () {
   const nav = document.getElementById('staffBottomNav');
