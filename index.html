@@ -11,8 +11,84 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="shared/hub.css?v=61" />
 <style>
-  /* DEV: kalimat motivasi khusus tiap modul */
-  .module-motivation { margin-top: .45rem; font-size: .88em; line-height: 1.45; color: #536579; font-weight: 500; }
+  /* DEV V3: panel motivasi yang lebih lega, ceria, dan mudah dibaca anak TK */
+  .world-card .wc-info .module-motivation {
+    display: block;
+    box-sizing: border-box;
+    margin: 16px 0 14px;
+    padding: 12px 14px 12px 16px;
+    border: 1px solid var(--motivation-border, #dbeafe);
+    border-left: 5px solid var(--motivation-accent, #3b82f6);
+    border-radius: 12px;
+    background: var(--motivation-bg, #eff6ff);
+    color: var(--motivation-text, #1e40af);
+    font-family: 'Nunito', sans-serif;
+    font-size: .96rem;
+    font-weight: 800;
+    line-height: 1.7;
+    letter-spacing: .005em;
+    overflow-wrap: anywhere;
+  }
+  .world-card .wc-info .module-motivation::before {
+    content: "✨ ";
+    font-size: 1em;
+  }
+  .world-card.world-blue {
+    --motivation-bg: #eef6ff;
+    --motivation-border: #c7ddff;
+    --motivation-accent: #3978df;
+    --motivation-text: #244f9e;
+  }
+  .world-card.world-green {
+    --motivation-bg: #ecfbf1;
+    --motivation-border: #bdeccc;
+    --motivation-accent: #23965b;
+    --motivation-text: #17663d;
+  }
+  .world-card.world-orange {
+    --motivation-bg: #fff5e8;
+    --motivation-border: #ffddb1;
+    --motivation-accent: #e88922;
+    --motivation-text: #99500d;
+  }
+  .world-card.world-purple {
+    --motivation-bg: #f5efff;
+    --motivation-border: #dfceff;
+    --motivation-accent: #8a5bd6;
+    --motivation-text: #6035a0;
+  }
+  .world-card.world-pink {
+    --motivation-bg: #fff0f6;
+    --motivation-border: #ffcadd;
+    --motivation-accent: #df5289;
+    --motivation-text: #a52d60;
+  }
+  .world-card.world-teal {
+    --motivation-bg: #e9fbf8;
+    --motivation-border: #b7eee5;
+    --motivation-accent: #169b8b;
+    --motivation-text: #12675d;
+  }
+  .world-card.world-indigo {
+    --motivation-bg: #eef0ff;
+    --motivation-border: #cdd2ff;
+    --motivation-accent: #5968d8;
+    --motivation-text: #343f9b;
+  }
+  .world-card.world-cyan {
+    --motivation-bg: #eafaff;
+    --motivation-border: #b8edfa;
+    --motivation-accent: #1799b7;
+    --motivation-text: #12657b;
+  }
+  @media (max-width: 480px) {
+    .world-card .wc-info .module-motivation {
+      margin: 14px 0 12px;
+      padding: 11px 12px 11px 13px;
+      font-size: .92rem;
+      line-height: 1.65;
+    }
+  }
 </style>
 </head>
 <body>
