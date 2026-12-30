@@ -10,6 +10,54 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="shared/hub.css?v=61" />
+  <!-- DEV performance: prefetch module documents on intent, without changing module data/backend. -->
+  <script>
+  (function () {
+    'use strict';
+    var prefetched = Object.create(null);
+    function getModuleLink(target) {
+      var link = target && target.closest ? target.closest('a[href*="modules/nusa-"]') : null;
+      if (!link) return null;
+      var href = link.getAttribute('href');
+      if (!href || href.charAt(0) === '#' || prefetched[href]) return null;
+      return { link: link, href: href };
+    }
+    function prefetchModule(target) {
+      var item = getModuleLink(target);
+      if (!item) return;
+      prefetched[item.href] = true;
+      try {
+        var hint = document.createElement('link');
+        hint.rel = 'prefetch';
+        hint.href = item.href;
+        hint.as = 'document';
+        document.head.appendChild(hint);
+      } catch (e) { /* Prefetch is an optional optimization; navigation must still work. */ }
+    }
+    // Begin fetching when the learner shows intent, before the click navigates away.
+    document.addEventListener('pointerover', function (e) { prefetchModule(e.target); }, { passive: true });
+    document.addEventListener('focusin', function (e) { prefetchModule(e.target); }, { passive: true });
+    document.addEventListener('touchstart', function (e) { prefetchModule(e.target); }, { passive: true, capture: true });
+    document.addEventListener('pointerdown', function (e) {
+      var item = getModuleLink(e.target);
+      if (item) {
+        item.link.classList.add('nusa-module-opening');
+        prefetchModule(e.target);
+      }
+    }, { passive: true, capture: true });
+    document.addEventListener('click', function (e) {
+      var link = e.target && e.target.closest ? e.target.closest('a[href*="modules/nusa-"]') : null;
+      if (link) link.classList.add('nusa-module-opening');
+    }, { passive: true, capture: true });
+  })();
+  </script>
+  <style>
+    /* Immediate tactile feedback; keep motion lightweight on mobile. */
+    a[href*="modules/nusa-"].nusa-module-opening { opacity: .92; }
+    @media (prefers-reduced-motion: reduce) {
+      a[href*="modules/nusa-"] { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
   <script>
   /* DEV V19: siapkan pemulihan tab sebelum halaman sempat menampilkan Beranda. */
   (function(){
