@@ -830,15 +830,14 @@ startAutomaticSessionCheck();
     // Cari lokasi dashboard dengan beberapa fallback. Jangan menggantungkan
     // panel nilai hanya pada activityLogList karena elemen log bisa tidak ada
     // pada layout/role tertentu.
-    const logList = document.getElementById("activityLogList");
-    const logPanel = logList?.closest(".td-panel") || null;
-    const rekapList = document.getElementById("studentRekapList");
-    const rekapPanel = rekapList?.closest(".td-panel") || null;
-    const anchor = logPanel || rekapPanel || rekapList?.parentElement || null;
-    if (!anchor || !anchor.parentNode) return null;
+    const mount = document.getElementById("learningResultsMount") || document.getElementById("tdStudentRecap");
+    if (!mount) return null;
 
     let panel = document.getElementById("learningResultsPanel");
-    if (panel) return panel;
+    if (panel) {
+      if (panel.parentElement !== mount) mount.appendChild(panel);
+      return panel;
+    }
 
     panel = document.createElement("section");
     panel.id = "learningResultsPanel";
@@ -864,7 +863,7 @@ startAutomaticSessionCheck();
             <option value="bahasa">Bahasa</option>
             <option value="logika">Logika</option>
           </select>
-          <button id="btnResetLearningResults" type="button" style="display:none;border:0;border-radius:10px;padding:8px 12px;background:#b91c1c;color:#fff;font-weight:800;cursor:pointer;">🗑️ Reset Riwayat Nilai</button>
+
         </div>
       </div>
       <div id="learningResultsStatus" class="rekap-empty">Menyiapkan rekap nilai terpadu...</div>
@@ -886,17 +885,10 @@ startAutomaticSessionCheck();
         </table>
       </div>
     `;
-    if (logPanel) {
-      // Jika panel aktivitas tersedia, tampilkan panel nilai tepat sebelumnya.
-      logPanel.parentNode.insertBefore(panel, logPanel);
-    } else {
-      // Fallback: letakkan setelah panel rekap siswa atau wadah rekapnya.
-      anchor.insertAdjacentElement("afterend", panel);
-    }
+    mount.appendChild(panel);
 
     panel.querySelector("#filterLearningSiswa")?.addEventListener("change", drawLearningResults);
     panel.querySelector("#filterLearningModul")?.addEventListener("change", drawLearningResults);
-    panel.querySelector("#btnResetLearningResults")?.addEventListener("click", () => resetServerHistory("learning"));
     return panel;
   }
 
@@ -1199,8 +1191,6 @@ startAutomaticSessionCheck();
     const body = document.getElementById("learningResultsBody");
     const studentSelect = document.getElementById("filterLearningSiswa");
     const sess = loadSession();
-    const resetButton = document.getElementById("btnResetLearningResults");
-    if (resetButton) resetButton.style.display = sess?.role === "admin" ? "inline-flex" : "none";
     if (!status || !body || !isStaff(sess)) return;
 
     if (studentSelect) {
@@ -1290,6 +1280,7 @@ startAutomaticSessionCheck();
         password: getPass(s),
         guruId: s.guruId,
         guruNama: guruMap[s.guruId]?.nama || "Belum ditentukan",
+        kelas: s.kelas || guruMap[s.guruId]?.kelas || "",
         aksesModul: normalizeAkses(s.aksesModul, "siswa"),
         aktifSampai: normalizeDateStr(s.aktifSampai),
         tanggalLahir: s.tanggalLahir || "", jenisKelamin: s.jenisKelamin || "",
@@ -1418,7 +1409,8 @@ startAutomaticSessionCheck();
             <div class="rekap-name">
               ${escapeHTML(r.nama)}
               <span style="font-size:0.78rem;color:#6d28d9;font-weight:700;">(@${escapeHTML(r.username || normUsername(r.nama))})</span>
-              ${isAdmin ? `<span class="guru-badge">Guru: ${escapeHTML(r.guruNama)}</span>` : ""}
+              <span class="guru-badge">Kelas: ${escapeHTML(r.kelas || "Belum diatur")}</span>
+              <span class="guru-badge">Guru: ${escapeHTML(r.guruNama || "Belum ditentukan")}</span>
             </div>
             <div class="rekap-meta">${starSummary}</div>
             <div class="rekap-meta">🎂 ${escapeHTML(r.tanggalLahir || "Tanggal lahir belum diisi")} · 👨‍👩‍👧 ${escapeHTML(r.namaWali || "Wali belum diisi")}</div>
@@ -1493,6 +1485,27 @@ startAutomaticSessionCheck();
         renderTeacherRekap();
       });
     });
+    // Duplikat daftar siswa di Kelola agar tindakan CRUD tersedia dari halaman Kelola.
+    const manageStudentList = document.getElementById("manageStudentList");
+    if (manageStudentList) {
+      manageStudentList.innerHTML = listEl.innerHTML;
+      manageStudentList.onclick = (event) => {
+        const edit = event.target.closest("[data-edit-student]");
+        const del = event.target.closest("[data-del-student]");
+        const targetId = edit?.dataset.editStudent || del?.dataset.delStudent;
+        if (!targetId) return;
+        const attr = edit ? "data-edit-student" : "data-del-student";
+        const original = Array.from(listEl.querySelectorAll("[" + attr + "]")).find((el) => el.getAttribute(attr) === targetId);
+        if (original) original.click();
+      };
+      manageStudentList.onchange = (event) => {
+        const assign = event.target.closest("[data-assign-student]");
+        if (!assign) return;
+        const targetId = assign.dataset.assignStudent;
+        const original = Array.from(listEl.querySelectorAll("[data-assign-student]")).find((el) => el.dataset.assignStudent === targetId);
+        if (original) { original.value = assign.value; original.dispatchEvent(new Event("change", { bubbles: true })); }
+      };
+    }
     renderActivityLogs();
   }
 
@@ -1737,7 +1750,6 @@ startAutomaticSessionCheck();
     });
     document.getElementById("filterLogSiswa")?.addEventListener("change", drawActivityLogs);
     document.getElementById("filterLogModul")?.addEventListener("change", drawActivityLogs);
-    document.getElementById("btnResetActivityLogs")?.addEventListener("click", () => resetServerHistory("logs"));
     document.getElementById("btnResetModuleStudentLogs")?.addEventListener("click", () => resetStudentModuleLogs());
 
     addAdminForm?.addEventListener("submit", async (e) => {
@@ -2202,7 +2214,7 @@ startAutomaticSessionCheck();
       progress: { label: "Reset Progres", phrase: "RESET PROGRES", description: "Hanya catatan progres pengerjaan; nilai dan bintang tetap." },
       stars: { label: "Reset Bintang", phrase: "RESET BINTANG", description: "Hanya bintang modul; progres dan nilai tetap." },
       scores: { label: "Reset Nilai", phrase: "RESET NILAI", description: "Hanya hasil/nilai modul; progres dan bintang tetap." },
-      total: { label: "Reset Total Modul", phrase: "RESET TOTAL MODUL", description: "Aktivitas, progres, bintang, dan nilai untuk modul ini akan direset." }
+      total: { label: "Reset Semuanya", phrase: "RESET SEMUANYA", description: "Aktivitas, progres, bintang, dan nilai hanya untuk modul ini akan direset." }
     };
     const op = operations[operation];
     if (!studentId) { showToast("Pilih siswa terlebih dahulu."); studentSelect?.focus(); return; }
@@ -2236,10 +2248,7 @@ startAutomaticSessionCheck();
         if (rec) rec.total = getTotalStars(rec.stars || {});
         renderTeacherRekap();
       }
-      const localSyncNote = ["progress", "stars", "total"].includes(operation)
-        ? " Progres lokal akan disegarkan saat siswa membuka modul berikutnya."
-        : "";
-      showToast(op.label + " selesai untuk " + String(student.nama || "siswa") + " — " + moduleInfo.label + ". Data/marker terpengaruh: " + (Number(result.affectedRows) || 0) + "." + localSyncNote);
+      showToast(op.label + " selesai untuk " + String(student.nama || "siswa") + " — " + moduleInfo.label + ". Baris terpengaruh: " + (Number(result.affectedRows) || 0) + ".");
     } catch (err) {
       showToast(String(err?.message || "Reset gagal atau belum dapat diverifikasi."));
     } finally {
@@ -2374,10 +2383,6 @@ startAutomaticSessionCheck();
     const listEl = document.getElementById("activityLogList");
     const selSiswa = document.getElementById("filterLogSiswa");
     const sess = loadSession();
-    const resetButton = document.getElementById("btnResetActivityLogs");
-    if (resetButton) resetButton.style.display = sess?.role === "admin" ? "inline-flex" : "none";
-    const perStudentReset = document.getElementById("resetModuleControls");
-    if (perStudentReset) perStudentReset.style.display = isStaff(sess) ? "flex" : "none";
     if (!listEl || !isStaff(sess)) return;
 
     if (selSiswa) {
