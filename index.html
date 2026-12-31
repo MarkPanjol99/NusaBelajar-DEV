@@ -77,6 +77,22 @@
     .staff-page-enter { animation: staffPageFade .16s ease-out both; }
     @keyframes staffPageFade { from { opacity: .65; } to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .staff-page-enter { animation: none !important; } }
+
+    /* DEV V13: responsive layout fix for staff forms and persistent staff navigation */
+    .add-student-grid, .add-teacher-grid, .add-admin-grid { box-sizing:border-box; width:100%; min-width:0; }
+    .add-student-grid { display:grid !important; grid-template-columns: minmax(64px,.35fr) repeat(4,minmax(0,1fr)); gap:12px !important; align-items:stretch; }
+    .add-student-grid > *, .add-student-grid input, .add-student-grid select, .add-student-grid textarea { box-sizing:border-box; min-width:0; max-width:100%; width:100%; }
+    .add-student-grid .student-photo-field { min-width:0; width:100%; }
+    .add-student-grid .akses-box { grid-column:1 / -1; }
+    .add-student-grid .student-notes-input { min-height:76px; resize:vertical; }
+    .add-student-grid .akses-grid { display:flex; flex-wrap:wrap; gap:8px; }
+    .staff-bottom-nav { display:flex !important; position:sticky; bottom:0; z-index:1000; width:100%; box-sizing:border-box; gap:4px; padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left)); margin:14px 0; border:1px solid #e7e2f5; border-radius:18px; background:rgba(255,255,255,.97); box-shadow:0 8px 24px rgba(35,25,75,.12); }
+    .staff-bottom-item { flex:1 1 0; min-width:0; display:flex !important; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:9px 4px; border-radius:12px; text-align:center; text-decoration:none; font-size:clamp(.68rem,1.4vw,.82rem); font-weight:800; line-height:1.15; color:#55506d; }
+    .staff-bottom-item.is-active { background:#eee8ff; color:#5b36a8; }
+    .staff-bottom-icon { font-size:1.15rem; line-height:1.2; }
+    @media (min-width:1100px) { .add-student-grid { grid-template-columns: minmax(70px,.35fr) repeat(5,minmax(0,1fr)); } }
+    @media (max-width:900px) { .add-student-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .add-student-grid .akses-box { grid-column:1/-1; } }
+    @media (max-width:560px) { .add-student-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px !important; } .add-student-grid .student-photo-field, .add-student-grid .akses-box { grid-column:1/-1; } .staff-bottom-nav { position:sticky; } .staff-bottom-item { font-size:.66rem; padding:8px 2px; } }
 </style>
   <script>
   /* DEV V19: siapkan pemulihan tab sebelum halaman sempat menampilkan Beranda. */
@@ -1228,9 +1244,9 @@
       subtitle: 'Pantau riwayat aktivitas belajar siswa dalam tujuh hari terakhir.'
     },
     manage: {
-      ids: ['adminAccountPanel', 'adminTeacherPanel'],
-      title: 'Manajemen Akun',
-      subtitle: 'Kelola akun admin dan guru. Bagian ini hanya tersedia untuk admin.'
+      ids: ['tdStudents', 'adminAccountPanel', 'adminTeacherPanel'],
+      title: 'Kelola Pengguna',
+      subtitle: 'Kelola siswa bimbingan; pengelolaan akun admin dan guru tersedia khusus admin.'
     }
   };
   const allPageIds = ['tdOverview', 'tdStudents', 'tdStudentRecap', 'tdActivityLogs',
@@ -1249,9 +1265,13 @@
   function showPage(key, clickedLink, options) {
     const config = views[key];
     if (!config) return;
-    if (key === 'manage' && !isManageAvailable()) {
-      key = 'overview';
-    }
+    if (key === 'manage' && !isManageAvailable()) { key = 'overview'; }
+    let staffSession = null;
+    try { staffSession = JSON.parse(localStorage.getItem('nusa_session_v1') || 'null'); } catch (e) {}
+    const role = String((staffSession && staffSession.role) || '').toLowerCase();
+    const isAdmin = role === 'admin';
+    const adminOnly = ['adminAccountPanel','adminTeacherPanel'];
+    adminOnly.forEach(function(id){ const el=document.getElementById(id); if(el) el.classList.toggle('hidden', !isAdmin || key !== 'manage'); });
     const selected = views[key];
     allPageIds.forEach(function (id) {
       const el = document.getElementById(id);
@@ -1259,7 +1279,7 @@
       el.classList.add('hidden');
       el.classList.remove('staff-page-enter');
     });
-    selected.ids.forEach(function (id) {
+    selected.ids.filter(function(id){ return isAdmin || !['adminAccountPanel','adminTeacherPanel'].includes(id); }).forEach(function (id) {
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.remove('hidden');
@@ -1277,6 +1297,7 @@
     if (pageSubtitle) pageSubtitle.textContent = selected.subtitle;
     if (pageHeader) pageHeader.classList.remove('hidden');
 
+    try { sessionStorage.setItem('nusa_staff_page_before_refresh_v1', key); } catch (e) {}
     if (options && options.scroll !== false) {
       const dashboard = document.getElementById('teacherDashboard');
       if (dashboard) dashboard.scrollIntoView({ behavior: 'auto', block: 'start' });
@@ -1293,10 +1314,21 @@
     }
   });
 
-  // Default to Dashboard; keep other panels hidden until their navigation is selected.
+  // Restore selected staff page on refresh; hash takes priority, then sessionStorage.
   function initializeStaffPages() {
-    showPage('overview', null, { scroll: false });
+    let key = '';
+    const hash = String(location.hash || '').replace(/^#/, '');
+    const hashMap = { tdOverview:'overview', tdStudents:'students', tdStudentRecap:'recap', tdActivityLogs:'activity', adminTeacherPanel:'manage', adminAccountPanel:'manage' };
+    if (hashMap[hash]) key = hashMap[hash];
+    if (!key) { try { key = sessionStorage.getItem('nusa_staff_page_before_refresh_v1') || ''; } catch(e) {} }
+    if (!views[key]) key = 'overview';
+    showPage(key, null, { scroll: false });
   }
+  window.addEventListener('hashchange', function(){
+    const hash = String(location.hash || '').replace(/^#/, '');
+    const map = { tdOverview:'overview', tdStudents:'students', tdStudentRecap:'recap', tdActivityLogs:'activity', adminTeacherPanel:'manage', adminAccountPanel:'manage' };
+    if (map[hash]) showPage(map[hash], null, { scroll: false });
+  });
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initializeStaffPages, { once: true });
   } else {
@@ -1478,5 +1510,6 @@
 })();
 </script>
 
-<!-- NUSA DEV reset aktivitas siswa universal 8 modul v2 -->\n</body>
+<!-- NUSA DEV reset aktivitas siswa universal 8 modul v2 -->
+</body>
 </html>
