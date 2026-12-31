@@ -62,36 +62,6 @@
   let headerPhotoRequestId = "";
   let headerPhotoDataUrl = "";
   let headerPhotoRequestSeq = 0;
-  // Cache bersama agar foto header dan halaman profil tidak meminta foto yang sama dua kali.
-  const studentPhotoCache = new Map();
-  const studentPhotoInflight = new Map();
-
-  function getCachedStudentPhoto(studentId) {
-    const key = String(studentId || "");
-    return key && studentPhotoCache.has(key) ? (studentPhotoCache.get(key) || "") : "";
-  }
-
-  function loadStudentPhoto(sess) {
-    const id = String(sess?.id || "");
-    if (!IS_ONLINE || !id || !sess?.sessionToken) return Promise.resolve("");
-    if (studentPhotoCache.has(id)) return Promise.resolve(studentPhotoCache.get(id) || "");
-    if (studentPhotoInflight.has(id)) return studentPhotoInflight.get(id);
-
-    const request = apiCall({ action: "get_student_photo", actorId: id, userId: id })
-      .then((res) => {
-        const photo = res && res.ok && typeof res.photoDataUrl === "string" ? res.photoDataUrl : "";
-        // Cache juga hasil kosong agar profil tanpa foto tidak terus memanggil server setiap dibuka.
-        studentPhotoCache.set(id, photo);
-        return photo;
-      })
-      .catch((err) => {
-        console.warn("Foto siswa tidak dapat dimuat:", err);
-        return "";
-      })
-      .finally(() => studentPhotoInflight.delete(id));
-    studentPhotoInflight.set(id, request);
-    return request;
-  }
 
   async function updateStudentHeaderProfile(sess) {
     const button = document.getElementById("studentHeaderProfile");
@@ -106,54 +76,28 @@
       return;
     }
     if (nameEl) nameEl.textContent = String(sess.nama || "Profil").trim().split(/\s+/)[0].slice(0, 16) || "Profil";
-    if (fallbackEl) {
-      fallbackEl.textContent = String(sess.avatar || "🧒");
-      // Avatar hanya ditampilkan setelah dipastikan foto memang tidak tersedia.
-      fallbackEl.classList.add("hidden");
-    }
-    if (photoEl) {
-      photoEl.onerror = () => {
-        photoEl.removeAttribute("src");
-        photoEl.classList.add("hidden");
-        fallbackEl?.classList.remove("hidden");
-      };
-    }
-
-    const requestId = String(sess.id || "");
-    const cached = getCachedStudentPhoto(requestId) ||
-      (headerPhotoForStudentId === requestId ? headerPhotoDataUrl : "");
-    if (cached) {
-      if (photoEl) { photoEl.src = cached; photoEl.classList.remove("hidden"); }
+    if (fallbackEl) { fallbackEl.textContent = String(sess.avatar || "🧒"); fallbackEl.classList.remove("hidden"); }
+    if (photoEl) { photoEl.onerror = () => { photoEl.removeAttribute("src"); photoEl.classList.add("hidden"); fallbackEl?.classList.remove("hidden"); }; }
+    if (headerPhotoForStudentId === String(sess.id || "") && headerPhotoDataUrl) {
+      if (photoEl) { photoEl.src = headerPhotoDataUrl; photoEl.classList.remove("hidden"); }
       if (fallbackEl) fallbackEl.classList.add("hidden");
       return;
     }
-
-    // Jika sudah ada hasil cache kosong, baru tampilkan avatar fallback.
-    if (studentPhotoCache.has(requestId)) {
-      if (photoEl) { photoEl.removeAttribute("src"); photoEl.classList.add("hidden"); }
-      if (fallbackEl) fallbackEl.classList.remove("hidden");
-      return;
-    }
-
-    if (!IS_ONLINE || !requestId || !sess.sessionToken) {
-      if (fallbackEl) fallbackEl.classList.remove("hidden");
-      return;
-    }
-    if (headerPhotoRequestId === requestId) return;
+    if (!IS_ONLINE || !sess.id || !sess.sessionToken || headerPhotoRequestId === String(sess.id)) return;
+    const requestId = String(sess.id);
     headerPhotoRequestId = requestId;
     const seq = ++headerPhotoRequestSeq;
     try {
-      const photo = await loadStudentPhoto(sess);
+      const res = await apiCall({ action: "get_student_photo", actorId: sess.id, userId: sess.id });
       if (seq !== headerPhotoRequestSeq || String(loadSession()?.id || "") !== requestId) return;
-      if (photo) {
+      if (res && res.ok && res.photoDataUrl) {
         headerPhotoForStudentId = requestId;
-        headerPhotoDataUrl = photo;
-        if (photoEl) { photoEl.src = photo; photoEl.classList.remove("hidden"); }
+        headerPhotoDataUrl = res.photoDataUrl;
+        if (photoEl) { photoEl.src = headerPhotoDataUrl; photoEl.classList.remove("hidden"); }
         if (fallbackEl) fallbackEl.classList.add("hidden");
-      } else {
-        if (photoEl) { photoEl.removeAttribute("src"); photoEl.classList.add("hidden"); }
-        if (fallbackEl) fallbackEl.classList.remove("hidden");
       }
+    } catch (err) {
+      console.warn("Foto header siswa tidak dapat dimuat:", err);
     } finally {
       if (headerPhotoRequestId === requestId) headerPhotoRequestId = "";
     }
@@ -351,14 +295,7 @@ async function fileToDataUrl(file) {
 async function saveStudentPhotoForStaff(actorId, userId, file) {
   if (!file) return { ok: true };
   const photoDataUrl = await fileToDataUrl(file);
-  const result = await apiCall({ action: "save_student_photo", actorId, userId, photoDataUrl });
-  if (result && result.ok) {
-    const id = String(userId || "");
-    studentPhotoCache?.delete?.(id);
-    studentPhotoInflight?.delete?.(id);
-    if (headerPhotoForStudentId === id) { headerPhotoForStudentId = ""; headerPhotoDataUrl = ""; }
-  }
-  return result;
+  return await apiCall({ action: "save_student_photo", actorId, userId, photoDataUrl });
 }
 
 async function apiCall(payload) {
@@ -541,9 +478,17 @@ startAutomaticSessionCheck();
       const parts = date.split("-").map(Number);
       return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
     };
-    // Render profil langsung memakai cache/fallback; jangan menunggu server foto sebelum isi profil tampil.
-    const photo = getCachedStudentPhoto(sess.id) ||
-      (headerPhotoForStudentId === String(sess.id || "") ? headerPhotoDataUrl : "");
+    let photo = "";
+    if (IS_ONLINE && sess.id && sess.sessionToken) {
+      try {
+        const res = await apiCall({ action: "get_student_photo", actorId: sess.id, userId: sess.id });
+        if (seq !== studentProfileRenderSeq) return;
+        if (res && res.ok && res.photoDataUrl) photo = res.photoDataUrl;
+      } catch (err) {
+        console.warn("Foto profil siswa tidak dapat dimuat:", err);
+      }
+    }
+    if (seq !== studentProfileRenderSeq) return;
 
     const stars = { ...emptyStars(), ...(sess.stars || {}) };
     const total = getTotalStars(stars);
@@ -551,7 +496,7 @@ startAutomaticSessionCheck();
     const avatar = safe(sess.avatar || "🧒");
     const image = photo
       ? `<img class="student-profile-photo" src="${photo}" alt="Foto profil ${safe(sess.nama)}" />`
-      : `<div class="student-profile-photo-pending" aria-label="Memuat foto profil" aria-busy="true"></div>`;
+      : `<div class="student-profile-avatar" aria-label="Avatar siswa">${avatar}</div>`;
     const moduleLabels = {
       membaca: ["📖", "Membaca"], menulis: ["✏️", "Menulis"], berhitung: ["🔢", "Berhitung"],
       menggambar: ["🎨", "Menggambar"], mewarnai: ["🖌️", "Mewarnai"], mengaji: ["🕌", "Mengaji"],
@@ -594,52 +539,6 @@ startAutomaticSessionCheck();
       const homeTab = document.querySelector('.bottom-nav-item[data-tab="home"]');
       homeTab?.click();
     });
-
-    // Utamakan foto asli. Avatar hanya dibuat setelah server menyatakan foto tidak tersedia.
-    if (!photo) {
-      const showAvatarFallback = () => {
-        if (seq !== studentProfileRenderSeq) return;
-        const activeSession = loadSession();
-        if (String(activeSession?.id || "") !== String(sess.id)) return;
-        const wrap = host.querySelector(".student-profile-avatar-wrap");
-        if (!wrap || wrap.querySelector("img.student-profile-photo")) return;
-        const pending = wrap.querySelector(".student-profile-photo-pending");
-        if (!pending) return;
-        const avatarEl = document.createElement("div");
-        avatarEl.className = "student-profile-avatar";
-        avatarEl.setAttribute("aria-label", "Avatar siswa");
-        avatarEl.textContent = avatar;
-        pending.replaceWith(avatarEl);
-      };
-
-      if (IS_ONLINE && sess.id && sess.sessionToken) {
-        loadStudentPhoto(sess).then((loadedPhoto) => {
-          if (seq !== studentProfileRenderSeq) return;
-          const activeSession = loadSession();
-          if (String(activeSession?.id || "") !== String(sess.id)) return;
-          const wrap = host.querySelector(".student-profile-avatar-wrap");
-          const pending = wrap?.querySelector(".student-profile-photo-pending");
-          if (!pending) return;
-          if (!loadedPhoto) {
-            showAvatarFallback();
-            return;
-          }
-          const img = document.createElement("img");
-          img.className = "student-profile-photo";
-          img.alt = "Foto profil " + String(sess.nama || "siswa");
-          img.decoding = "async";
-          img.loading = "eager";
-          img.src = loadedPhoto;
-          img.onerror = () => {
-            img.remove();
-            showAvatarFallback();
-          };
-          pending.replaceWith(img);
-        }).catch(showAvatarFallback);
-      } else {
-        showAvatarFallback();
-      }
-    }
   };
 
   function speak(text) {
@@ -1839,6 +1738,7 @@ startAutomaticSessionCheck();
     document.getElementById("filterLogSiswa")?.addEventListener("change", drawActivityLogs);
     document.getElementById("filterLogModul")?.addEventListener("change", drawActivityLogs);
     document.getElementById("btnResetActivityLogs")?.addEventListener("click", () => resetServerHistory("logs"));
+    document.getElementById("btnResetModuleStudentLogs")?.addEventListener("click", () => resetStudentModuleLogs());
 
     addAdminForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -2283,6 +2183,67 @@ startAutomaticSessionCheck();
   });
 
 
+  // Reset terpisah per siswa/modul. Backend wajib memvalidasi role, penugasan, dan DEV.
+  async function resetStudentModuleLogs() {
+    const sess = loadSession();
+    if (!sess || !["admin", "guru"].includes(String(sess.role || ""))) {
+      showToast("Reset hanya tersedia untuk Admin dan Guru."); return;
+    }
+    if (!IS_ONLINE) { showToast("Reset membutuhkan koneksi ke backend DEV."); return; }
+    const studentSelect = document.getElementById("resetModuleStudent");
+    const moduleSelect = document.getElementById("resetActivityModule");
+    const actionSelect = document.getElementById("resetDataAction");
+    const studentId = String(studentSelect?.value || "").trim();
+    const moduleId = String(moduleSelect?.value || "").trim().toLowerCase();
+    const operation = String(actionSelect?.value || "activity").trim().toLowerCase();
+    const moduleInfo = ALL_MODULES.find((m) => m.id === moduleId);
+    const operations = {
+      activity: { label: "Reset Aktivitas", phrase: "RESET AKTIVITAS", description: "Hanya riwayat aktivitas/log." },
+      progress: { label: "Reset Progres", phrase: "RESET PROGRES", description: "Hanya catatan progres pengerjaan; nilai dan bintang tetap." },
+      stars: { label: "Reset Bintang", phrase: "RESET BINTANG", description: "Hanya bintang modul; progres dan nilai tetap." },
+      scores: { label: "Reset Nilai", phrase: "RESET NILAI", description: "Hanya hasil/nilai modul; progres dan bintang tetap." },
+      total: { label: "Reset Total Modul", phrase: "RESET TOTAL MODUL", description: "Aktivitas, progres, bintang, dan nilai untuk modul ini akan direset." }
+    };
+    const op = operations[operation];
+    if (!studentId) { showToast("Pilih siswa terlebih dahulu."); studentSelect?.focus(); return; }
+    if (!moduleInfo) { showToast("Pilih salah satu dari 8 modul."); moduleSelect?.focus(); return; }
+    if (!op) { showToast("Jenis reset tidak valid."); return; }
+    const student = cachedRekap.find((r) => String(r.id) === studentId);
+    if (!student) { showToast("Siswa tidak ditemukan. Muat ulang data."); return; }
+    const accepted = window.confirm(
+      op.label + "\n\nSiswa: " + String(student.nama || "Siswa") + "\nModul: " + moduleInfo.label +
+      "\n\n" + op.description + "\n\nTindakan ini tidak dapat dibatalkan dari dashboard. Lanjutkan?"
+    );
+    if (!accepted) return;
+    const typed = window.prompt("Ketik tepat: " + op.phrase + "\nUntuk siswa " + String(student.nama || "siswa") + " — modul " + moduleInfo.label + ".");
+    if (typed !== op.phrase) { showToast("Reset dibatalkan. Teks konfirmasi tidak cocok."); return; }
+    const button = document.getElementById("btnResetModuleStudentLogs");
+    const oldLabel = button ? button.textContent : "";
+    if (button) { button.disabled = true; button.textContent = "Memproses..."; }
+    try {
+      const result = await apiCall({
+        action: "reset_student_module_data", actorId: sess.id, sessionToken: sess.sessionToken || sess.session_token || "", studentId, module: moduleId,
+        operation, confirmation: "RESET_MODULE_DATA"
+      });
+      if (!result || result.ok !== true) throw new Error(String(result?.error || "Server tidak mengonfirmasi reset."));
+      if (["activity", "total"].includes(operation)) {
+        cachedActivityLogs = cachedActivityLogs.filter((l) => !(String(l.userId) === studentId && String(l.modul || "").trim().toLowerCase() === moduleId));
+        drawActivityLogs(); await renderActivityLogs();
+      }
+      if (["stars", "total"].includes(operation)) {
+        const rec = cachedRekap.find((r) => String(r.id) === studentId);
+        if (rec?.stars) rec.stars[moduleId] = 0;
+        if (rec) rec.total = getTotalStars(rec.stars || {});
+        renderTeacherRekap();
+      }
+      showToast(op.label + " selesai untuk " + String(student.nama || "siswa") + " — " + moduleInfo.label + ". Baris terpengaruh: " + (Number(result.affectedRows) || 0) + ".");
+    } catch (err) {
+      showToast(String(err?.message || "Reset gagal atau belum dapat diverifikasi."));
+    } finally {
+      if (button) { button.disabled = false; button.textContent = oldLabel || "Jalankan Reset"; }
+    }
+  }
+
   // Reset riwayat permanen pada sheet DEV; hanya admin dan wajib konfirmasi dua tahap.
   async function resetServerHistory(kind) {
     const sess = loadSession();
@@ -2412,6 +2373,8 @@ startAutomaticSessionCheck();
     const sess = loadSession();
     const resetButton = document.getElementById("btnResetActivityLogs");
     if (resetButton) resetButton.style.display = sess?.role === "admin" ? "inline-flex" : "none";
+    const perStudentReset = document.getElementById("resetModuleControls");
+    if (perStudentReset) perStudentReset.style.display = isStaff(sess) ? "flex" : "none";
     if (!listEl || !isStaff(sess)) return;
 
     if (selSiswa) {
@@ -2420,6 +2383,14 @@ startAutomaticSessionCheck();
         (r) => `<option value="${escapeHTML(r.id)}">${escapeHTML(r.nama)}</option>`
       ).join("");
       if (prev && cachedRekap.some((r) => r.id === prev)) selSiswa.value = prev;
+    }
+    const resetStudentSelect = document.getElementById("resetModuleStudent");
+    if (resetStudentSelect) {
+      const previousStudent = resetStudentSelect.value;
+      resetStudentSelect.innerHTML = `<option value="">Pilih siswa...</option>` + cachedRekap.map(
+        (r) => `<option value="${escapeHTML(r.id)}">${escapeHTML(r.nama)}${r.kelas ? " · " + escapeHTML(r.kelas) : ""}</option>`
+      ).join("");
+      if (previousStudent && cachedRekap.some((r) => r.id === previousStudent)) resetStudentSelect.value = previousStudent;
     }
 
     const cutoff = Date.now() - LOG_RETENTION_MS;
