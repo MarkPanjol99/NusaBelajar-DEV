@@ -93,6 +93,23 @@
     @media (min-width:1100px) { .add-student-grid { grid-template-columns: minmax(70px,.35fr) repeat(5,minmax(0,1fr)); } }
     @media (max-width:900px) { .add-student-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .add-student-grid .akses-box { grid-column:1/-1; } }
     @media (max-width:560px) { .add-student-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px !important; } .add-student-grid .student-photo-field, .add-student-grid .akses-box { grid-column:1/-1; } .staff-bottom-nav { position:sticky; } .staff-bottom-item { font-size:.66rem; padding:8px 2px; } }
+    /* V14: desktop form uses deliberate spans so controls never collapse into narrow columns. */
+    .add-student-grid { grid-template-columns: minmax(76px,.55fr) repeat(3,minmax(180px,1fr)) !important; gap:12px !important; }
+    .add-student-grid > * { align-self:stretch; }
+    .add-student-grid .student-photo-field { grid-column:span 1; display:flex; flex-direction:column; gap:8px; padding:12px; border:1px dashed #d7cde9; border-radius:14px; background:#fcfaff; }
+    .add-student-grid .student-photo-field input[type=file] { font-size:.82rem; padding:8px; }
+    .add-student-grid .student-notes-input { grid-column:span 2; min-height:82px; }
+    .add-student-grid #newStudentGuru { grid-column:span 2; }
+    .add-student-grid .akses-box { grid-column:1/-1 !important; }
+    .add-student-grid .akses-title { line-height:1.45; }
+    .add-student-grid .akses-chip { max-width:100%; white-space:normal; }
+    .add-admin-grid, .add-teacher-grid { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px !important; }
+    .add-admin-grid > *, .add-teacher-grid > * { min-width:0; max-width:100%; width:100%; box-sizing:border-box; }
+    .add-admin-grid button, .add-teacher-grid button { grid-column:1/-1; }
+    .staff-bottom-admin { display:flex !important; }
+    @media (min-width:1200px) { .add-student-grid { grid-template-columns: minmax(76px,.55fr) repeat(4,minmax(180px,1fr)) !important; } }
+    @media (max-width:1000px) { .add-student-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } .add-student-grid .student-notes-input, .add-student-grid #newStudentGuru { grid-column:span 1; } }
+    @media (max-width:560px) { .add-student-grid, .add-admin-grid, .add-teacher-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:9px !important; } .add-student-grid .student-photo-field, .add-student-grid .akses-box, .add-student-grid .student-notes-input { grid-column:1/-1 !important; } .add-admin-grid button, .add-teacher-grid button { grid-column:1/-1; } }
 </style>
   <script>
   /* DEV V19: siapkan pemulihan tab sebelum halaman sempat menampilkan Beranda. */
@@ -1268,8 +1285,10 @@
     if (key === 'manage' && !isManageAvailable()) { key = 'overview'; }
     let staffSession = null;
     try { staffSession = JSON.parse(localStorage.getItem('nusa_session_v1') || 'null'); } catch (e) {}
-    const role = String((staffSession && staffSession.role) || '').toLowerCase();
-    const isAdmin = role === 'admin';
+    const role = String((staffSession && (staffSession.role || staffSession.userRole || staffSession.type)) || '').toLowerCase().trim();
+    const isAdmin = ['admin','administrator','superadmin','super_admin'].includes(role);
+    const manageLink = nav.querySelector('[data-staff-nav="manage"]');
+    if (manageLink) { manageLink.classList.toggle('hidden', !isAdmin); manageLink.style.display = isAdmin ? 'flex' : 'none'; manageLink.setAttribute('aria-hidden', isAdmin ? 'false' : 'true'); }
     const adminOnly = ['adminAccountPanel','adminTeacherPanel'];
     adminOnly.forEach(function(id){ const el=document.getElementById(id); if(el) el.classList.toggle('hidden', !isAdmin || key !== 'manage'); });
     const selected = views[key];
@@ -1318,7 +1337,7 @@
   function initializeStaffPages() {
     let key = '';
     const hash = String(location.hash || '').replace(/^#/, '');
-    const hashMap = { tdOverview:'overview', tdStudents:'students', tdStudentRecap:'recap', tdActivityLogs:'activity', adminTeacherPanel:'manage', adminAccountPanel:'manage' };
+    const hashMap = { tdOverview:'overview', tdStudents:'students', tdStudentRecap:'recap', tdActivityLogs:'activity', adminTeacherPanel:'manage', adminAccountPanel:'manage', manage:'manage' };
     if (hashMap[hash]) key = hashMap[hash];
     if (!key) { try { key = sessionStorage.getItem('nusa_staff_page_before_refresh_v1') || ''; } catch(e) {} }
     if (!views[key]) key = 'overview';
@@ -1326,7 +1345,7 @@
   }
   window.addEventListener('hashchange', function(){
     const hash = String(location.hash || '').replace(/^#/, '');
-    const map = { tdOverview:'overview', tdStudents:'students', tdStudentRecap:'recap', tdActivityLogs:'activity', adminTeacherPanel:'manage', adminAccountPanel:'manage' };
+    const map = { tdOverview:'overview', tdStudents:'students', tdStudentRecap:'recap', tdActivityLogs:'activity', adminTeacherPanel:'manage', adminAccountPanel:'manage', manage:'manage' };
     if (map[hash]) showPage(map[hash], null, { scroll: false });
   });
   if (document.readyState === 'loading') {
