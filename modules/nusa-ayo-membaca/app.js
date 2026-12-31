@@ -170,8 +170,18 @@ const TROPHIES = [
   { id: "t5", icon: "👑", name: "Juara PAUD", req: 50 }
 ];
 
-const PROGRESS_KEY = "paud_baca_progress_v1";
-const ROUTE_KEY = "nusa_membaca_route_v1";
+function getNusaStudentStorageId() {
+  try {
+    const session = JSON.parse(localStorage.getItem("nusa_session_v1") || "null");
+    if (session && session.role === "siswa" && session.id) return String(session.id);
+  } catch (_) {}
+  return "guest";
+}
+const NUSA_STORAGE_SCOPE = encodeURIComponent(getNusaStudentStorageId());
+const PROGRESS_KEY = "paud_baca_progress_v1::" + NUSA_STORAGE_SCOPE;
+const STARS_KEY = "paud_baca_stars::" + NUSA_STORAGE_SCOPE;
+const RESET_ACK_KEY = "nusa_module_reset_ack::" + NUSA_STORAGE_SCOPE + "::membaca";
+const ROUTE_KEY = "nusa_membaca_route_v1::" + NUSA_STORAGE_SCOPE;
 const reportedLearningItemResults = new Set();
 
 function loadProgressData() {
@@ -270,7 +280,7 @@ const state = {
   cache: {},
   itemIndex: 0,
   seriesIndex: 0,
-  stars: Number(localStorage.getItem("paud_baca_stars") || 0),
+  stars: Number(localStorage.getItem(STARS_KEY) || 0),
   sfxEnabled: localStorage.getItem("paud_baca_sfx") !== "off",
   musicEnabled: localStorage.getItem("paud_baca_music") !== "off",
   quizQuestion: null,
@@ -550,7 +560,7 @@ function speak(text, rate = 0.85, onEnd = null) {
 function addStar(amount = 1, message = "Hebat! +1 Bintang ⭐", opts = {}) {
   const prevStars = state.stars;
   state.stars += amount;
-  localStorage.setItem("paud_baca_stars", String(state.stars));
+  localStorage.setItem(STARS_KEY, String(state.stars));
 
   const levelKey = opts.levelKey || state.currentLevel || "";
   if (levelKey && LEVEL_META[levelKey]) {
@@ -1673,6 +1683,36 @@ function renderQuiz() {
     });
   });
 }
+
+// Sinkronisasi reset dari Admin/Guru: marker DEV hanya berlaku untuk siswa dan modul ini.
+// Memerlukan NUSA_CONFIG.API_URL tersedia pada halaman modul (konfigurasi DEV).
+(async function syncRemoteModuleReset() {
+  try {
+    const session = JSON.parse(localStorage.getItem("nusa_session_v1") || "null");
+    const apiUrl = String(window.NUSA_CONFIG && window.NUSA_CONFIG.API_URL || "").trim();
+    if (!session || session.role !== "siswa" || !session.id || !session.sessionToken || !/^https?:\/\//i.test(apiUrl)) return;
+    const response = await fetch(apiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "get_module_reset_state", userId: String(session.id), sessionToken: String(session.sessionToken), module: "membaca", sinceVersion: localStorage.getItem(RESET_ACK_KEY) || "" })
+    });
+    if (!response.ok) return;
+    const result = await response.json();
+    if (!result || result.ok !== true || !result.version) return;
+    const pendingOperations = Array.isArray(result.operations) ? result.operations.map(x => String(x || "").toLowerCase()) : [String(result.operation || "").toLowerCase()];
+    if (!pendingOperations.length) {
+      if (result.version) localStorage.setItem(RESET_ACK_KEY, String(result.version));
+      return;
+    }
+    if (pendingOperations.some(op => ["progress", "total"].includes(op))) localStorage.removeItem(PROGRESS_KEY);
+    if (pendingOperations.some(op => ["stars", "total"].includes(op))) localStorage.removeItem(STARS_KEY);
+    localStorage.setItem(RESET_ACK_KEY, String(result.version));
+    // Marker sudah diakui; muat ulang satu kali agar state/UI dibangun dari storage yang bersih.
+    window.location.reload();
+  } catch (_) {
+    // Gangguan jaringan tidak boleh menghalangi anak belajar.
+  }
+})();
 
 (function restoreRoute() {
   const h = (window.location.hash || "").replace(/^#/, "");
