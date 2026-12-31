@@ -921,12 +921,21 @@
       </div>
     </section>
 
+    <!-- Panel Reset Data Siswa per Modul (khusus Kelola) -->
+    <section id="manageResetPanel" class="td-panel hidden">
+      <div class="td-panel-head"><h2>🛠️ Reset Data Siswa per Modul</h2><p>Pilih satu siswa, satu modul, dan satu jenis data. Reset Semuanya hanya berlaku untuk modul yang dipilih.</p></div>
+      <div id="manageResetMount"></div>
+    </section>
+
     <!-- Panel Tambah Siswa -->
-    <section id="tdStudents" class="td-panel">
+    <section id="manageStudentFormPanel" class="td-panel hidden">
       <div class="td-panel-head">
         <h2>➕ Tambah Siswa Baru</h2>
         <p id="addStudentHint">Centang modul yang boleh diakses siswa. Jika tidak dicentang, modul akan terkunci.</p>
       </div>
+      <div class="td-panel-head" style="margin-top:12px;"><h3>👧 Daftar &amp; Kelola Siswa</h3><p>Edit, hapus, atau pindahkan siswa ke guru lain (admin).</p></div>
+      <div id="manageStudentList" class="rekap-list td-rekap-list"><p class="rekap-empty">Memuat daftar siswa...</p></div>
+      <div class="td-panel-head" style="margin-top:18px;"><h3>➕ Tambah Siswa</h3></div>
       <form id="addStudentForm" class="add-student-grid">
         <select id="newStudentAvatar" class="form-input avatar-select" aria-label="Avatar">
           <option value="👧">👧</option>
@@ -976,15 +985,20 @@
     </section>
 
     <!-- Panel Daftar Siswa & Rekap Bintang -->
-    <section id="tdStudentRecap" class="td-panel">
+    <section id="tdStudents" class="td-panel">
       <div class="td-panel-head">
-        <h2>📊 Daftar Siswa &amp; Rekap Bintang</h2>
-        <p id="rekapSubtitle">Rincian perolehan bintang dan izin akses untuk seluruh 8 modul belajar.</p>
+        <h2>👧 Daftar Siswa</h2>
+        <p id="rekapSubtitle">Daftar siswa, kelas, guru penanggung jawab, bintang, dan izin akses modul.</p>
       </div>
       <div id="studentRekapList" class="rekap-list td-rekap-list">
         <p class="rekap-empty">Memuat data siswa...</p>
       </div>
     </section>
+    <!-- Panel Rekap Nilai Belajar Terpadu -->
+    <section id="tdStudentRecap" class="td-panel">
+      <div id="learningResultsMount"></div>
+    </section>
+
     <!-- Panel Log Aktivitas Siswa (Auto-Hapus 7 Hari) -->
     <section id="tdActivityLogs" class="td-panel">
       <div class="td-panel-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
@@ -1007,7 +1021,6 @@
             <option value="bahasa">🌍 4 Bahasa</option>
             <option value="logika">🧩 Logika</option>
           </select>
-          <button id="btnResetActivityLogs" type="button" style="display:none;border:0;border-radius:10px;padding:8px 12px;background:#b91c1c;color:#fff;font-weight:800;cursor:pointer;">🗑️ Reset Log Aktivitas</button>
           <div id="resetModuleControls" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;padding:12px;border:1px solid #f2c879;border-radius:12px;background:#fffaf0;">
             <strong style="font-size:.9rem;color:#7c4a03;">🛠️ Reset data siswa per modul</strong>
             <select id="resetModuleStudent" class="form-input" style="width:auto;min-width:190px;max-width:100%;padding:8px 12px;font-size:.86rem;" aria-label="Pilih siswa untuk reset aktivitas modul">
@@ -1018,7 +1031,7 @@
               <option value="progress">📊 Reset Progres</option>
               <option value="stars">⭐ Reset Bintang</option>
               <option value="scores">📝 Reset Nilai</option>
-              <option value="total">⚠️ Reset Total Modul</option>
+              <option value="total">⚠️ Reset Semuanya</option>
             </select>
             <select id="resetActivityModule" class="form-input" style="width:auto;min-width:170px;max-width:100%;padding:8px 12px;font-size:.86rem;" aria-label="Pilih modul yang akan direset">
               <option value="">Pilih modul...</option>
@@ -1031,7 +1044,7 @@
               <option value="bahasa">🌍 4 Bahasa</option>
               <option value="logika">🧩 Logika</option>
             </select>
-            <span style="font-size:.82rem;color:#7c4a03;">Pilih satu jenis reset. Data lain akan dipertahankan, kecuali Reset Total Modul.</span>
+            <span style="font-size:.82rem;color:#7c4a03;">Pilih satu jenis reset. Data lain akan dipertahankan, kecuali Reset Semuanya.</span>
             <button id="btnResetModuleStudentLogs" type="button" style="border:0;border-radius:10px;padding:9px 13px;background:#b45309;color:#fff;font-weight:800;cursor:pointer;">Jalankan Reset</button>
           </div>
         </div>
@@ -1227,7 +1240,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="config.js?v=21"></script>
-  <script src="hub.js?v=45"></script>
+  <script src="hub.js?v=46"></script>
   <script src="ui-redesign.js?v=42" defer></script>
   <script src="../../shared/nusa_tts.js?v=1"></script>
 
@@ -1247,13 +1260,13 @@
     },
     students: {
       ids: ['tdStudents'],
-      title: 'Manajemen Siswa',
-      subtitle: 'Tambah siswa, atur izin akses modul, dan kelola data siswa.'
+      title: 'Daftar Siswa',
+      subtitle: 'Lihat siswa, kelas, guru penanggung jawab, bintang, dan akses modul.'
     },
     recap: {
       ids: ['tdStudentRecap'],
-      title: 'Rekap Belajar',
-      subtitle: 'Lihat perolehan bintang dan izin akses seluruh modul belajar.'
+      title: 'Rekap Nilai Belajar Terpadu',
+      subtitle: 'Lihat hasil belajar per siswa, modul, dan level.'
     },
     activity: {
       ids: ['tdActivityLogs'],
@@ -1261,13 +1274,13 @@
       subtitle: 'Pantau riwayat aktivitas belajar siswa dalam tujuh hari terakhir.'
     },
     manage: {
-      ids: ['tdStudents', 'adminAccountPanel', 'adminTeacherPanel'],
-      title: 'Kelola Pengguna',
-      subtitle: 'Kelola siswa bimbingan; pengelolaan akun admin dan guru tersedia khusus admin.'
+      ids: ['manageStudentFormPanel', 'manageResetPanel', 'adminAccountPanel', 'adminTeacherPanel'],
+      title: 'Kelola',
+      subtitle: 'Kelola siswa dan reset data per modul; akun guru/admin khusus admin.'
     }
   };
   const allPageIds = ['tdOverview', 'tdStudents', 'tdStudentRecap', 'tdActivityLogs',
-                      'adminAccountPanel', 'adminTeacherPanel'];
+                      'manageStudentFormPanel', 'manageResetPanel', 'adminAccountPanel', 'adminTeacherPanel'];
   const pageHeader = document.getElementById('staffPageHeader');
   const pageTitle = document.getElementById('staffPageTitle');
   const pageSubtitle = document.getElementById('staffPageSubtitle');
@@ -1285,6 +1298,12 @@
   }
   function showPage(key, clickedLink, options) {
     const role = getRole();
+    const resetControls = document.getElementById('resetModuleControls');
+    const resetMount = document.getElementById('manageResetMount');
+    if (resetControls && resetMount && resetControls.parentElement !== resetMount) resetMount.appendChild(resetControls);
+    const learningPanel = document.getElementById('learningResultsPanel');
+    const learningMount = document.getElementById('learningResultsMount');
+    if (learningPanel && learningMount && learningPanel.parentElement !== learningMount) learningMount.appendChild(learningPanel);
     const isAdmin = ['admin','administrator','superadmin','super_admin'].includes(role);
     const isStaff = isAdmin || ['guru','teacher'].includes(role);
     const manageLink = nav.querySelector('[data-staff-nav="manage"]');
@@ -1305,7 +1324,7 @@
         el.style.setProperty('display', show ? '' : 'none', 'important');
       }
     });
-    const allPageIds = ['tdOverview','tdStudents','tdStudentRecap','tdActivityLogs','adminAccountPanel','adminTeacherPanel'];
+    const allPageIds = ['tdOverview','tdStudents','tdStudentRecap','tdActivityLogs','manageStudentFormPanel','manageResetPanel','adminAccountPanel','adminTeacherPanel'];
     allPageIds.forEach(function(id) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -1350,7 +1369,7 @@
   function initializeStaffPages() {
     let key = '';
     const hash = String(location.hash || '').replace(/^#/, '');
-    const hashMap = { tdOverview:'overview', tdStudents:'students', tdStudentRecap:'recap', tdActivityLogs:'activity', adminTeacherPanel:'manage', adminAccountPanel:'manage', manage:'manage' };
+    const hashMap = { tdOverview:'overview', tdStudents:'students', tdStudentRecap:'recap', tdActivityLogs:'activity', manageStudentFormPanel:'manage', adminTeacherPanel:'manage', adminAccountPanel:'manage', manage:'manage' };
     if (hashMap[hash]) key = hashMap[hash];
     if (!key) { try { key = sessionStorage.getItem('nusa_staff_page_before_refresh_v1') || ''; } catch(e) {} }
     if (!views[key]) key = 'overview';
@@ -1358,7 +1377,7 @@
   }
   window.addEventListener('hashchange', function(){
     const hash = String(location.hash || '').replace(/^#/, '');
-    const map = { tdOverview:'overview', tdStudents:'students', tdStudentRecap:'recap', tdActivityLogs:'activity', adminTeacherPanel:'manage', adminAccountPanel:'manage', manage:'manage' };
+    const map = { tdOverview:'overview', tdStudents:'students', tdStudentRecap:'recap', tdActivityLogs:'activity', manageStudentFormPanel:'manage', adminTeacherPanel:'manage', adminAccountPanel:'manage', manage:'manage' };
     if (map[hash]) showPage(map[hash], null, { scroll: false });
   });
   if (document.readyState === 'loading') {
