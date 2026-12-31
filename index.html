@@ -1227,7 +1227,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="config.js?v=21"></script>
-  <script src="hub.js?v=44"></script>
+  <script src="hub.js?v=45"></script>
   <script src="ui-redesign.js?v=42" defer></script>
   <script src="../../shared/nusa_tts.js?v=1"></script>
 
@@ -1272,65 +1272,78 @@
   const pageTitle = document.getElementById('staffPageTitle');
   const pageSubtitle = document.getElementById('staffPageSubtitle');
 
-  function isManageAvailable() {
-    const link = nav.querySelector('[data-staff-nav="manage"]');
-    if (!link || link.classList.contains('hidden')) return false;
-    return window.getComputedStyle(link).display !== 'none' &&
-           window.getComputedStyle(link).visibility !== 'hidden';
+  function getStaffSession() {
+    try {
+      const raw = localStorage.getItem('nusa_session_v1');
+      const sess = raw ? JSON.parse(raw) : null;
+      return sess && typeof sess === 'object' ? sess : null;
+    } catch (e) { return null; }
   }
-
+  function getRole() {
+    const sess = getStaffSession();
+    return String(sess && (sess.role || sess.userRole || sess.type) || '').toLowerCase().trim();
+  }
   function showPage(key, clickedLink, options) {
-    const config = views[key];
-    if (!config) return;
-    if (key === 'manage' && !isManageAvailable()) { key = 'overview'; }
-    let staffSession = null;
-    try { staffSession = JSON.parse(localStorage.getItem('nusa_session_v1') || 'null'); } catch (e) {}
-    const role = String((staffSession && (staffSession.role || staffSession.userRole || staffSession.type)) || '').toLowerCase().trim();
+    const role = getRole();
     const isAdmin = ['admin','administrator','superadmin','super_admin'].includes(role);
+    const isStaff = isAdmin || ['guru','teacher'].includes(role);
     const manageLink = nav.querySelector('[data-staff-nav="manage"]');
-    if (manageLink) { manageLink.classList.toggle('hidden', !isAdmin); manageLink.style.display = isAdmin ? 'flex' : 'none'; manageLink.setAttribute('aria-hidden', isAdmin ? 'false' : 'true'); }
+    // Menu Kelola selalu tersedia untuk sesi staf; panel akun sensitif tetap admin-only.
+    if (manageLink) {
+      manageLink.classList.toggle('hidden', !isStaff);
+      manageLink.style.setProperty('display', isStaff ? 'flex' : 'none', 'important');
+      manageLink.setAttribute('aria-hidden', isStaff ? 'false' : 'true');
+    }
+    if (!views[key]) key = 'overview';
+    if (key === 'manage' && !isStaff) key = 'overview';
     const adminOnly = ['adminAccountPanel','adminTeacherPanel'];
-    adminOnly.forEach(function(id){ const el=document.getElementById(id); if(el) el.classList.toggle('hidden', !isAdmin || key !== 'manage'); });
-    const selected = views[key];
-    allPageIds.forEach(function (id) {
+    adminOnly.forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        const show = isAdmin && key === 'manage';
+        el.classList.toggle('hidden', !show);
+        el.style.setProperty('display', show ? '' : 'none', 'important');
+      }
+    });
+    const allPageIds = ['tdOverview','tdStudents','tdStudentRecap','tdActivityLogs','adminAccountPanel','adminTeacherPanel'];
+    allPageIds.forEach(function(id) {
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.add('hidden');
       el.classList.remove('staff-page-enter');
+      el.style.removeProperty('display');
     });
-    selected.ids.filter(function(id){ return isAdmin || !['adminAccountPanel','adminTeacherPanel'].includes(id); }).forEach(function (id) {
+    const selected = views[key];
+    selected.ids.forEach(function(id) {
       const el = document.getElementById(id);
       if (!el) return;
+      if (['adminAccountPanel','adminTeacherPanel'].includes(id) && !isAdmin) return;
       el.classList.remove('hidden');
+      el.style.removeProperty('display');
       void el.offsetWidth;
       el.classList.add('staff-page-enter');
     });
-
-    nav.querySelectorAll('a[data-staff-nav]').forEach(function (item) {
+    nav.querySelectorAll('a[data-staff-nav]').forEach(function(item) {
       const active = item.dataset.staffNav === key;
       item.classList.toggle('is-active', active);
-      if (active) item.setAttribute('aria-current', 'page');
-      else item.removeAttribute('aria-current');
+      if (active) item.setAttribute('aria-current','page'); else item.removeAttribute('aria-current');
     });
     if (pageTitle) pageTitle.textContent = selected.title;
-    if (pageSubtitle) pageSubtitle.textContent = selected.subtitle;
+    if (pageSubtitle) pageSubtitle.textContent = isAdmin && key === 'manage'
+      ? 'Kelola akun admin dan guru. Akses ini khusus admin.' : selected.subtitle;
     if (pageHeader) pageHeader.classList.remove('hidden');
-
     try { sessionStorage.setItem('nusa_staff_page_before_refresh_v1', key); } catch (e) {}
     if (options && options.scroll !== false) {
       const dashboard = document.getElementById('teacherDashboard');
-      if (dashboard) dashboard.scrollIntoView({ behavior: 'auto', block: 'start' });
+      if (dashboard) dashboard.scrollIntoView({behavior:'auto',block:'start'});
     }
   }
-
-  nav.addEventListener('click', function (event) {
+  nav.addEventListener('click', function(event) {
     const link = event.target.closest('a[data-staff-nav]');
     if (!link) return;
     event.preventDefault();
     showPage(link.dataset.staffNav, link);
-    if (history && history.replaceState) {
-      history.replaceState(null, '', link.getAttribute('href'));
-    }
+    if (history && history.replaceState) history.replaceState(null, '', link.getAttribute('href'));
   });
 
   // Restore selected staff page on refresh; hash takes priority, then sessionStorage.
