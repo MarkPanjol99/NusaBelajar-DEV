@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NUSA — Ayo Menggambar PAUD</title>
+  <title>NUSA — Ayo Logika &amp; Puzzle</title>
   <link rel="icon" type="image/png" href="../../assets/icon_nusa.png" />
   <link rel="apple-touch-icon" href="../../assets/icon_nusa.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../shared/style.css?v=24" />
-  <link rel="stylesheet" href="style.css?v=22" />
+  <link rel="stylesheet" href="style.css?v=21" />
   <link rel="stylesheet" href="../../shared/module-ui.css?v=54" />
   <script src="../../config.js?v=21"></script>
   <script src="../../shared/progress_sync.js?v=20"></script>
-  <script>window.checkNusaAccess('menggambar', '../../index.html');</script>
+  <script>window.checkNusaAccess('logika', '../../index.html');</script>
 
 <style id="nusa-v5-adopted-card">
 .nusa-v5-card {
- --v5-accent:#7440ad;--v5-shadow:#562d87;--v5-bg1:#fbf6ff;--v5-bg2:#f0e4ff;--v5-glow:#ddc1ff;
+ --v5-accent:#087f9c;--v5-shadow:#075f75;--v5-bg1:#f1fcff;--v5-bg2:#ddf6fc;--v5-glow:#b0ebf7;
  display:block!important;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
  padding:20px 18px 17px!important;border:1px solid color-mix(in srgb,var(--v5-accent) 16%,white);
  border-radius:25px!important;
@@ -73,30 +73,27 @@
 
 </head>
 <body>
-  <!-- Musik Latar Beranda -->
   <audio id="bgmHome" src="../../assets/musik_beranda.mp3" loop preload="auto"></audio>
 
-  <!-- Dekorasi latar lembut -->
   <div class="bg-decor" aria-hidden="true">
-    <span class="cloud c1">☁️</span>
+    <span class="cloud c1">🧩</span>
     <span class="cloud c2">☁️</span>
     <span class="cloud c3">✨</span>
     <span class="cloud c4">🌟</span>
   </div>
 
   <div class="app-shell">
-    <!-- Header -->
     <header class="topbar">
       <div class="topbar-left">
         <button id="btnBack" class="icon-btn hidden" type="button" aria-label="Kembali">⬅️</button>
         <div class="brand" id="brandHome" title="Kembali ke Beranda">
           <img src="../../assets/logo_nusa.png" alt="Logo NUSA" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-          <span class="brand-logo hidden" aria-hidden="true">🖍️</span>
-          <h1 id="headerTitle">NUSA Ayo Menggambar</h1>
+          <span class="brand-logo hidden" aria-hidden="true">🧩</span>
+          <h1 id="headerTitle">NUSA Ayo Logika</h1>
         </div>
       </div>
       <div class="topbar-right">
-        <button id="btnMusic" class="icon-btn sfx-btn" type="button" aria-label="Musik Beranda" title="Musik Beranda">🎵</button>
+        <button id="btnMusic" class="icon-btn sfx-btn muted" type="button" aria-label="Musik Beranda" title="Musik Beranda">🎵</button>
         <button id="btnSfx" class="icon-btn sfx-btn" type="button" aria-label="Efek Suara" title="Efek Suara">🔊</button>
         <button id="btnTrophy" class="star-pill" type="button" title="Lihat Piala &amp; Bintang">
           <span class="star-spin">⭐</span>
@@ -106,36 +103,34 @@
       </div>
     </header>
 
-    <!-- 1. HALAMAN BERANDA (PROFIL) -->
+    <!-- 1. BERANDA -->
     <main id="homeView" class="view hidden">
-      <!-- Hero Profil -->
       <section class="hero-card hero-landing">
         <div class="hero-logo-wrap">
           <img src="../../assets/icon_nusa.png" alt="Nusa Sahabat Belajar" class="hero-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hero-mascot-fallback hidden" aria-hidden="true">🎨</span>
+          <span class="hero-mascot-fallback hidden" aria-hidden="true">🧩</span>
         </div>
         <div class="hero-text">
           <span class="hero-chip">NUSA Dunia Belajar PAUD</span>
-          <h2>Belajar Menggambar Jadi Mudah, Rapi &amp; Menyenangkan</h2>
-          <p>Dirancang bertahap dari <strong>Garis &amp; Bentuk Dasar</strong>, <strong>Alam &amp; Benda</strong>, <strong>Hewan &amp; Karakter</strong>, hingga <strong>Kreasi Bebas</strong> dengan panduan titik berkedip interaktif.</p>
+          <h2>Asah Otak, Logika &amp; Puzzle Seru!</h2>
+          <p>Latih fokus dan daya pikir anak lewat <strong>Cocokkan Gambar</strong>, <strong>Cari yang Berbeda</strong>, <strong>Bayangan</strong>, <strong>Pola</strong>, hingga <strong>Sebab &amp; Akibat</strong>.</p>
           <div class="hero-actions">
-            <button id="btnStartLearn" class="btn btn-cta" type="button">🚀 Mulai Belajar</button>
-            <button id="btnScrollProfile" class="btn btn-ghost" type="button">ℹ️ Lihat Profil</button>
+            <button id="btnStartLearn" class="btn btn-cta" type="button">🚀 Mulai Main</button>
+            <button id="btnScrollProfile" class="btn btn-ghost" type="button">ℹ️ Tentang Modul</button>
           </div>
         </div>
       </section>
 
-      <!-- Statistik Ringkas -->
       <section class="stats-grid" aria-label="Ringkasan Materi">
         <div class="stat-card">
-          <div class="stat-icon">📚</div>
+          <div class="stat-icon">🧩</div>
           <div class="stat-value">11</div>
           <div class="stat-label">Modul &amp; Level</div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon">🎨</div>
-          <div class="stat-value">34</div>
-          <div class="stat-label">Panduan Gambar</div>
+          <div class="stat-icon">🎮</div>
+          <div class="stat-value">90+</div>
+          <div class="stat-label">Tantangan Seru</div>
         </div>
         <div class="stat-card">
           <div class="stat-icon">🏆</div>
@@ -149,171 +144,97 @@
         </div>
       </section>
 
-      <!-- Profil Metode & Keunggulan -->
       <section id="profileSection" class="profile-panel">
         <div class="section-head">
-          <h3>Tentang Aplikasi &amp; Metode</h3>
-          <p>Mengapa dimulai dari latihan garis dasar sebelum menggambar bentuk utuh?</p>
+          <h3>Manfaat Bermain Logika &amp; Puzzle</h3>
+          <p>Dirancang khusus agar anak usia dini terbiasa berpikir runtut sambil bermain.</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card">
-            <div class="feature-icon">〰️</div>
-            <h4>Garis Dasar &amp; Motorik</h4>
-            <p>Melatih kelenturan jari dengan garis lurus, tegak, lengkung, zig-zag, dan lingkaran agar tangan anak terbiasa mengontrol goresan.</p>
+            <div class="feature-icon">👀</div>
+            <h4>Fokus &amp; Ketelitian</h4>
+            <p>Mencari benda berbeda dan mencocokkan bayangan melatih pengamatan visual anak secara alami.</p>
           </article>
           <article class="feature-card">
-            <div class="feature-icon">🖍️</div>
-            <h4>Panduan Step-by-Step</h4>
-            <p>Setiap objek dipecah menjadi langkah sederhana dengan garis putus-putus, titik mulai berkedip, serta pilihan warna dan ukuran kuas.</p>
+            <div class="feature-icon">🧠</div>
+            <h4>Daya Ingat &amp; Pola</h4>
+            <p>Permainan kartu pasangan (memory card) dan lanjutkan pola membantu perkembangan kognitif dasar.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon">🔊</div>
-            <h4>Suara Panduan &amp; Piala</h4>
-            <p>Panduan suara Bahasa Indonesia (<code>id-ID</code>), simpan hasil gambar ke PNG, konfeti perayaan, dan koleksi piala penyemangat.</p>
+            <h4>Suara Pemandu</h4>
+            <p>Dilengkapi suara Bahasa Indonesia (<code>id-ID</code>), animasi konfeti, dan piala penyemangat.</p>
           </article>
         </div>
-      </section>
-
-      <!-- Alur Belajar -->
-      <section class="profile-panel">
-        <div class="section-head">
-          <h3>Alur Belajar Bertahap</h3>
-          <p>Ikuti urutan dari garis sederhana sampai kreasi imajinasi bebas.</p>
-        </div>
-        <div class="steps-grid">
-          <div class="step-item">
-            <span class="step-num">1</span>
-            <h4>Dasar</h4>
-            <p>Garis lurus, tegak, lengkung, zig-zag &amp; bentuk.</p>
-          </div>
-          <div class="step-item">
-            <span class="step-num">2</span>
-            <h4>Alam &amp; Benda</h4>
-            <p>Level 1–5: langit, buah, tumbuhan, rumah &amp; kendaraan.</p>
-          </div>
-          <div class="step-item">
-            <span class="step-num">3</span>
-            <h4>Hewan &amp; Karakter</h4>
-            <p>Level 6–9: ikan, kucing, kupu-kupu &amp; robot.</p>
-          </div>
-          <div class="step-item">
-            <span class="step-num">4</span>
-            <h4>Kreasi Bebas</h4>
-            <p>Level 10: tantangan pemandangan &amp; kanvas bebas.</p>
-          </div>
-        </div>
         <div class="bottom-cta">
-          <button id="btnStartBottom" class="btn btn-primary" type="button">🎨 Pilih Level Sekarang</button>
+          <button id="btnStartBottom" class="btn btn-primary" type="button">🧩 Pilih Level Sekarang</button>
         </div>
       </section>
 
       <footer class="app-footer">
-        <p><strong>NUSA — Ayo Menggambar PAUD</strong> · Media Belajar Menggambar Interaktif · Data progres tersimpan otomatis di perangkat.</p>
+        <p><strong>NUSA — Ayo Logika &amp; Puzzle</strong> · Modul Kognitif PAUD/TK</p>
       </footer>
     </main>
 
-    <!-- 2. HALAMAN MENU PILIH LEVEL -->
+    <!-- 2. MENU LEVEL -->
     <main id="menuView" class="view">
-      <section class="hero-card compact-hero mod-hero-purple nusa-v5-card">
+      <section class="hero-card compact-hero mod-hero-cyan nusa-v5-card">
   <div class="nusa-v5-body">
     <div class="hero-text nusa-v5-copy">
-      <h2>Mulai Menggambar</h2>
-      <p>Yuk, tuangkan ide kreatifmu dalam gambar!</p>
+      <h2>Mulai Asah Logika</h2>
+      <p>Yuk, asah pikiran dan pecahkan teka-teki!</p>
       <div class="nusa-v5-motivation">
         <span class="nusa-v5-motivation-label">✨ SEMANGAT!</span>
-        Bebaskan imajinasimu dan buat karya istimewa!
+        Amati, pikirkan, dan temukan jawabannya!
       </div>
-      <div class="nusa-v5-chips"><span>Bentuk Dasar</span><span>Kreatif</span><span>Level 1–10</span></div>
+      <div class="nusa-v5-chips"><span>Memory Card</span><span>Pola</span><span>Level 1–10</span></div>
       <div class="hero-progress nusa-v5-progress">
           <div class="hero-progress-bar"><div id="homeProgressFill" class="hero-progress-fill" style="width:0%;"></div></div>
-          <span id="heroProgressLabel" class="hero-progress-label">0 / 10 ⭐</span>
+          <span id="heroProgressLabel" class="hero-progress-label">0 / 11 ⭐</span>
         </div>
-      <div class="mg-hero-meta-row">
-            <span id="mgHeroLevelsDone" class="mg-hero-levels-pill">0 / 11 Level Selesai · 🏆 0/5</span>
+      <div class="lg-hero-meta-row">
+            <span id="lgHeroLevelsDone" class="lg-hero-levels-pill">0 / 11 Level Selesai · 🏆 0/5</span>
           </div>
     </div>
     <div class="nusa-v5-art" aria-hidden="true">
-      <img src="data:image/webp;base64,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" alt="" loading="eager" />
+      <img src="data:image/webp;base64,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" alt="" loading="eager" />
     </div>
   </div>
 </section>
 
-      <div id="mgResumeBanner" class="hidden"></div>
-      <div id="mgFilterBar" class="mg-filter-bar"></div>
-      <div id="mgMenuGrid" class="menu-grid mg-menu-grid"></div>
+      <div id="lgResumeBanner" class="hidden"></div>
+      <div id="lgFilterBar" class="lg-filter-bar"></div>
+      <div id="lgMenuGrid" class="menu-grid lg-menu-grid"></div>
     </main>
 
-    <!-- 3. HALAMAN MENGGAMBAR -->
+    <!-- 3. HALAMAN MAIN -->
     <main id="levelView" class="view hidden">
-      <nav id="mgLevelPills" class="mg-level-pills" aria-label="Pilih Level Cepat"></nav>
+      <nav id="lgLevelPills" class="lg-level-pills" aria-label="Pilih Level Cepat"></nav>
       <section class="stage-card">
         <div class="stage-progress-track">
-          <div id="stageProgressFill" class="stage-progress-fill" style="width: 0%;"></div>
+          <div id="stageProgressFill" class="stage-progress-fill" style="width:0%;"></div>
         </div>
 
         <div class="write-top">
           <div class="write-title-wrap">
-            <span class="write-badge" id="currentLevelTitle">Garis &amp; Bentuk</span>
-            <span class="progress-label" id="progressText">1 / 7</span>
+            <span class="write-badge" id="currentLevelTitle">Dasar</span>
+            <span class="progress-label" id="progressText">1 / 10</span>
           </div>
           <div class="write-controls-top">
-            <label class="guide-switch">
-              <input type="checkbox" id="toggleGuide" checked />
-              <span>Garis bantu</span>
-            </label>
-            <button id="btnSpeak" class="icon-btn" type="button" aria-label="Dengarkan Panduan" title="Dengarkan">🔊</button>
+            <button id="btnSpeak" class="icon-btn" type="button" aria-label="Dengarkan Soal" title="Dengarkan">🔊</button>
           </div>
         </div>
 
         <div class="prompt-banner">
-          <span>Ayo gambar:</span>
-          <strong id="targetLabel">Garis Lurus</strong>
-          <span id="itemDonePill" class="item-done-pill hidden">✓ Selesai</span>
+          <strong id="questionText">Memuat...</strong>
+          <span id="questionDonePill" class="item-done-pill hidden">✓ Pernah Benar</span>
         </div>
 
-        <div class="step-banner">
-          <span id="stepText">Tarik garis lurus dari kiri ke kanan.</span>
-          <span id="stepChip" class="step-chip">Langkah 1 / 1</span>
-        </div>
+        <div id="stageArea" class="stage-area"></div>
 
-        <div class="canvas-wrap" id="canvasWrap">
-          <canvas id="guideCanvas" width="800" height="600"></canvas>
-          <canvas id="drawCanvas" width="800" height="600"></canvas>
-        </div>
+        <p id="statusHint" class="status-hint">Pilih jawaban yang paling tepat ya!</p>
 
-        <div class="coverage-wrap">
-          <div class="coverage-bar">
-            <div id="coverageFill" class="coverage-fill" style="width: 0%;"></div>
-          </div>
-          <span id="coverageLabel" class="coverage-label">0%</span>
-        </div>
-        <p id="statusHint" class="status-hint">Ikuti garis putus-putus dengan jarimu ya!</p>
-
-        <div class="toolbar">
-          <div class="colors" id="colorPicker">
-            <button class="color-dot active" type="button" data-color="#22c55e" style="background:#22c55e" aria-label="Hijau"></button>
-            <button class="color-dot" type="button" data-color="#2563eb" style="background:#2563eb" aria-label="Biru"></button>
-            <button class="color-dot" type="button" data-color="#f97316" style="background:#f97316" aria-label="Oranye"></button>
-            <button class="color-dot" type="button" data-color="#ef4444" style="background:#ef4444" aria-label="Merah"></button>
-            <button class="color-dot" type="button" data-color="#9333ea" style="background:#9333ea" aria-label="Ungu"></button>
-            <button class="color-dot" type="button" data-color="#1e293b" style="background:#1e293b" aria-label="Hitam"></button>
-          </div>
-          <div class="brush-row">
-            <button class="size-btn active" type="button" data-size="8">Tipis</button>
-            <button class="size-btn" type="button" data-size="14">Sedang</button>
-            <button class="size-btn" type="button" data-size="24">Tebal</button>
-            <button id="btnEraser" class="size-btn" type="button">🧽 Penghapus</button>
-          </div>
-        </div>
-
-        <div class="toolbar" style="justify-content:center; margin-top:10px;">
-          <div class="tool-buttons">
-            <button id="btnUndo" class="btn btn-secondary" type="button">↩️ Batal</button>
-            <button id="btnClear" class="btn btn-secondary" type="button">🗑️ Bersihkan</button>
-            <button id="btnSave" class="btn btn-save" type="button">💾 Simpan</button>
-            <button id="btnCheck" class="btn btn-accent" type="button">✨ Lanjut Langkah</button>
-          </div>
-        </div>
+        <div id="optionsArea" class="options-grid"></div>
 
         <div class="nav-row">
           <button id="btnPrev" class="btn btn-secondary" type="button">⬅ Sebelumnya</button>
@@ -323,23 +244,23 @@
     </main>
   </div>
 
-  <!-- Modal Koleksi Piala & Stiker -->
+  <!-- Modal Piala -->
   <div id="trophyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="trophyTitle">
     <div class="modal-card">
       <div class="modal-header">
         <h2 id="trophyTitle">🏆 Koleksi Piala</h2>
         <button id="btnCloseTrophy" class="icon-btn close-btn" type="button" aria-label="Tutup">✖</button>
       </div>
-      <p class="modal-sub">Kumpulkan bintang untuk membuka semua piala keren!</p>
+      <p class="modal-sub">Kumpulkan bintang logika untuk membuka semua piala keren!</p>
       <div id="trophyGrid" class="trophy-grid"></div>
     </div>
   </div>
 
-  <!-- Layer Konfeti -->
   <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
   <div id="toast" class="toast hidden"></div>
+  <script src="../../shared/nusa_tts.js?v=2"></script>
   <script src="../../shared/learning_results.js?v=1"></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=5"></script>
 <!-- NUSA shared bottom navigation, matching the main home UI -->
   <nav class="nusa-bottom-nav" id="nusaModuleBottomNav" aria-label="Navigasi utama NUSA">
     <a class="nusa-bottom-nav-item" data-nusa-tab="home" href="../../index.html?nusaTab=home" aria-label="Home">
