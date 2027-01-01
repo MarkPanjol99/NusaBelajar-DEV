@@ -747,6 +747,7 @@
         <div id="modalPialaTamat" style="display:none; background:#fff3b0; padding:10px; border-radius:14px; font-weight:800; color:#c2410c; margin-top:10px;">
           🏆 SELAMAT! Kamu Menamatkan Seluruh Level (Dasar–Level 10) Bahasa Ini!
         </div>
+        <button type="button" id="btnBukaPiagamModal" class="modal-btn-cert" style="display:none;" onclick="bukaPiagamDariModal()">📜 Lihat Piagam Modul</button>
         <button class="modal-btn" onclick="tutupModalDanKembali()">Lanjut Petualangan 🚀</button>
       </div>
     </div>
@@ -1661,22 +1662,34 @@
   function renderKoleksiPiala() {
     const grid = document.getElementById('kidTrophyGrid');
     const daftar = [
-      { judul: "Juara B. Indonesia", ikon: '<svg viewBox="0 0 36 24" width="46" height="31" style="border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.16);border:1px solid rgba(0,0,0,0.08);display:inline-block;vertical-align:middle;"><rect width="36" height="12" fill="#ef4444"/><rect y="12" width="36" height="12" fill="#ffffff"/></svg>', data: BANK_INDO },
-      { judul: "Juara B. Inggris", ikon: '<svg viewBox="0 0 60 36" width="46" height="31" style="border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.16);display:inline-block;vertical-align:middle;"><rect width="60" height="36" fill="#1d4ed8"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#dc2626" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#dc2626" stroke-width="6"/></svg>', data: BANK_INGGRIS },
-      { judul: "Juara B. Jawa", ikon: "🏛️", data: BANK_JAWA },
-      { judul: "Juara B. Arab", ikon: "🌙", data: BANK_ARAB }
+      { key: "indo",    judul: "Juara B. Indonesia", ikon: '<svg viewBox="0 0 36 24" width="46" height="31" style="border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.16);border:1px solid rgba(0,0,0,0.08);display:inline-block;vertical-align:middle;"><rect width="36" height="12" fill="#ef4444"/><rect y="12" width="36" height="12" fill="#ffffff"/></svg>', data: BANK_INDO },
+      { key: "inggris", judul: "Juara B. Inggris",   ikon: '<svg viewBox="0 0 60 36" width="46" height="31" style="border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.16);display:inline-block;vertical-align:middle;"><rect width="60" height="36" fill="#1d4ed8"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#dc2626" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#dc2626" stroke-width="6"/></svg>', data: BANK_INGGRIS },
+      { key: "jawa",    judul: "Juara B. Jawa",      ikon: "🏛️", data: BANK_JAWA },
+      { key: "arab",    judul: "Juara B. Arab",      ikon: "🌙", data: BANK_ARAB }
     ];
     grid.innerHTML = '';
     daftar.forEach(item => {
-      const done = item.data.filter(m => getBintangAktif(m.id) > 0).length;
-      const tamat = done === item.data.length;
+      const certStatus = window.NusaCertificates.evaluate(item.key, item.data, getBintangAktif);
+      const tamat = certStatus.unlocked;
+      const sisa = Math.max(0, certStatus.totalLevels - certStatus.doneLevels);
       const card = document.createElement('div');
       card.className = `trophy-card ${tamat ? '' : 'locked'}`;
       card.innerHTML = `
         <div style="font-size:2.8rem; margin-bottom:6px;">${tamat ? '🏆' : item.ikon}</div>
         <div style="font-weight:800; font-size:0.88rem;">${item.judul}</div>
-        <div style="font-size:0.76rem; color:#6c757d; margin-top:4px;">${done} / ${item.data.length} Modul</div>
+        <div style="font-size:0.76rem; color:#6c757d; margin-top:4px;">${certStatus.doneLevels} / ${certStatus.totalLevels} Modul</div>
+        ${tamat
+          ? `<button type="button" class="btn-cert-open" data-cert-key="${item.key}">📜 Lihat Piagam</button>`
+          : `<div style="font-size:0.7rem; color:#94a3b8; margin-top:6px;">🔒 Selesaikan ${sisa} level lagi</div>`
+        }
       `;
+      const btn = card.querySelector('.btn-cert-open');
+      if (btn) {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          window.NusaCertificates.open(item.key, certStatus);
+        });
+      }
       grid.appendChild(card);
     });
   }
@@ -1826,14 +1839,24 @@
     let bintang = persen === 100 ? 3 : persen >= 60 ? 2 : 1;
     simpanHasilKeServer(modulAktif, skor, total, bintang);
     const semuaModul = getBankSoal();
-    const tamatSemua = semuaModul.every(m => getBintangAktif(m.id) > 0);
+    const certStatus = window.NusaCertificates.evaluate(kategoriAktif, semuaModul, getBintangAktif);
+    const tamatSemua = certStatus.unlocked;
     const namaPanggilan = currentUser ? currentUser.nama : '';
     document.getElementById('modalJudul').innerText = bintang === 3 ? `Sempurna, ${namaPanggilan}! 🎉` : `Modul Selesai, ${namaPanggilan}! 👏`;
     document.getElementById('modalBintang').innerText = '⭐'.repeat(bintang);
     document.getElementById('modalPesan').innerText = `Kamu menjawab benar ${skor} dari ${total} soal!`;
     document.getElementById('modalPialaTamat').style.display = tamatSemua ? 'block' : 'none';
+    const btnCert = document.getElementById('btnBukaPiagamModal');
+    if (btnCert) btnCert.style.display = tamatSemua ? 'block' : 'none';
     document.getElementById('modalSelesai').style.display = 'flex';
     ucapkanTeks(`Selamat ${namaPanggilan}! Kamu hebat sekali, modul selesai dan kamu mendapatkan ${bintang} bintang!`);
+  }
+
+  function bukaPiagamDariModal() {
+    const certStatus = window.NusaCertificates.evaluate(kategoriAktif, getBankSoal(), getBintangAktif);
+    if (certStatus.unlocked) {
+      window.NusaCertificates.open(kategoriAktif, certStatus);
+    }
   }
 
   function tutupModalDanKembali() { document.getElementById('modalSelesai').style.display = 'none'; tutupKuis(); }
@@ -2512,5 +2535,267 @@
   }
 }
 </style>
+
+<style id="nusa-cert-style">
+  #nusaCertModal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  #nusaCertModal.is-open { display: flex; }
+  .nusa-cert-sheet {
+    width: min(820px, 100%);
+    background: #fffdf7;
+    border: 8px solid #f59e0b;
+    outline: 3px solid #fde68a;
+    border-radius: 24px;
+    padding: 30px 34px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    color: #1e293b;
+    position: relative;
+    box-sizing: border-box;
+  }
+  .nusa-cert-kicker {
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #b45309;
+  }
+  .nusa-cert-heading {
+    margin: 6px 0 4px;
+    font-family: 'Fredoka', 'Nunito', sans-serif;
+    font-size: 1.95rem;
+    color: #0f172a;
+  }
+  .nusa-cert-sub {
+    margin: 0;
+    color: #64748b;
+    font-weight: 700;
+  }
+  .nusa-cert-name {
+    margin: 16px auto 8px;
+    padding: 6px 24px;
+    display: inline-block;
+    border-bottom: 3px dashed #f59e0b;
+    font-family: 'Fredoka', 'Nunito', sans-serif;
+    font-size: 2rem;
+    color: #4f46e5;
+  }
+  .nusa-cert-mod {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #0f172a;
+    margin: 8px 0;
+  }
+  .nusa-cert-tier {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 0.85rem;
+    background: #fef3c7;
+    color: #92400e;
+    margin-bottom: 12px;
+  }
+  .nusa-cert-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 12px 0 20px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #334155;
+  }
+  .nusa-cert-no {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #64748b;
+    margin-bottom: 18px;
+  }
+  .nusa-cert-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .nusa-cert-btn {
+    border: 0;
+    border-radius: 14px;
+    padding: 11px 18px;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+  .nusa-cert-btn.print { background: #4f46e5; color: #fff; }
+  .nusa-cert-btn.close { background: #e2e8f0; color: #0f172a; }
+  .btn-cert-open {
+    margin-top: 8px;
+    border: 0;
+    border-radius: 999px;
+    padding: 6px 12px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(217, 119, 6, 0.25);
+  }
+  .btn-cert-open:hover { filter: brightness(1.05); }
+  .modal-btn-cert {
+    width: 100%;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 14px;
+    padding: 11px 16px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    .nusa-cert-sheet { padding: 20px 16px; border-width: 6px; border-radius: 18px; }
+    .nusa-cert-heading { font-size: 1.45rem; }
+    .nusa-cert-name { font-size: 1.5rem; padding: 4px 14px; }
+  }
+  @media print {
+    body * { visibility: hidden !important; }
+    #nusaCertModal, #nusaCertModal * { visibility: visible !important; }
+    #nusaCertModal {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      padding: 0;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+    }
+    .nusa-cert-actions { display: none !important; }
+    .nusa-cert-sheet { box-shadow: none; width: 100%; max-width: none; }
+    @page { size: landscape; margin: 12mm; }
+  }
+</style>
+
+<script id="nusa-cert-script">
+(function (global) {
+  'use strict';
+  const CERT_CFG = {
+    schoolName: 'TK Ceria • NUSA Belajar',
+    city: 'Kota Pasuruan',
+    modules: {
+      indo:    { title: 'Bahasa Indonesia', badge: '🇮🇩' },
+      inggris: { title: 'Bahasa Inggris',   badge: '🇬🇧' },
+      jawa:    { title: 'Bahasa Jawa',      badge: '🏛️' },
+      arab:    { title: 'Bahasa Arab',      badge: '🌙' }
+    }
+  };
+
+  function getStudentMeta() {
+    try {
+      const s = JSON.parse(sessionStorage.getItem('sesi_3bahasa_v3') || 'null')
+        || JSON.parse(localStorage.getItem('nusa_session_v1') || 'null');
+      if (s) {
+        return {
+          name: String(s.nama || s.username || 'Ananda Hebat').trim(),
+          id: String(s.id || '001').replace(/[^a-zA-Z0-9]/g, '').slice(-6).toUpperCase() || '001'
+        };
+      }
+    } catch (e) {}
+    return { name: 'Ananda Hebat', id: '001' };
+  }
+
+  function evaluateModule(moduleKey, levelModules, getStarsFn) {
+    const list = Array.isArray(levelModules) ? levelModules : [];
+    const totalLevels = list.length;
+    if (!totalLevels) {
+      return { unlocked: false, doneLevels: 0, totalLevels: 0, stars: 0, maxStars: 0 };
+    }
+    let doneLevels = 0;
+    let stars = 0;
+    list.forEach((mod) => {
+      const b = Math.max(0, Number(getStarsFn(mod.id) || 0));
+      if (b > 0) doneLevels += 1;
+      stars += Math.min(3, b);
+    });
+    const maxStars = totalLevels * 3;
+    return {
+      unlocked: doneLevels === totalLevels,
+      doneLevels,
+      totalLevels,
+      stars,
+      maxStars
+    };
+  }
+
+  function ensureModal() {
+    if (document.getElementById('nusaCertModal')) return;
+    const wrap = document.createElement('div');
+    wrap.id = 'nusaCertModal';
+    wrap.innerHTML = `
+      <div class="nusa-cert-sheet" role="dialog" aria-modal="true" aria-label="Piagam Modul">
+        <div class="nusa-cert-kicker">${CERT_CFG.schoolName}</div>
+        <h2 class="nusa-cert-heading">Piagam Penghargaan</h2>
+        <p class="nusa-cert-sub">Diberikan dengan bangga kepada</p>
+        <div class="nusa-cert-name" id="certStudent">Ananda Hebat</div>
+        <div class="nusa-cert-mod" id="certModule">Modul Belajar</div>
+        <div class="nusa-cert-tier" id="certTier">🎖️ Telah Menuntaskan Modul</div>
+        <div class="nusa-cert-meta">
+          <span id="certLevels">Level: 0/0</span>
+          <span id="certStars">Bintang: 0/0</span>
+          <span id="certDate">Tanggal: -</span>
+        </div>
+        <div class="nusa-cert-no" id="certNo">No: -</div>
+        <div class="nusa-cert-actions">
+          <button type="button" class="nusa-cert-btn print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+          <button type="button" class="nusa-cert-btn close" id="btnCloseCert">Tutup</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+    wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });
+    wrap.querySelector('#btnCloseCert').addEventListener('click', close);
+  }
+
+  function open(moduleKey, status) {
+    ensureModal();
+    const meta = CERT_CFG.modules[moduleKey] || { title: moduleKey, badge: '🏅' };
+    const student = getStudentMeta();
+    const now = new Date();
+    const today = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    const year = now.getFullYear();
+
+    document.getElementById('certStudent').textContent = student.name;
+    document.getElementById('certModule').textContent = `${meta.badge} ${meta.title}`;
+    document.getElementById('certTier').textContent = '🎖️ Telah Menuntaskan Modul';
+    document.getElementById('certLevels').textContent = `Tuntas: ${status.doneLevels}/${status.totalLevels} Level`;
+    document.getElementById('certStars').textContent = `Bintang: ${status.stars}/${status.maxStars}`;
+    document.getElementById('certDate').textContent = `${CERT_CFG.city}, ${today}`;
+    document.getElementById('certNo').textContent = `No. Piagam: NUSA-${String(moduleKey).toUpperCase()}-${year}-${student.id}`;
+    document.getElementById('nusaCertModal').classList.add('is-open');
+  }
+
+  function close() {
+    const el = document.getElementById('nusaCertModal');
+    if (el) el.classList.remove('is-open');
+  }
+
+  global.NusaCertificates = { evaluate: evaluateModule, open, close };
+})(window);
+</script>
+
 </body>
 </html>
