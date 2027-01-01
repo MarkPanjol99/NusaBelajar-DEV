@@ -125,6 +125,32 @@
 }
 </style>
 
+
+<style id="nusa-header-icons-label-overlap-fix-v2">
+/* FIX DEV V2: app.js Mewarnai mengubah teks tombol menjadi "🎵 Musik/Off" dan "🔊 Suara/Bisu".
+   Sembunyikan teks visual dan tampilkan ikon status saja; handler dan aksesibilitas tetap. */
+.topbar-actions > #btnMusik,
+.topbar-actions > #btnSuara {
+  box-sizing: border-box !important;
+  width: 40px !important; min-width: 40px !important; max-width: 40px !important;
+  height: 40px !important; min-height: 40px !important; max-height: 40px !important;
+  padding: 0 !important; overflow: hidden !important; white-space: nowrap !important;
+  font-size: 0 !important; line-height: 1 !important; text-indent: 0 !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  flex: 0 0 40px !important; gap: 0 !important;
+}
+.topbar-actions > #btnMusik::before { content: "🎵"; font-size: 20px !important; line-height: 1 !important; }
+.topbar-actions > #btnSuara::before { content: "🔊"; font-size: 20px !important; line-height: 1 !important; }
+.topbar-actions > #btnSuara:not(.is-on)::before { content: "🔇"; }
+@media (max-width: 600px) {
+  .topbar-actions > #btnMusik, .topbar-actions > #btnSuara {
+    width: 36px !important; min-width: 36px !important; max-width: 36px !important;
+    height: 36px !important; min-height: 36px !important; max-height: 36px !important; flex-basis: 36px !important;
+  }
+  .topbar-actions > #btnMusik::before, .topbar-actions > #btnSuara::before { font-size: 18px !important; }
+}
+</style>
+
 </head>
 <body>
   <audio id="bgMusic" src="../../assets/musik_beranda.mp3" loop preload="auto"></audio>
