@@ -81,6 +81,27 @@
 @media(prefers-reduced-motion:reduce){.nusa-v5-art img{animation:none}}
 </style>
 
+<style id="nusa-v14-banner-one-card-width">
+/* DEV V14: banner pembuka dibuat selebar satu kartu bahasa di PC; layar kecil tetap penuh. */
+.nusa-mod-banner.nusa-v5-card {
+  box-sizing: border-box !important;
+  width: calc((100% - 22px) / 2) !important;
+  max-width: 700px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+@media (max-width: 760px) {
+  .nusa-mod-banner.nusa-v5-card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .nusa-mod-banner.nusa-v5-card {
+    width: min(68%, 700px) !important;
+  }
+}
+</style>
 
 <style id="nusa-header-icons-unified-v1">
 /* DEV-only: samakan ukuran dan bentuk tombol Musik, Suara, Beranda tanpa mengubah handler */
