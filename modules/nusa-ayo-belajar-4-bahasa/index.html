@@ -380,6 +380,29 @@ html, body {
 }
 </style>
 
+
+<style id="nusa-4bahasa-desktop-size-parity-ayo-membaca-v10">
+/* DEV V10: samakan lebar konten desktop dengan modul NUSA Ayo Membaca.
+   Layout mobile, header sticky, navbar, interaksi dan data tidak diubah. */
+@media (min-width: 721px) {
+  #studentApp > .nusa-topbar,
+  #studentApp .nusa-topbar {
+    left: 50% !important;
+    right: auto !important;
+    width: min(1240px, calc(100vw - 32px)) !important;
+    max-width: 1240px !important;
+    transform: translateX(-50%) !important;
+    box-sizing: border-box !important;
+  }
+  #studentApp .kid-scroll-area {
+    width: min(1240px, calc(100vw - 32px)) !important;
+    max-width: 1240px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+}
+</style>
 </head>
 <body>
 <audio id="bgMusic" src="../../assets/musik_beranda.mp3" loop preload="auto"></audio>
