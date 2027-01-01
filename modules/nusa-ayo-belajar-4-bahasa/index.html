@@ -351,6 +351,35 @@ html, body {
 }
 </style>
 
+
+<style id="nusa-4bahasa-header-match-module-desktop-v9">
+/* DEV V9: samakan lebar header PC dengan pola modul NUSA lain seperti Ayo Baca.
+   Mobile tetap memakai perilaku V6 agar perubahan yang sudah baik tidak terganggu. */
+@media (min-width: 721px) {
+  #studentApp > .nusa-topbar,
+  #studentApp .nusa-topbar {
+    left: 50% !important;
+    right: auto !important;
+    width: min(1330px, calc(100vw - 32px)) !important;
+    max-width: 1330px !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+    border-radius: 0 0 16px 16px !important;
+    box-sizing: border-box !important;
+  }
+}
+@media (max-width: 720px) {
+  #studentApp > .nusa-topbar,
+  #studentApp .nusa-topbar {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    transform: none !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <audio id="bgMusic" src="../../assets/musik_beranda.mp3" loop preload="auto"></audio>
@@ -630,6 +659,8 @@ html, body {
             <div class="nlb-content">
               <div class="nlb-title" id="nlbTitle">Pilih Level Bahasa Indonesia</div>
               <div class="nlb-sub">Kumpulkan bintang untuk membuka semua piala keren!</div>
+              <div class="bh4-map-motivation">✨ <strong>SEMANGAT!</strong><br><span id="bh4MapMotivationText">Ayo belajar Bahasa Indonesia, temukan kata baru setiap hari!</span></div>
+              <div class="bh4-map-tags"><span>Dasar</span><span>Suku Kata</span><span>Level 1–10</span></div>
               <div class="nlb-progress-row">
                 <div class="nlb-track">
                   <div class="nlb-fill" id="nlbFill" style="width:0%;"></div>
@@ -646,6 +677,11 @@ html, body {
             <div class="lang-portal arab" id="portalArab" onclick="pilihKategori('arab')"><div class="portal-prog" id="progArab">0 / 11</div></div>
           </div>
 
+          <div id="bh4MapResumeBanner" style="display:none;"></div>
+          <div id="bh4MapFilterBar" class="bh4-map-filterbar" style="display:none;">
+            <div id="bh4MapFilterChips" class="bh4-map-filterchips"></div>
+            <label class="bh4-map-search"><span aria-hidden="true">🔍</span><input id="bh4MapSearchInput" type="search" placeholder="Cari materi Bahasa Indonesia..." autocomplete="off" /></label>
+          </div>
           <nav id="bh4LevelPills" class="bh4-level-pills" aria-label="Pilih Level Cepat"></nav>
           <div class="nusa-level-grid" id="petaJalan"></div>
         </div>
@@ -1476,6 +1512,8 @@ html, body {
     const meta = metaMap[kategoriAktif] || metaMap.indo;
     if (banner) banner.className = `nusa-level-banner ${meta.cls}`;
     if (nlbTitle) nlbTitle.innerText = meta.title;
+    const motivation = document.getElementById('bh4MapMotivationText');
+    if (motivation) motivation.innerText = ({indo:'Ayo belajar kata baru dalam Bahasa Indonesia!',inggris:'Let’s learn new English words together!',jawa:'Ayo sinau Basa Jawa kanthi nyenengake!',arab:'Yuk, kenali kosakata Bahasa Arab!'})[kategoriAktif] || 'Ayo belajar kata baru setiap hari!';
 
     const doneCount = semuaModul.filter(m => getBintangAktif(m.id) > 0).length;
     const pct = semuaModul.length > 0 ? Math.round((doneCount / semuaModul.length) * 100) : 0;
@@ -1505,6 +1543,9 @@ html, body {
       const card = document.createElement('button');
       card.type = 'button';
       card.className = `nusa-level-card ${colorCls}${bintang >= 3 ? ' is-complete' : ''}`;
+      const mapCategory = i === 0 ? 'dasar' : (i <= 3 ? 'suku' : (i <= 7 ? 'kosakata' : 'lanjutan'));
+      card.dataset.mapCategory = mapCategory;
+      card.dataset.mapSearch = `${cleanTitle} ${subDesc} ${badgeText} ${(mod.soal || []).map(s => `${s.tanya || ''} ${s.tipe || ''}`).join(' ')}`.toLowerCase();
       card.onclick = () => klikModul(i, false);
       card.innerHTML = `
         <div class="nlc-top"><span class="nlc-pill">${badgeText}</span>${rightBadge}</div>
@@ -1517,6 +1558,61 @@ html, body {
       `;
       wadah.appendChild(card);
     }
+    renderBh4MapControls(semuaModul);
+  }
+
+  let bh4MapFilter = 'all';
+  let bh4MapQuery = '';
+  function renderBh4MapControls(modulList) {
+    const mapView = document.getElementById('kidMapView');
+    const isIndo = kategoriAktif === 'indo';
+    if (mapView) mapView.classList.toggle('map-theme-indo', isIndo);
+    const resume = document.getElementById('bh4MapResumeBanner');
+    const bar = document.getElementById('bh4MapFilterBar');
+    if (!resume || !bar) return;
+    resume.style.display = isIndo ? 'block' : 'none';
+    bar.style.display = isIndo ? 'flex' : 'none';
+    if (!isIndo) return;
+    const st = bacaStateAktivitas();
+    const nextIdx = Math.max(0, modulList.findIndex(m => getBintangAktif(m.id) === 0));
+    const nextMod = modulList[nextIdx] || modulList[0];
+    const done = modulList.filter(m => getBintangAktif(m.id) > 0).length;
+    resume.innerHTML = `<div class="bh4-map-resume" role="button" tabindex="0"><div class="bh4-map-resume-thumb">${(nextMod && nextMod.ikon) || '📘'}</div><div class="bh4-map-resume-info"><span class="bh4-map-resume-pill">📚 Lanjutkan 4 Bahasa</span><div class="bh4-map-resume-title">${nextMod ? String(nextMod.judul || 'Bahasa Indonesia').replace(/^Dasar\s*:\s*/i,'').replace(/^Level\s*\d+\s*:\s*/i,'') : 'Bahasa Indonesia'}</div><div class="bh4-map-resume-sub">${done} / ${modulList.length} modul selesai · Ketuk untuk lanjut</div></div><span class="bh4-map-resume-btn">Lanjutkan →</span></div>`;
+    const resumeCard = resume.querySelector('.bh4-map-resume');
+    const resumeAction = () => { if (nextMod) klikModul(nextIdx, false); };
+    resumeCard.onclick = resumeAction;
+    resumeCard.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); resumeAction(); } };
+    const chips = document.getElementById('bh4MapFilterChips');
+    const defs = [
+      {id:'all',label:'Semua',count:modulList.length},
+      {id:'dasar',label:'Dasar',count:modulList.filter((m,i)=>i===0).length},
+      {id:'suku',label:'Suku Kata',count:modulList.filter((m,i)=>i>=1&&i<=3).length},
+      {id:'kosakata',label:'Kosakata',count:modulList.filter((m,i)=>i>=4&&i<=7).length},
+      {id:'lanjutan',label:'Lanjutan',count:modulList.filter((m,i)=>i>=8).length}
+    ];
+    chips.innerHTML = defs.map(d=>`<button type="button" class="bh4-map-filterchip${bh4MapFilter===d.id?' is-active':''}" data-map-filter="${d.id}">${d.label} <b>${d.count}</b></button>`).join('');
+    chips.querySelectorAll('[data-map-filter]').forEach(btn=>btn.onclick=()=>{bh4MapFilter=btn.dataset.mapFilter;renderBh4MapControls(modulList);applyBh4MapFilters();});
+    const input = document.getElementById('bh4MapSearchInput');
+    if (input && input.value !== bh4MapQuery) input.value = bh4MapQuery;
+    if (input && !input.dataset.bound) { input.dataset.bound='1'; input.addEventListener('input',()=>{bh4MapQuery=(input.value||'').trim().toLowerCase();applyBh4MapFilters();}); }
+    applyBh4MapFilters();
+  }
+  function applyBh4MapFilters() {
+    const mapView = document.getElementById('kidMapView');
+    if (!mapView || !mapView.classList.contains('map-theme-indo')) return;
+    let visible = 0;
+    document.querySelectorAll('#petaJalan .nusa-level-card').forEach(card=>{
+      const showCat = bh4MapFilter === 'all' || card.dataset.mapCategory === bh4MapFilter;
+      const showQuery = !bh4MapQuery || (card.dataset.mapSearch || '').includes(bh4MapQuery);
+      card.style.display = showCat && showQuery ? '' : 'none';
+      if (showCat && showQuery) visible++;
+    });
+    let empty = document.getElementById('bh4MapEmptyState');
+    const grid = document.getElementById('petaJalan');
+    if (!visible) {
+      if (!empty) { empty=document.createElement('div'); empty.id='bh4MapEmptyState'; empty.className='bh4-empty-state'; empty.innerHTML='<div style="font-size:2rem">🔎</div><div style="font-weight:900">Materi tidak ditemukan</div><button type="button" class="bh4-reset-btn">Tampilkan Semua</button>'; grid.appendChild(empty); empty.querySelector('button').onclick=()=>{bh4MapFilter='all';bh4MapQuery='';const input=document.getElementById('bh4MapSearchInput');if(input)input.value='';renderBh4MapControls(getBankSoal());}; }
+      empty.style.display='block';
+    } else if (empty) empty.style.display='none';
   }
 
   function renderKoleksiPiala() {
