@@ -417,6 +417,33 @@ html, body {
   }
 }
 </style>
+
+<style id="nusa-4bahasa-desktop-width-fix-v12">
+/* DEV V12: samakan lebar header dan area konten dengan modul lain pada PC. */
+@media (min-width: 781px) {
+  #studentApp .nusa-topbar,
+  body .nusa-topbar {
+    width: min(100% - 32px, 1240px) !important;
+    max-width: 1240px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+  #studentApp .kid-scroll-area,
+  body .kid-scroll-area {
+    width: min(100% - 32px, 1240px) !important;
+    max-width: 1240px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+}
+@media (max-width: 780px) {
+  #studentApp .nusa-topbar, body .nusa-topbar { width:100%; max-width:100%; }
+  #studentApp .kid-scroll-area, body .kid-scroll-area { width:100%; max-width:100%; }
+}
+</style>
+
 </head>
 <body>
 <audio id="bgMusic" src="../../assets/musik_beranda.mp3" loop preload="auto"></audio>
