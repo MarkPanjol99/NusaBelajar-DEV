@@ -80,6 +80,8 @@
 }
 @media(prefers-reduced-motion:reduce){.nusa-v5-art img{animation:none}}
 </style>
+
+
 <style id="nusa-header-icons-unified-v1">
 /* DEV-only: samakan ukuran dan bentuk tombol Musik, Suara, Beranda tanpa mengubah handler */
 .topbar-right > #btnMusic,
@@ -439,87 +441,6 @@ html, body {
 @media (max-width: 780px) {
   #studentApp .nusa-topbar, body .nusa-topbar { width:100%; max-width:100%; }
   #studentApp .kid-scroll-area, body .kid-scroll-area { width:100%; max-width:100%; }
-}
-</style>
-
-<style id="nusa-v18-home-topbar-banner-alignment">
-/* DEV V18: aturan tunggal untuk menyelaraskan topbar dan banner beranda 4 Bahasa.
-   Hanya mengatur tampilan; tidak mengubah handler, materi, progres, atau data. */
-#studentApp > .nusa-topbar {
-  box-sizing: border-box !important;
-  width: 100% !important;
-  min-height: 60px;
-  padding: 10px 18px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 10px !important;
-}
-#studentApp > .nusa-topbar .nusa-brand { flex: 0 1 auto; min-width: 0; }
-#studentApp > .nusa-topbar .nusa-logo-badge { width: 40px; height: 40px; flex: 0 0 40px; }
-#studentApp > .nusa-topbar .nusa-brand-title { font-size: 1.05rem; line-height: 1.1; }
-#studentApp > .nusa-topbar .nusa-topbar-actions { flex: 0 0 auto; }
-#studentApp > .kid-scroll-area {
-  box-sizing: border-box !important;
-  width: 100% !important;
-  max-width: 960px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding: 20px 18px 40px !important;
-}
-#studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card {
-  box-sizing: border-box !important;
-  display: block !important;
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0 !important;
-  margin: 0 0 24px !important;
-  align-self: auto !important;
-}
-#studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card > .nusa-v5-body {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) 142px !important;
-  align-items: center !important;
-  gap: 16px !important;
-  min-width: 0;
-}
-#studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-copy { min-width: 0; }
-@media (max-width: 720px) {
-  #studentApp > .nusa-topbar {
-    flex-wrap: wrap !important;
-    gap: 6px !important;
-    padding: 8px 10px !important;
-  }
-  #studentApp > .nusa-topbar .nusa-brand-sub { display: none; }
-  #studentApp > .nusa-topbar .nusa-topbar-actions {
-    width: 100%;
-    flex: 1 0 100%;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 5px;
-  }
-  #studentApp > .nusa-topbar .tb-pill { padding: 5px 9px; font-size: .74rem; }
-  #studentApp > .kid-scroll-area { padding: 14px 12px 30px !important; }
-  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card { padding: 16px 14px 14px !important; border-radius: 22px !important; }
-  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card > .nusa-v5-body {
-    grid-template-columns: minmax(0, 1fr) 92px !important;
-    gap: 10px !important;
-  }
-  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-art {
-    width: 92px !important; height: 100px !important; border-radius: 17px !important;
-  }
-  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-copy h2 { font-size: 1.18rem !important; }
-  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-copy > p { font-size: .82rem !important; }
-  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-motivation { font-size: .76rem !important; padding: 8px 9px !important; }
-}
-@media (max-width: 390px) {
-  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card > .nusa-v5-body {
-    grid-template-columns: minmax(0, 1fr) 72px !important;
-    gap: 8px !important;
-  }
-  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-art { width: 72px !important; height: 82px !important; }
-  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-copy h2 { font-size: 1.05rem !important; }
 }
 </style>
 
