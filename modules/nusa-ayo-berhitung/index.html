@@ -16,53 +16,39 @@
   <script src="../../shared/progress_sync.js?v=20"></script>
   <script>window.checkNusaAccess('berhitung', '../../index.html');</script>
 
-<style id="nusa-adopted-home-card-style">
-/* DEV sample: visual language adapted from the home-page Ayo Berhitung card */
+<style id="nusa-adopted-home-card-style-v2">
+/* DEV V2: compact card adopts the home-page Ayo Berhitung design language. */
 .nusa-adopted-world-card {
-  display:block !important; position:relative; overflow:hidden;
-  box-sizing:border-box; padding:16px 16px 14px !important;
-  border:1px solid #f4dfc1; border-radius:22px !important;
+  display:block !important; position:relative; overflow:hidden; box-sizing:border-box;
+  padding:14px 16px !important; border:1px solid #f4dfc1; border-radius:22px !important;
   background:linear-gradient(115deg,#fffaf2 0%,#fff6e8 58%,#fff0d9 100%) !important;
-  box-shadow:0 8px 22px rgba(126,75,24,.10);
+  box-shadow:0 7px 18px rgba(126,75,24,.10);
 }
-.nusa-adopted-topline { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
-.nusa-adopted-chip { display:inline-flex; align-items:center; border-radius:999px; padding:6px 12px; background:#ffecd0; color:#a94a14; font-size:.78rem; font-weight:900; }
-.nusa-adopted-stars { display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border-radius:999px; background:#fff; color:#8a5a0a; box-shadow:0 2px 8px #b7791f18; font-weight:900; }
-.nusa-adopted-body { display:grid; grid-template-columns:54px minmax(0,1fr) 142px; gap:14px; align-items:center; }
-.nusa-adopted-icon { width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#ffe9c4,#ffd28a);font-size:1.8rem;box-shadow:inset 0 1px 0 #fff9; }
+.nusa-adopted-topline { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+.nusa-adopted-chip { display:inline-flex; align-items:center; border-radius:999px; padding:5px 11px; background:#ffecd0; color:#a94a14; font-size:.78rem; font-weight:900; }
+.nusa-adopted-stars { display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px; background:#fff; color:#8a5a0a; box-shadow:0 2px 8px #b7791f18; font-weight:900; }
+.nusa-adopted-body { display:grid; grid-template-columns:minmax(0,1fr) 132px; gap:14px; align-items:center; }
+.nusa-adopted-icon { display:none !important; }
 .nusa-adopted-copy { min-width:0; }
 .nusa-adopted-copy h2 { margin:0 0 5px !important; color:#a63f0b !important; font-family:'Fredoka','Nunito',sans-serif; font-size:1.35rem !important; line-height:1.2; }
-.nusa-adopted-copy > p { margin:0 0 9px !important; color:#6f6872; line-height:1.45; font-size:.92rem; }
-.nusa-adopted-motivation { display:flex; flex-direction:column; gap:2px; box-sizing:border-box; padding:7px 10px; border:1px solid #f5d6a8; border-radius:11px; background:#fff5e8; color:#93500e; font-size:.85rem; font-weight:800; line-height:1.35; }
-.nusa-adopted-motivation-label { font-size:.61rem; letter-spacing:.06em; color:#d17a20; }
-.nusa-adopted-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
-.nusa-adopted-chips span { display:inline-flex; align-items:center; padding:5px 10px; border:1px solid #e8e5e7; border-radius:999px; background:#fff; color:#5d5964; font-size:.75rem; font-weight:800; }
-.nusa-adopted-art { width:142px;height:142px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:22px;background:#fff0a9;box-shadow:0 5px 15px rgba(116,77,19,.10); }
-.nusa-adopted-art img { width:100%;height:100%;object-fit:contain;display:block; }
-.nusa-adopted-progress { margin-top:9px; }
-.nusa-adopted-world-card .hero-progress-bar { background:#e8e2f4; }
-.nusa-adopted-world-card .hero-progress-label { font-weight:800; }
-.nusa-adopted-world-card .bh-hero-meta-row { margin-top:5px; }
+.nusa-adopted-copy > p { margin:0 !important; color:#6f6872; line-height:1.4; font-size:.92rem; }
+/* Keep the legacy progress nodes in the DOM because app.js updates them, but hide duplicate detail from this card. */
+.nusa-adopted-motivation,.nusa-adopted-chips,.nusa-adopted-progress,.nusa-adopted-world-card .bh-hero-meta-row { display:none !important; }
+.nusa-adopted-art { width:132px; height:132px; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:20px; background:#fff0a9; box-shadow:0 5px 15px rgba(116,77,19,.10); }
+.nusa-adopted-art img { width:100%; height:100%; object-fit:contain; display:block; }
 @media(max-width:600px) {
  .nusa-adopted-world-card { padding:12px !important; border-radius:18px !important; }
- .nusa-adopted-topline { margin-bottom:8px; }
- .nusa-adopted-body { grid-template-columns:42px minmax(0,1fr) 92px; gap:9px; align-items:start; }
- .nusa-adopted-icon { width:42px;height:42px;border-radius:13px;font-size:1.4rem; }
- .nusa-adopted-copy h2 { font-size:1.08rem !important; }
- .nusa-adopted-copy > p { font-size:.79rem; line-height:1.35; margin-bottom:7px !important; }
- .nusa-adopted-motivation { padding:6px 7px; font-size:.72rem; border-radius:9px; }
- .nusa-adopted-motivation-label { font-size:.54rem; }
- .nusa-adopted-chips { gap:4px; margin-top:6px; }
- .nusa-adopted-chips span { padding:4px 7px; font-size:.64rem; }
- .nusa-adopted-art { width:92px;height:108px;border-radius:16px; }
- .nusa-adopted-progress { margin-top:7px; }
+ .nusa-adopted-topline { margin-bottom:7px; }
+ .nusa-adopted-body { grid-template-columns:minmax(0,1fr) 96px; gap:10px; }
+ .nusa-adopted-copy h2 { font-size:1.08rem !important; margin-bottom:4px !important; }
+ .nusa-adopted-copy > p { font-size:.79rem; line-height:1.35; }
+ .nusa-adopted-art { width:96px; height:102px; border-radius:15px; }
 }
 @media(max-width:380px) {
- .nusa-adopted-body { grid-template-columns:36px minmax(0,1fr) 76px; gap:7px; }
- .nusa-adopted-icon { width:36px;height:36px;font-size:1.2rem; }
- .nusa-adopted-art { width:76px;height:94px; }
+ .nusa-adopted-body { grid-template-columns:minmax(0,1fr) 78px; gap:8px; }
  .nusa-adopted-copy h2 { font-size:1rem !important; }
- .nusa-adopted-copy > p { font-size:.73rem; }
+ .nusa-adopted-copy > p { font-size:.74rem; }
+ .nusa-adopted-art { width:78px; height:88px; border-radius:13px; }
 }
 </style>
 
@@ -218,7 +204,7 @@
           <div class="nusa-adopted-icon" aria-hidden="true">🔢</div>
           <div class="hero-text nusa-adopted-copy">
             <h2>Pilih Level Berhitung</h2>
-            <p>Kumpulkan bintang untuk membuka semua piala keren!</p>
+            <p>Kumpulkan bintang dan buka piala keren!</p>
             <div class="nusa-adopted-motivation">
               <span class="nusa-adopted-motivation-label">✨ SEMANGAT!</span>
               Ayo berhitung! Angka jadi menyenangkan!
