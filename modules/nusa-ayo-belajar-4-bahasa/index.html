@@ -95,14 +95,16 @@
     overflow-y: auto !important;
   }
 
-  /* Matikan padding-bottom ganda dari module-ui.css jika perlu, pertahankan ruang bottom nav */
   body {
     padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
-  /* Jangan paksa .tablet-screen overflow:hidden memotong fixed/sticky */
   .tablet-shell, .tablet-screen {
     overflow: visible !important;
+  }
+
+  #btnBackDashboard, #btnModeBebas, #btnMasukTop, #btnKeluarTop {
+    display: none !important;
   }
 
   #studentApp.kid-world {
@@ -119,11 +121,11 @@
     left: 50% !important;
     right: auto !important;
     transform: translateX(-50%) !important;
-    width: min(var(--nusa-4b-max), calc(100% - 32px)) !important;
+    width: min(var(--nusa-4b-max), calc(100% - 28px)) !important;
     max-width: var(--nusa-4b-max) !important;
     min-height: var(--nusa-4b-header-h) !important;
     height: auto !important;
-    padding: 8px 14px !important;
+    padding: 8px 16px !important;
     margin: 0 !important;
     z-index: 3000 !important;
     display: flex !important;
@@ -200,7 +202,6 @@
     padding: 0 !important;
   }
 
-  /* Tombol ikon saja: ukuran kotak seragam */
   #studentApp .nusa-topbar-actions > button.tb-musik,
   #studentApp .nusa-topbar-actions > button.tb-suara,
   #studentApp .nusa-topbar-actions > a.tb-beranda {
@@ -221,10 +222,7 @@
     flex: 0 0 38px !important;
   }
 
-  /* Pill bintang & tombol teks staf: lebar menyesuaikan isi agar teks tidak terpotong */
-  #studentApp .nusa-topbar-actions > #kidTotalStarsTop,
-  #studentApp .nusa-topbar-actions > #btnBackDashboard,
-  #studentApp .nusa-topbar-actions > #btnModeBebas {
+  #studentApp .nusa-topbar-actions > #kidTotalStarsTop {
     box-sizing: border-box !important;
     width: auto !important;
     min-width: 0 !important;
@@ -244,17 +242,18 @@
   }
 
   #studentApp .kid-scroll-area {
-    width: min(var(--nusa-4b-max), calc(100% - 32px)) !important;
+    width: min(var(--nusa-4b-max), calc(100% - 28px)) !important;
     max-width: var(--nusa-4b-max) !important;
     margin: 0 auto !important;
     padding-top: calc(var(--nusa-4b-header-h) + 16px) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
     padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)) !important;
     scroll-padding-top: calc(var(--nusa-4b-header-h) + 16px) !important;
     overflow: visible !important;
     box-sizing: border-box !important;
   }
 
-  /* Sembunyikan #kidBottomNav kosong agar tidak menambah ruang */
   #kidBottomNav { display: none !important; }
 
   #nusaModuleBottomNav {
@@ -339,9 +338,7 @@
       font-size: 16px !important;
     }
 
-    #studentApp .nusa-topbar-actions > #kidTotalStarsTop,
-    #studentApp .nusa-topbar-actions > #btnBackDashboard,
-    #studentApp .nusa-topbar-actions > #btnModeBebas {
+    #studentApp .nusa-topbar-actions > #kidTotalStarsTop {
       height: 34px !important;
       min-height: 34px !important;
       padding: 0 8px !important;
@@ -423,8 +420,8 @@
         </div>
 
         <div class="nusa-topbar-actions">
-          <button id="btnBackDashboard" class="tb-pill tb-indigo" onclick="kembaliKeDashboardStaff()" style="display:none;">← Guru</button>
-          <button id="btnModeBebas" class="tb-pill tb-amber" onclick="toggleModeBebas()" style="display:none;">🔓 Bebas</button>
+          <button id="btnBackDashboard" class="tb-pill tb-indigo" onclick="kembaliKeDashboardStaff()" style="display:none !important;display:none;">← Guru</button>
+          <button id="btnModeBebas" class="tb-pill tb-amber" onclick="toggleModeBebas()" style="display:none !important;display:none;">🔓 Bebas</button>
           <button id="btnMasukTop" class="tb-pill tb-masuk" onclick="bukaModalLogin()" style="display:none;">🔐 Masuk</button>
           <button id="btnKeluarTop" class="tb-pill tb-keluar" onclick="logout()" style="display:none;">🚪 Keluar</button>
           <button id="btnMusikBeranda" class="tb-pill tb-musik" type="button" onclick="toggleMusikBeranda()" aria-label="Musik" title="Musik">🎵</button>
@@ -1850,7 +1847,7 @@
     aktifkanSesi(sesiDariHub);
     if (hubSess.role === 'guru' || hubSess.role === 'admin') {
       const btnModeBebas = document.getElementById('btnModeBebas');
-      if (btnModeBebas) btnModeBebas.style.display = 'inline-flex';
+      if (btnModeBebas) btnModeBebas.style.display = 'none';
       modeBebas = true;
     }
     sinkronkanDariServer(false);
