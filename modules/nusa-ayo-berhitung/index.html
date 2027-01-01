@@ -76,43 +76,6 @@
 @media(prefers-reduced-motion:reduce){.nusa-adopted-art img{animation:none}}
 </style>
 
-
-<style id="nusa-header-icons-unified-v1">
-/* DEV-only: samakan ukuran dan bentuk tombol Musik, Suara, Beranda tanpa mengubah handler */
-.topbar-right > #btnMusic,
-.topbar-right > #btnSfx,
-.topbar-right > a[aria-label="Kembali ke Hub NUSA"],
-.nusa-topbar-actions > #btnMusikBeranda,
-.nusa-topbar-actions > .tb-suara,
-.nusa-topbar-actions > a.tb-beranda,
-.topbar-actions > #btnMusik,
-.topbar-actions > #btnSuara,
-.topbar-actions > a[aria-label="Kembali ke Hub NUSA"] {
-  box-sizing:border-box !important; width:40px !important; min-width:40px !important; max-width:40px !important;
-  height:40px !important; min-height:40px !important; max-height:40px !important;
-  padding:0 !important; margin:0; display:inline-flex !important; align-items:center !important; justify-content:center !important;
-  border-radius:13px !important; font-size:20px !important; line-height:1 !important; gap:0 !important;
-  text-decoration:none !important; flex:0 0 40px !important; vertical-align:middle;
-  border:1px solid rgba(128,145,165,.28) !important; box-shadow:0 2px 0 rgba(45,55,72,.10);
-}
-.topbar-right > #btnMusic, .topbar-right > #btnSfx,
-.topbar-right > a[aria-label="Kembali ke Hub NUSA"],
-.nusa-topbar-actions > #btnMusikBeranda, .nusa-topbar-actions > .tb-suara,
-.nusa-topbar-actions > a.tb-beranda, .topbar-actions > #btnMusik,
-.topbar-actions > #btnSuara, .topbar-actions > a[aria-label="Kembali ke Hub NUSA"] {
-  color:#4c4b75 !important; background:rgba(255,255,255,.94) !important;
-}
-@media (max-width:600px) {
- .topbar-right > #btnMusic, .topbar-right > #btnSfx,
- .topbar-right > a[aria-label="Kembali ke Hub NUSA"],
- .nusa-topbar-actions > #btnMusikBeranda, .nusa-topbar-actions > .tb-suara,
- .nusa-topbar-actions > a.tb-beranda, .topbar-actions > #btnMusik,
- .topbar-actions > #btnSuara, .topbar-actions > a[aria-label="Kembali ke Hub NUSA"] {
-   width:36px !important; min-width:36px !important; max-width:36px !important; height:36px !important; min-height:36px !important; max-height:36px !important; flex-basis:36px !important; border-radius:12px !important; font-size:18px !important;
- }
-}
-</style>
-
 </head>
 <body>
   <!-- Musik Latar Beranda -->
@@ -405,6 +368,23 @@
   document.addEventListener('visibilitychange', syncStars);
 })();
 </script>
-
+<script src="../../shared/nusa-certificates.js?v=1"></script>
+<script id="nusa-cert-module-hook">
+(function () {
+  if (!window.NusaCertificates || typeof window.NusaCertificates.bindModal !== 'function') return;
+  window.NusaCertificates.bindModal({
+    moduleKey: 'berhitung',
+    modalSelector: '#trophyModal',
+    triggerSelector: '#btnTrophy',
+    readStatus: function () {
+      var m = (document.getElementById('bhHeroLevelsDone')?.textContent || '').match(/(\d+)\s*\/\s*(\d+)/);
+      var done = m ? parseInt(m[1], 10) : 0;
+      var total = m ? parseInt(m[2], 10) : 11;
+      var stars = parseInt(document.getElementById('starCount')?.textContent || '0', 10) || 0;
+      return { unlocked: total > 0 && done >= total, doneLevels: done, totalLevels: total, stars: stars };
+    }
+  });
+})();
+</script>
 </body>
 </html>
