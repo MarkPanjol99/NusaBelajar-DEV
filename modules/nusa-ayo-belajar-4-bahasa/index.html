@@ -2101,10 +2101,10 @@ html, body {
 
 
 
-<style id="nusa-v24-submodule-halfbody-mascots">
+<style id="nusa-v25-submodule-halfbody-mascots-larger">
 /* DEV V24: potret setengah badan, meniru ukuran karakter pada kartu modul */
 #kidMapView .nusa-level-banner .nlb-avatar {
-  width:118px!important; min-width:118px!important; height:112px!important;
+  width:132px!important; min-width:132px!important; height:124px!important;
   display:flex!important; align-items:flex-end!important; justify-content:center!important;
   overflow:hidden!important; background:transparent!important; border:0!important;
   box-shadow:none!important; border-radius:0!important; flex-shrink:0!important;
@@ -2116,13 +2116,272 @@ html, body {
   animation:nusaSubmoduleMascotFloat 3.5s ease-in-out infinite;
 }
 @media(max-width:600px) {
-  #kidMapView .nusa-level-banner .nlb-avatar {width:98px!important;min-width:98px!important;height:98px!important}
+  #kidMapView .nusa-level-banner .nlb-avatar {width:110px!important;min-width:110px!important;height:106px!important}
 }
 @media(max-width:380px) {
-  #kidMapView .nusa-level-banner .nlb-avatar {width:86px!important;min-width:86px!important;height:90px!important}
+  #kidMapView .nusa-level-banner .nlb-avatar {width:96px!important;min-width:96px!important;height:98px!important}
 }
 @media(prefers-reduced-motion:reduce) {
   #kidMapView .nusa-level-banner .nlb-avatar .nusa-language-mascot {animation:none!important}
+}
+</style>
+
+
+<style id="nusa-v26-mobile-topbar-compact">
+/* DEV V26: topbar HP diringkas satu baris, mengikuti proporsi NUSA Ayo Berhitung */
+@media (max-width: 720px) {
+  #studentApp .nusa-topbar,
+  body #studentApp .nusa-topbar {
+    position: fixed !important;
+    top: 8px !important;
+    left: 16px !important;
+    right: 16px !important;
+    width: calc(100% - 32px) !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 9px 10px !important;
+    margin: 0 !important;
+    transform: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 7px !important;
+    box-sizing: border-box !important;
+    border-radius: 18px !important;
+    background: rgba(246, 253, 255, .96) !important;
+    border: 1px solid rgba(255,255,255,.92) !important;
+    box-shadow: 0 4px 14px rgba(45,55,90,.10) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  #studentApp .nusa-topbar .nusa-brand {
+    display: flex !important;
+    align-items: center !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    gap: 7px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #studentApp .nusa-topbar .nusa-logo-badge {
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    flex: 0 0 36px !important;
+  }
+  #studentApp .nusa-topbar .nusa-logo-badge img,
+  #studentApp .nusa-topbar .nusa-img-icon {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  #studentApp .nusa-topbar .nusa-brand-title {
+    display: block !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    font-size: 13px !important;
+    line-height: 1.15 !important;
+    font-weight: 950 !important;
+    margin: 0 !important;
+  }
+  #studentApp .nusa-topbar .nusa-brand-sub {
+    display: none !important;
+  }
+  #studentApp .nusa-topbar .nusa-topbar-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 4px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #studentApp .nusa-topbar-actions > #btnMusikBeranda,
+  #studentApp .nusa-topbar-actions > .tb-suara,
+  #studentApp .nusa-topbar-actions > #kidTotalStarsTop,
+  #studentApp .nusa-topbar-actions > .tb-star,
+  #studentApp .nusa-topbar-actions > a.tb-beranda {
+    box-sizing: border-box !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex: 0 0 34px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 11px !important;
+    font-size: 17px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+  #studentApp .nusa-topbar-actions > .tb-star,
+  #studentApp .nusa-topbar-actions > #kidTotalStarsTop {
+    font-size: 12px !important;
+    font-weight: 900 !important;
+  }
+  #studentApp .kid-scroll-area {
+    padding-top: 82px !important;
+    scroll-padding-top: 82px !important;
+  }
+}
+@media (max-width: 380px) {
+  #studentApp .nusa-topbar {
+    left: 10px !important;
+    right: 10px !important;
+    width: calc(100% - 20px) !important;
+    padding: 8px !important;
+    gap: 5px !important;
+  }
+  #studentApp .nusa-topbar .nusa-logo-badge {
+    width: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    flex-basis: 32px !important;
+  }
+  #studentApp .nusa-topbar .nusa-brand-title { font-size: 12px !important; }
+  #studentApp .nusa-topbar-actions { gap: 3px !important; }
+  #studentApp .nusa-topbar-actions > #btnMusikBeranda,
+  #studentApp .nusa-topbar-actions > .tb-suara,
+  #studentApp .nusa-topbar-actions > #kidTotalStarsTop,
+  #studentApp .nusa-topbar-actions > .tb-star,
+  #studentApp .nusa-topbar-actions > a.tb-beranda {
+    width: 31px !important; min-width: 31px !important; max-width: 31px !important;
+    height: 33px !important; min-height: 33px !important; max-height: 33px !important;
+    flex-basis: 31px !important; font-size: 15px !important;
+  }
+}
+</style>
+
+
+<style id="nusa-v27-mobile-submodule-cards-compact">
+/* DEV V27: kartu materi/submodul dibuat lebih pendek dan mendatar di HP */
+@media (max-width: 600px) {
+  #kidMapView #petaJalan {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+  }
+  #kidMapView #petaJalan .nusa-level-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto auto !important;
+    gap: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 10px 12px 9px !important;
+    margin: 0 !important;
+    border-radius: 17px !important;
+    text-align: left !important;
+    box-shadow: 0 3px 0 var(--level-shadow), 0 5px 10px rgba(45,54,94,.07) !important;
+  }
+  #kidMapView #petaJalan .nusa-level-card .nlc-top {
+    grid-row: 1 !important;
+    margin: 0 0 6px !important;
+    min-height: 22px !important;
+    gap: 6px !important;
+  }
+  #kidMapView #petaJalan .nusa-level-card .nlc-pill {
+    min-height: 21px !important;
+    padding: 3px 8px !important;
+    font-size: .62rem !important;
+  }
+  #kidMapView #petaJalan .nusa-level-card .nlc-arrow,
+  #kidMapView #petaJalan .nusa-level-card .nlc-star-done {
+    min-width: 25px !important;
+    min-height: 25px !important;
+    border-radius: 9px !important;
+    font-size: .8rem !important;
+  }
+  #kidMapView #petaJalan .nusa-level-card .nlc-body {
+    grid-row: 2 !important;
+    display: grid !important;
+    grid-template-columns: 42px minmax(0, 1fr) !important;
+    gap: 9px !important;
+    align-items: center !important;
+  }
+  #kidMapView #petaJalan .nusa-level-card .nlc-icon {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 12px !important;
+    font-size: 1.45rem !important;
+  }
+  #kidMapView #petaJalan .nusa-level-card .nlc-title {
+    font-size: .84rem !important;
+    line-height: 1.18 !important;
+    font-weight: 950 !important;
+  }
+  #kidMapView #petaJalan .nusa-level-card .nlc-sub {
+    margin-top: 3px !important;
+    font-size: .66rem !important;
+    line-height: 1.22 !important;
+  }
+  #kidMapView #petaJalan .nusa-level-card .nlc-preview-strip {
+    grid-row: 3 !important;
+    margin: 7px 0 0 51px !important;
+    min-height: 0 !important;
+    gap: 4px !important;
+  }
+  #kidMapView #petaJalan .nusa-level-card .nlc-mini-chip,
+  #kidMapView #petaJalan .nusa-level-card .nlc-last-tag {
+    padding: 3px 6px !important;
+    border-radius: 7px !important;
+    font-size: .53rem !important;
+    line-height: 1.1 !important;
+  }
+  #kidMapView #petaJalan .nusa-level-card .nlc-prog-track {
+    grid-row: 4 !important;
+    height: 5px !important;
+    margin: 8px 0 0 51px !important;
+    width: calc(100% - 51px) !important;
+  }
+}
+@media (max-width: 380px) {
+  #kidMapView #petaJalan .nusa-level-card {
+    padding: 9px 10px 8px !important;
+    border-radius: 15px !important;
+  }
+  #kidMapView #petaJalan .nusa-level-card .nlc-body {
+    grid-template-columns: 38px minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+  #kidMapView #petaJalan .nusa-level-card .nlc-icon {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 1.3rem !important;
+  }
+  #kidMapView #petaJalan .nusa-level-card .nlc-preview-strip {
+    margin-left: 46px !important;
+  }
+  #kidMapView #petaJalan .nusa-level-card .nlc-prog-track {
+    margin-left: 46px !important;
+    width: calc(100% - 46px) !important;
+  }
 }
 </style>
 
