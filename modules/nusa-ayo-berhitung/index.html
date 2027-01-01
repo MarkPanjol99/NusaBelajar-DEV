@@ -16,16 +16,16 @@
   <script src="../../shared/progress_sync.js?v=20"></script>
   <script>window.checkNusaAccess('berhitung', '../../index.html');</script>
 
-<style id="nusa-adopted-home-card-style-v3">
-/* DEV V3: rich but compact home-card styling; keep original animated art and existing JS hooks. */
+<style id="nusa-adopted-home-card-style-v5">
+/* DEV V5: balanced card design with a tighter mobile layout; preserve existing JS hooks. */
 .nusa-adopted-world-card{
  display:block!important;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
- padding:16px 18px 15px!important;border:1px solid #f3d8b4;border-radius:25px!important;
+ padding:20px 18px 17px!important;border:1px solid #f3d8b4;border-radius:25px!important;
  background:radial-gradient(circle at 92% 16%,rgba(255,222,112,.38),transparent 27%),linear-gradient(125deg,#fffaf1 0%,#fff4e3 58%,#ffefd5 100%)!important;
  box-shadow:0 8px 0 #a9441e,0 13px 25px rgba(122,66,23,.14);margin-bottom:24px;
 }
 .nusa-adopted-world-card:before{content:"";position:absolute;z-index:-1;width:190px;height:190px;border-radius:50%;right:-78px;top:40px;background:rgba(255,224,106,.18)}
-.nusa-adopted-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.nusa-adopted-topline{display:none!important}
 .nusa-adopted-chip{display:inline-flex;align-items:center;border-radius:999px;padding:6px 13px;background:linear-gradient(135deg,#ffe8c3,#ffdda8);border:1px solid #f7d7a4;color:#984318;font-size:.82rem;font-weight:900;box-shadow:0 2px 0 rgba(174,94,30,.08)}
 .nusa-adopted-stars{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border:1px solid #f7e8bd;border-radius:999px;background:rgba(255,255,255,.94);color:#85540b;box-shadow:0 3px 9px rgba(183,121,31,.10);font-weight:900}
 .nusa-adopted-body{display:grid;grid-template-columns:minmax(0,1fr) 142px;gap:16px;align-items:center}
@@ -47,27 +47,31 @@
 .nusa-adopted-art img{width:100%;height:100%;object-fit:contain;display:block;animation:nusaArtFloat 3.6s ease-in-out infinite;transform-origin:center bottom}
 @keyframes nusaArtFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media(max-width:600px){
- .nusa-adopted-world-card{padding:14px 13px 13px!important;border-radius:22px!important;margin-bottom:22px}
- .nusa-adopted-topline{margin-bottom:9px}
- .nusa-adopted-body{grid-template-columns:minmax(0,1fr) 104px;gap:10px}
- .nusa-adopted-copy h2{font-size:1.13rem!important;margin-bottom:5px!important}
- .nusa-adopted-copy>p{font-size:.81rem;line-height:1.36}
- .nusa-adopted-motivation{margin-top:8px;padding:8px 9px;font-size:.75rem;border-radius:11px}
- .nusa-adopted-motivation-label{font-size:.62rem}
- .nusa-adopted-chips{gap:5px;margin-top:8px}
- .nusa-adopted-chips span{padding:4px 8px;font-size:.68rem}
- .nusa-adopted-progress{margin-top:9px;gap:7px}
- .nusa-adopted-progress .hero-progress-label{font-size:.67rem}
- .nusa-adopted-art{width:104px;height:116px;border-radius:17px}
- .nusa-adopted-world-card .bh-hero-levels-pill{font-size:.62rem}
+ .nusa-adopted-world-card{padding:14px 12px 12px!important;border-radius:20px!important;margin-bottom:16px;box-shadow:0 5px 0 #a9441e,0 9px 17px rgba(122,66,23,.12)}
+ .nusa-adopted-topline{display:none!important}
+ .nusa-adopted-body{grid-template-columns:minmax(0,1fr) 92px;gap:9px}
+ .nusa-adopted-copy h2{font-size:1.08rem!important;line-height:1.15;margin:0 0 4px!important}
+ .nusa-adopted-copy>p{font-size:.77rem;line-height:1.3}
+ .nusa-adopted-motivation{margin-top:7px;padding:7px 8px;font-size:.70rem;border-radius:10px;line-height:1.28}
+ .nusa-adopted-motivation-label{font-size:.58rem;margin-bottom:1px}
+ .nusa-adopted-chips{gap:4px;margin-top:7px}
+ .nusa-adopted-chips span{padding:3px 6px;font-size:.62rem;line-height:1.2}
+ .nusa-adopted-progress{margin-top:7px;gap:6px}
+ .nusa-adopted-progress .hero-progress-bar{height:6px}
+ .nusa-adopted-progress .hero-progress-label{font-size:.61rem}
+ .nusa-adopted-art{width:92px;height:104px;border-radius:15px}
+ .nusa-adopted-world-card .bh-hero-levels-pill{font-size:.58rem;padding:3px 6px}
+ .nusa-adopted-world-card .bh-hero-meta-row{margin-top:4px}
 }
 @media(max-width:380px){
- .nusa-adopted-body{grid-template-columns:minmax(0,1fr) 86px;gap:8px}
- .nusa-adopted-copy h2{font-size:1.02rem!important}
- .nusa-adopted-copy>p{font-size:.75rem}
- .nusa-adopted-motivation{font-size:.7rem;padding:7px 8px}
- .nusa-adopted-art{width:86px;height:98px;border-radius:14px}
- .nusa-adopted-chips span{font-size:.63rem;padding:4px 7px}
+ .nusa-adopted-world-card{padding:12px 10px 10px!important}
+ .nusa-adopted-body{grid-template-columns:minmax(0,1fr) 78px;gap:7px}
+ .nusa-adopted-copy h2{font-size:1rem!important}
+ .nusa-adopted-copy>p{font-size:.72rem}
+ .nusa-adopted-motivation{font-size:.66rem;padding:6px 7px}
+ .nusa-adopted-chips span{font-size:.58rem;padding:3px 5px}
+ .nusa-adopted-art{width:78px;height:90px;border-radius:13px}
+ .nusa-adopted-progress .hero-progress-label{font-size:.57rem}
 }
 @media(prefers-reduced-motion:reduce){.nusa-adopted-art img{animation:none}}
 </style>
@@ -216,15 +220,11 @@
     <!-- 2. HALAMAN MENU PILIH LEVEL -->
     <main id="menuView" class="view">
       <section class="hero-card compact-hero mod-hero-orange nusa-adopted-world-card">
-        <div class="nusa-adopted-topline">
-          <span class="nusa-adopted-chip">11 Materi</span>
-          <span class="nusa-adopted-stars">⭐ <b id="nusaAdoptedStarCount">0</b></span>
-        </div>
         <div class="nusa-adopted-body">
           <div class="nusa-adopted-icon" aria-hidden="true">🔢</div>
           <div class="hero-text nusa-adopted-copy">
-            <h2>Pilih Level Berhitung</h2>
-            <p>Kumpulkan bintang dan buka piala keren!</p>
+            <h2>Mulai Berhitung</h2>
+            <p>Yuk, jelajahi angka dan kumpulkan bintang sambil belajar!</p>
             <div class="nusa-adopted-motivation">
               <span class="nusa-adopted-motivation-label">✨ SEMANGAT!</span>
               Ayo berhitung! Angka jadi menyenangkan!
