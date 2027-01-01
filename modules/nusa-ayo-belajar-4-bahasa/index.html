@@ -489,6 +489,59 @@ body #studentApp section.nusa-mod-banner.nusa-v5-card {
 }
 </style>
 
+
+<style id="nusa-v6-banner-compact-match-modules">
+/* DEV V6: banner ringkas, tidak melebar penuh di desktop; setara lebar satu kartu bahasa. */
+html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: calc((100% - 22px) / 2) !important;
+  max-width: 700px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 20px 18px 17px !important;
+  margin: 0 auto 22px !important;
+  grid-column: auto !important;
+  justify-self: center !important;
+  align-self: auto !important;
+  flex: 0 1 auto !important;
+}
+html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-body {
+  width: 100% !important;
+  min-height: 0 !important;
+  grid-template-columns: minmax(0, 1fr) 120px !important;
+  gap: 14px !important;
+}
+html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-art {
+  width: 120px !important;
+  height: 126px !important;
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card {
+    width: min(68%, 700px) !important;
+  }
+}
+@media (max-width: 760px) {
+  html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    padding: 14px 12px 12px !important;
+    margin: 0 0 16px !important;
+  }
+  html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-body {
+    min-height: 0 !important;
+    grid-template-columns: minmax(0, 1fr) 88px !important;
+    gap: 10px !important;
+  }
+  html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-art {
+    width: 88px !important;
+    height: 96px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <audio id="bgMusic" src="../../assets/musik_beranda.mp3" loop preload="auto"></audio>
