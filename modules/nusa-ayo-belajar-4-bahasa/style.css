@@ -199,10 +199,7 @@ button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
 
 @media (max-width: 720px) {
   .nusa-modules-grid { grid-template-columns: 1fr; gap: 14px; }
-  .nusa-topbar { flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
-  .nusa-brand-sub { display: none; }
-  .nusa-topbar-actions { width: 100%; gap: 5px; }
-  .tb-pill { padding: 5px 9px; font-size: 0.74rem; }
+.nusa-brand-sub { display: none; }
 }
 @media (max-width: 600px) {
   .nusa-level-banner { padding: 14px; gap: 12px; }
