@@ -486,44 +486,6 @@ html, body {
   }
 }
 </style>
-
-<style id="nusa-v15-banner-one-card-cascade-fix">
-/* DEV V15: override ditempatkan setelah seluruh CSS lama agar tidak tertimpa aturan V12/V13.
-   PC: selebar satu kartu bahasa. Tablet: lebih ringkas. HP: penuh mengikuti area konten. */
-@media (min-width: 1101px) {
-  body #studentApp section.nusa-mod-banner.nusa-v5-card {
-    box-sizing: border-box !important;
-    display: block !important;
-    width: min(calc((100% - 22px) / 2), 700px) !important;
-    max-width: 700px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    flex: 0 0 auto !important;
-    align-self: center !important;
-  }
-}
-@media (min-width: 761px) and (max-width: 1100px) {
-  body #studentApp section.nusa-mod-banner.nusa-v5-card {
-    box-sizing: border-box !important;
-    width: min(76%, 700px) !important;
-    max-width: 700px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    flex: 0 0 auto !important;
-    align-self: center !important;
-  }
-}
-@media (max-width: 760px) {
-  body #studentApp section.nusa-mod-banner.nusa-v5-card {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-}
-</style>
-
 </head>
 <body>
 <audio id="bgMusic" src="../../assets/musik_beranda.mp3" loop preload="auto"></audio>
