@@ -744,7 +744,7 @@ html, body {
           <div id="bh4MapResumeBanner" style="display:none;"></div>
           <div id="bh4MapFilterBar" class="bh4-map-filterbar" style="display:none;">
             <div id="bh4MapFilterChips" class="bh4-map-filterchips"></div>
-            <label class="bh4-map-search"><span aria-hidden="true">🔍</span><input id="bh4MapSearchInput" type="search" placeholder="Cari materi Bahasa Indonesia..." autocomplete="off" /></label>
+            <label class="bh4-map-search"><span aria-hidden="true">🔍</span><input id="bh4MapSearchInput" type="search" placeholder="Cari materi..." autocomplete="off" /></label>
           </div>
           <nav id="bh4LevelPills" class="bh4-level-pills" aria-label="Pilih Level Cepat"></nav>
           <div class="nusa-level-grid" id="petaJalan"></div>
@@ -1331,6 +1331,12 @@ html, body {
   }
 
   function pilihKategori(kat) {
+    if (kategoriAktif !== kat) {
+      bh4MapFilter = 'all';
+      bh4MapQuery = '';
+      const search = document.getElementById('bh4MapSearchInput');
+      if (search) search.value = '';
+    }
     kategoriAktif = kat;
     document.getElementById('portalIndo').classList.toggle('active', kat === 'indo');
     document.getElementById('portalInggris').classList.toggle('active', kat === 'inggris');
@@ -1629,29 +1635,30 @@ html, body {
   let bh4MapQuery = '';
   function renderBh4MapControls(modulList) {
     const mapView = document.getElementById('kidMapView');
-    const isIndo = kategoriAktif === 'indo';
-    if (mapView) mapView.classList.toggle('map-theme-indo', isIndo);
+    if (mapView) mapView.classList.add('map-theme-indo');
     const resume = document.getElementById('bh4MapResumeBanner');
     const bar = document.getElementById('bh4MapFilterBar');
     if (!resume || !bar) return;
-    resume.style.display = isIndo ? 'block' : 'none';
-    bar.style.display = isIndo ? 'flex' : 'none';
-    if (!isIndo) return;
-    const st = bacaStateAktivitas();
+    resume.style.display = 'block';
+    bar.style.display = 'flex';
+
+    const langNames = {indo:'Bahasa Indonesia', inggris:'Bahasa Inggris', jawa:'Bahasa Jawa', arab:'Bahasa Arab'};
+    const langName = langNames[kategoriAktif] || 'Bahasa Indonesia';
     const nextIdx = Math.max(0, modulList.findIndex(m => getBintangAktif(m.id) === 0));
     const nextMod = modulList[nextIdx] || modulList[0];
     const done = modulList.filter(m => getBintangAktif(m.id) > 0).length;
-    resume.innerHTML = `<div class="bh4-map-resume" role="button" tabindex="0"><div class="bh4-map-resume-thumb">${(nextMod && nextMod.ikon) || '📘'}</div><div class="bh4-map-resume-info"><span class="bh4-map-resume-pill">📚 Lanjutkan 4 Bahasa</span><div class="bh4-map-resume-title">${nextMod ? String(nextMod.judul || 'Bahasa Indonesia').replace(/^Dasar\s*:\s*/i,'').replace(/^Level\s*\d+\s*:\s*/i,'') : 'Bahasa Indonesia'}</div><div class="bh4-map-resume-sub">${done} / ${modulList.length} modul selesai · Ketuk untuk lanjut</div></div><span class="bh4-map-resume-btn">Lanjutkan →</span></div>`;
+    resume.innerHTML = `<div class="bh4-map-resume" role="button" tabindex="0"><div class="bh4-map-resume-thumb">${(nextMod && nextMod.ikon) || '📘'}</div><div class="bh4-map-resume-info"><span class="bh4-map-resume-pill">📚 Lanjutkan ${langName}</span><div class="bh4-map-resume-title">${nextMod ? String(nextMod.judul || langName).replace(/^Dasar\s*:\s*/i,'').replace(/^Level\s*\d+\s*:\s*/i,'') : langName}</div><div class="bh4-map-resume-sub">${done} / ${modulList.length} modul selesai · Ketuk untuk lanjut</div></div><span class="bh4-map-resume-btn">Lanjutkan →</span></div>`;
     const resumeCard = resume.querySelector('.bh4-map-resume');
     const resumeAction = () => { if (nextMod) klikModul(nextIdx, false); };
     resumeCard.onclick = resumeAction;
     resumeCard.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); resumeAction(); } };
+
     const chips = document.getElementById('bh4MapFilterChips');
     const defs = [
-      {id:'all',label:'Semua',count:modulList.length},
+      {id:'all',label:'Semua Materi',count:modulList.length},
       {id:'dasar',label:'Dasar',count:modulList.filter((m,i)=>i===0).length},
-      {id:'suku',label:'Suku Kata',count:modulList.filter((m,i)=>i>=1&&i<=3).length},
-      {id:'kosakata',label:'Kosakata',count:modulList.filter((m,i)=>i>=4&&i<=7).length},
+      {id:'suku',label:kategoriAktif === 'indo' ? 'Suku Kata' : 'Level 1–3',count:modulList.filter((m,i)=>i>=1&&i<=3).length},
+      {id:'kosakata',label:kategoriAktif === 'indo' ? 'Kosakata' : 'Level 4–7',count:modulList.filter((m,i)=>i>=4&&i<=7).length},
       {id:'lanjutan',label:'Lanjutan',count:modulList.filter((m,i)=>i>=8).length}
     ];
     chips.innerHTML = defs.map(d=>`<button type="button" class="bh4-map-filterchip${bh4MapFilter===d.id?' is-active':''}" data-map-filter="${d.id}">${d.label} <b>${d.count}</b></button>`).join('');
@@ -1663,7 +1670,7 @@ html, body {
   }
   function applyBh4MapFilters() {
     const mapView = document.getElementById('kidMapView');
-    if (!mapView || !mapView.classList.contains('map-theme-indo')) return;
+    if (!mapView) return;
     let visible = 0;
     document.querySelectorAll('#petaJalan .nusa-level-card').forEach(card=>{
       const showCat = bh4MapFilter === 'all' || card.dataset.mapCategory === bh4MapFilter;
