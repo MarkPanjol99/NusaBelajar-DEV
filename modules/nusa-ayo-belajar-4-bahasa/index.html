@@ -118,6 +118,21 @@
 }
 </style>
 
+
+<style id="nusa-4bahasa-header-icon-fix-v3">
+/* DEV V3: header submodul 4 Bahasa memakai ikon saja; status musik tetap aksesibel */
+.tb-pill.tb-musik, .tb-pill.tb-suara, .tb-pill.tb-beranda {
+  box-sizing:border-box !important; width:40px !important; min-width:40px !important; max-width:40px !important;
+  height:40px !important; min-height:40px !important; max-height:40px !important; padding:0 !important;
+  display:inline-flex !important; align-items:center !important; justify-content:center !important; gap:0 !important;
+  border-radius:13px !important; line-height:1 !important; flex:0 0 40px !important; text-decoration:none !important;
+}
+@media(max-width:600px) { .tb-pill.tb-musik, .tb-pill.tb-suara, .tb-pill.tb-beranda {
+  width:36px !important; min-width:36px !important; max-width:36px !important; height:36px !important;
+  min-height:36px !important; max-height:36px !important; flex-basis:36px !important; border-radius:12px !important; font-size:18px !important;
+} }
+</style>
+
 </head>
 <body>
 <audio id="bgMusic" src="../../assets/musik_beranda.mp3" loop preload="auto"></audio>
@@ -1456,12 +1471,7 @@
 
   let musikAktif = localStorage.getItem('nusa_musik_aktif') !== '0';
   function sedangDiKuis() { const qb = document.getElementById('quizBox'); return Boolean(qb && qb.style.display === 'block'); }
-  function updateTombolMusik() {
-    const btn = document.getElementById('btnMusikBeranda');
-    if (!btn) return;
-    btn.classList.toggle('is-playing', musikAktif);
-    btn.innerText = musikAktif ? '🎵 Musik ON' : '🎵 Musik OFF';
-  }
+  function updateTombolMusik() { const btn = document.getElementById('btnMusikBeranda'); if (!btn) return; btn.classList.toggle('is-playing', musikAktif); btn.textContent = '🎵'; btn.setAttribute('aria-label', musikAktif ? 'Matikan musik' : 'Nyalakan musik'); btn.title = musikAktif ? 'Musik aktif' : 'Musik nonaktif'; }
   function jedaMusikUntukKuis() { const bg = document.getElementById('bgMusic'); if (bg) bg.pause(); }
   function lanjutkanMusikBeranda() {
     const bg = document.getElementById('bgMusic'); updateTombolMusik();
