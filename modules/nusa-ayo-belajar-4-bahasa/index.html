@@ -80,29 +80,6 @@
 }
 @media(prefers-reduced-motion:reduce){.nusa-v5-art img{animation:none}}
 </style>
-
-<style id="nusa-v14-banner-one-card-width">
-/* DEV V14: banner pembuka dibuat selebar satu kartu bahasa di PC; layar kecil tetap penuh. */
-.nusa-mod-banner.nusa-v5-card {
-  box-sizing: border-box !important;
-  width: calc((100% - 22px) / 2) !important;
-  max-width: 700px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-@media (max-width: 760px) {
-  .nusa-mod-banner.nusa-v5-card {
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-}
-@media (min-width: 761px) and (max-width: 1100px) {
-  .nusa-mod-banner.nusa-v5-card {
-    width: min(68%, 700px) !important;
-  }
-}
-</style>
-
 <style id="nusa-header-icons-unified-v1">
 /* DEV-only: samakan ukuran dan bentuk tombol Musik, Suara, Beranda tanpa mengubah handler */
 .topbar-right > #btnMusic,
@@ -465,75 +442,84 @@ html, body {
 }
 </style>
 
-
-
-
-<style id="nusa-v17-banner-adopt-reading-width">
-/* DEV V17: adopsi lebar banner modul Ayo Membaca.
-   Banner mengikuti lebar area konten; kartu bahasa tidak disentuh. */
-body #studentApp section.nusa-mod-banner.nusa-v5-card {
+<style id="nusa-v18-home-topbar-banner-alignment">
+/* DEV V18: aturan tunggal untuk menyelaraskan topbar dan banner beranda 4 Bahasa.
+   Hanya mengatur tampilan; tidak mengubah handler, materi, progres, atau data. */
+#studentApp > .nusa-topbar {
   box-sizing: border-box !important;
-  display: block !important;
   width: 100% !important;
-  max-width: 1200px !important;
+  min-height: 60px;
+  padding: 10px 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+#studentApp > .nusa-topbar .nusa-brand { flex: 0 1 auto; min-width: 0; }
+#studentApp > .nusa-topbar .nusa-logo-badge { width: 40px; height: 40px; flex: 0 0 40px; }
+#studentApp > .nusa-topbar .nusa-brand-title { font-size: 1.05rem; line-height: 1.1; }
+#studentApp > .nusa-topbar .nusa-topbar-actions { flex: 0 0 auto; }
+#studentApp > .kid-scroll-area {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 960px !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  flex: 0 1 auto !important;
-  align-self: stretch !important;
+  padding: 20px 18px 40px !important;
 }
-@media (max-width: 760px) {
-  body #studentApp section.nusa-mod-banner.nusa-v5-card {
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-}
-</style>
-
-
-<style id="nusa-v7-banner-match-ayo-baca-width">
-/* DEV V7: match banner width to Ayo Baca content container; not viewport-wide, not half-width. */
-html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card {
+#studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card {
   box-sizing: border-box !important;
   display: block !important;
-  width: min(100%, 1200px) !important;
-  max-width: 1200px !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  height: auto !important;
-  padding: 20px 20px 18px !important;
-  margin: 0 auto 22px !important;
-  grid-column: 1 / -1 !important;
-  justify-self: center !important;
-  align-self: stretch !important;
-  flex: 0 1 1200px !important;
-}
-html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-body {
   width: 100% !important;
-  min-height: 0 !important;
-  grid-template-columns: minmax(0, 1fr) 136px !important;
-  gap: 18px !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 0 24px !important;
+  align-self: auto !important;
 }
-html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-art {
-  width: 136px !important;
-  height: 142px !important;
+#studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card > .nusa-v5-body {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 142px !important;
+  align-items: center !important;
+  gap: 16px !important;
+  min-width: 0;
 }
-@media (max-width: 760px) {
-  html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card {
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 14px 12px 12px !important;
-    margin: 0 0 16px !important;
-    grid-column: 1 / -1 !important;
+#studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-copy { min-width: 0; }
+@media (max-width: 720px) {
+  #studentApp > .nusa-topbar {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    padding: 8px 10px !important;
   }
-  html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-body {
-    min-height: 0 !important;
-    grid-template-columns: minmax(0, 1fr) 88px !important;
+  #studentApp > .nusa-topbar .nusa-brand-sub { display: none; }
+  #studentApp > .nusa-topbar .nusa-topbar-actions {
+    width: 100%;
+    flex: 1 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+  #studentApp > .nusa-topbar .tb-pill { padding: 5px 9px; font-size: .74rem; }
+  #studentApp > .kid-scroll-area { padding: 14px 12px 30px !important; }
+  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card { padding: 16px 14px 14px !important; border-radius: 22px !important; }
+  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card > .nusa-v5-body {
+    grid-template-columns: minmax(0, 1fr) 92px !important;
     gap: 10px !important;
   }
-  html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-art {
-    width: 88px !important;
-    height: 96px !important;
+  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-art {
+    width: 92px !important; height: 100px !important; border-radius: 17px !important;
   }
+  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-copy h2 { font-size: 1.18rem !important; }
+  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-copy > p { font-size: .82rem !important; }
+  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-motivation { font-size: .76rem !important; padding: 8px 9px !important; }
+}
+@media (max-width: 390px) {
+  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card > .nusa-v5-body {
+    grid-template-columns: minmax(0, 1fr) 72px !important;
+    gap: 8px !important;
+  }
+  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-art { width: 72px !important; height: 82px !important; }
+  #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-copy h2 { font-size: 1.05rem !important; }
 }
 </style>
 
