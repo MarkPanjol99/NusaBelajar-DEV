@@ -134,314 +134,232 @@
 </style>
 
 
-<style id="nusa-4bahasa-sticky-header-main-navbar-v4">
-/* DEV V4: jadikan area anak sebagai viewport sendiri agar header tidak ikut tergulir. */
-#studentApp.kid-world {
-  height: 100dvh !important;
-  min-height: 100dvh !important;
-  max-height: 100dvh !important;
-  overflow: hidden !important;
-  display: flex !important;
-  flex-direction: column !important;
-}
-#studentApp .nusa-topbar {
-  position: relative !important;
-  inset: auto !important;
-  z-index: 1200 !important;
-  flex: 0 0 auto !important;
-  width: 100% !important;
-}
-#studentApp .kid-scroll-area {
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
-}
-#nusaModuleBottomNav {
-  position: fixed !important;
-  z-index: 1500 !important;
-  left: 50% !important;
-  bottom: max(10px, env(safe-area-inset-bottom)) !important;
-  transform: translateX(-50%) !important;
-  width: min(540px, calc(100vw - 24px)) !important;
-  box-sizing: border-box !important;
-  display: grid !important;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-  gap: 3px !important;
-  padding: 7px 8px !important;
-  border: 1px solid rgba(255,255,255,.98) !important;
-  border-radius: 23px !important;
-  background: rgba(250,249,255,.94) !important;
-  box-shadow: 0 9px 30px rgba(105,91,157,.2), inset 0 1px 0 white !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-}
-#nusaModuleBottomNav .nusa-module-bottom-item {
-  min-width: 0 !important;
-  min-height: 48px !important;
-  padding: 4px 2px !important;
-  border: 0 !important;
-  border-radius: 15px !important;
-  background: transparent !important;
-  color: #9894aa !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 3px !important;
-  font-family: 'Nunito', sans-serif !important;
-  font-size: .63rem !important;
-  font-weight: 800 !important;
-  line-height: 1.1 !important;
-  cursor: pointer !important;
-}
-#nusaModuleBottomNav .nusa-module-bottom-icon { font-size: 1.35rem !important; line-height: 1.1 !important; }
-#nusaModuleBottomNav .nusa-module-bottom-item.is-active { color: #7555dc !important; background: #eee9ff !important; }
-#nusaModuleBottomNav .nusa-module-bottom-item:focus-visible { outline: 3px solid #a78bfa; outline-offset: 1px; }
-@media (max-width: 480px) {
-  #studentApp .nusa-topbar { padding: 8px 10px !important; gap: 6px !important; }
-  #studentApp .nusa-topbar-actions { gap: 4px !important; flex-wrap: nowrap !important; }
-  #studentApp .nusa-brand { min-width: 0 !important; }
-  #studentApp .nusa-brand-title { font-size: .8rem !important; }
-  #studentApp .nusa-brand-sub { font-size: .58rem !important; }
-  #studentApp .kid-scroll-area { padding-left: 12px !important; padding-right: 12px !important; padding-bottom: calc(108px + env(safe-area-inset-bottom)) !important; }
-  #nusaModuleBottomNav { width: calc(100vw - 24px) !important; bottom: max(8px, env(safe-area-inset-bottom)) !important; }
-  #nusaModuleBottomNav .nusa-module-bottom-item { min-height: 46px !important; font-size: .62rem !important; }
-  #nusaModuleBottomNav .nusa-module-bottom-icon { font-size: 1.25rem !important; }
-}
-</style>
-
-
-<style id="nusa-4bahasa-window-scroll-header-nav-v5">
-/* DEV V5: gunakan scroll halaman normal, bukan scrollbar bersarang di panel anak.
-   Header sticky pada viewport dan navbar utama tetap fixed di bawah. */
-html, body {
-  min-height: 100% !important;
-  height: auto !important;
-  overflow-x: clip !important;
-  overflow-y: auto !important;
-}
-#studentApp.kid-world {
-  height: auto !important;
-  min-height: 100vh !important;
-  min-height: 100dvh !important;
-  max-height: none !important;
-  overflow: visible !important;
-  display: block !important;
-}
-#studentApp .nusa-topbar {
-  position: sticky !important;
-  top: 0 !important;
-  inset-inline: 0 !important;
-  z-index: 1200 !important;
-  width: 100% !important;
-}
-#studentApp .kid-scroll-area {
-  flex: initial !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  overflow: visible !important;
-  overflow-x: clip !important;
-  overflow-y: visible !important;
-  overscroll-behavior-y: auto !important;
-  -webkit-overflow-scrolling: auto !important;
-  padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
-}
-#nusaModuleBottomNav {
-  position: fixed !important;
-  z-index: 1500 !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: max(10px, env(safe-area-inset-bottom)) !important;
-  transform: translateX(-50%) !important;
-  width: min(540px, calc(100vw - 24px)) !important;
-  display: grid !important;
-  visibility: visible !important;
-}
-@media (max-width: 640px) {
-  #studentApp .nusa-topbar { position: sticky !important; top: 0 !important; }
-  #nusaModuleBottomNav {
-    width: calc(100vw - 20px) !important;
-    bottom: max(8px, env(safe-area-inset-bottom)) !important;
-    padding: 6px 5px !important;
-    border-radius: 21px !important;
+<style id="nusa-4bahasa-header-unified">
+  :root {
+    --nusa-4b-max: 1240px;
+    --nusa-4b-header-h: 64px;
   }
-  #nusaModuleBottomNav .nusa-module-bottom-item {
-    min-height: 46px !important;
-    font-size: .62rem !important;
+
+  html, body {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: clip !important;
+    overflow-y: auto !important;
   }
-}
-</style>
 
-
-<style id="nusa-4bahasa-header-fixed-scroll-v6">
-/* DEV V6: header selalu menempel pada viewport; scroll tetap pada halaman utama. */
-html, body {
-  height: auto !important;
-  min-height: 100% !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-}
-#studentApp.kid-world {
-  height: auto !important;
-  min-height: 100vh !important;
-  min-height: 100dvh !important;
-  max-height: none !important;
-  overflow: visible !important;
-  display: block !important;
-}
-#studentApp > .nusa-topbar,
-#studentApp .nusa-topbar {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-  z-index: 3000 !important;
-  margin: 0 !important;
-  border-radius: 0 0 16px 16px !important;
-  background: rgba(255,255,255,.98) !important;
-  box-shadow: 0 4px 16px rgba(45,35,90,.10) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-/* Header fixed keluar dari aliran dokumen, jadi beri ruang aman untuk konten. */
-#studentApp .kid-scroll-area {
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  overflow: visible !important;
-  overflow-x: clip !important;
-  overflow-y: visible !important;
-  padding-top: 78px !important;
-  padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)) !important;
-  scroll-padding-top: 78px !important;
-  scroll-padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)) !important;
-}
-#nusaModuleBottomNav {
-  position: fixed !important;
-  z-index: 3100 !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
-  transform: translateX(-50%) !important;
-  width: min(540px, calc(100vw - 20px)) !important;
-  box-sizing: border-box !important;
-  display: grid !important;
-  visibility: visible !important;
-}
-@media (max-width: 640px) {
-  #studentApp .nusa-topbar { min-height: 58px !important; }
-  #studentApp .kid-scroll-area {
-    padding-top: 68px !important;
-    padding-left: 12px !important;
-    padding-right: 12px !important;
-    padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)) !important;
-    scroll-padding-top: 68px !important;
+  #studentApp.kid-world {
+    height: auto !important;
+    min-height: 100dvh !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
   }
-  #nusaModuleBottomNav {
-    width: calc(100vw - 20px) !important;
-    bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
-  }
-}
-</style>
 
-
-<style id="nusa-4bahasa-header-match-module-desktop-v9">
-/* DEV V9: samakan lebar header PC dengan pola modul NUSA lain seperti Ayo Baca.
-   Mobile tetap memakai perilaku V6 agar perubahan yang sudah baik tidak terganggu. */
-@media (min-width: 721px) {
-  #studentApp > .nusa-topbar,
   #studentApp .nusa-topbar {
+    position: fixed !important;
+    top: 0 !important;
     left: 50% !important;
     right: auto !important;
-    width: min(1330px, calc(100vw - 32px)) !important;
-    max-width: 1330px !important;
     transform: translateX(-50%) !important;
+    width: min(var(--nusa-4b-max), calc(100% - 32px)) !important;
+    max-width: var(--nusa-4b-max) !important;
+    min-height: var(--nusa-4b-header-h) !important;
+    height: auto !important;
+    padding: 8px 14px !important;
     margin: 0 !important;
-    border-radius: 0 0 16px 16px !important;
+    z-index: 3000 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+    border-radius: 0 0 18px 18px !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 1px solid rgba(255, 255, 255, 0.92) !important;
+    border-top: 0 !important;
+    box-shadow: 0 6px 18px rgba(45, 55, 90, 0.10) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+  }
+
+  #studentApp .nusa-brand {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #studentApp .nusa-logo-badge {
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    flex: 0 0 40px !important;
+  }
+
+  #studentApp .nusa-brand-title {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-size: 1.02rem !important;
+    line-height: 1.15 !important;
+  }
+
+  #studentApp .nusa-topbar-actions {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #studentApp .nusa-topbar-actions > .tb-pill:not(#btnMasukTop):not(#btnKeluarTop) {
+    box-sizing: border-box !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 13px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+    flex: 0 0 auto !important;
+  }
+
+  #studentApp .nusa-topbar-actions > #kidTotalStarsTop,
+  #studentApp .nusa-topbar-actions > #btnBackDashboard,
+  #studentApp .nusa-topbar-actions > #btnModeBebas {
+    width: auto !important;
+    min-width: 40px !important;
+    padding: 0 10px !important;
+    font-size: 0.82rem !important;
+    font-weight: 900 !important;
+    white-space: nowrap !important;
+  }
+
+  #studentApp .kid-scroll-area {
+    width: min(var(--nusa-4b-max), calc(100% - 32px)) !important;
+    max-width: var(--nusa-4b-max) !important;
+    margin: 0 auto !important;
+    padding-top: calc(var(--nusa-4b-header-h) + 18px) !important;
+    padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)) !important;
+    scroll-padding-top: calc(var(--nusa-4b-header-h) + 18px) !important;
+    overflow: visible !important;
     box-sizing: border-box !important;
   }
-}
-@media (max-width: 720px) {
-  #studentApp > .nusa-topbar,
-  #studentApp .nusa-topbar {
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    transform: none !important;
-  }
-}
-</style>
 
-
-<style id="nusa-4bahasa-desktop-size-parity-ayo-membaca-v11">
-/* DEV V11: samakan lebar header dan area konten desktop dengan acuan Ayo Membaca.
-   Selector header dibuat global karena topbar berada di luar #studentApp pada sebagian struktur. */
-@media (min-width: 721px) {
-  .nusa-topbar,
-  #studentApp > .nusa-topbar,
-  #studentApp .nusa-topbar {
+  #nusaModuleBottomNav {
+    position: fixed !important;
+    z-index: 3100 !important;
     left: 50% !important;
     right: auto !important;
-    width: min(1240px, calc(100vw - 32px)) !important;
-    max-width: 1240px !important;
+    bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
     transform: translateX(-50%) !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    width: min(540px, calc(100vw - 24px)) !important;
     box-sizing: border-box !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+    padding: 7px 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.98) !important;
+    border-radius: 23px !important;
+    background: rgba(250, 249, 255, 0.95) !important;
+    box-shadow: 0 9px 30px rgba(105, 91, 157, 0.2), inset 0 1px 0 #fff !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
-  #studentApp .kid-scroll-area {
-    width: min(1240px, calc(100vw - 32px)) !important;
-    max-width: 1240px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    box-sizing: border-box !important;
-  }
-}
-@media (max-width: 720px) {
-  .nusa-topbar,
-  #studentApp > .nusa-topbar,
-  #studentApp .nusa-topbar {
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    transform: none !important;
-  }
-}
-</style>
 
-<style id="nusa-4bahasa-desktop-width-fix-v12">
-/* DEV V12: samakan lebar header dan area konten dengan modul lain pada PC. */
-@media (min-width: 781px) {
-  #studentApp .nusa-topbar,
-  body .nusa-topbar {
-    width: min(100% - 32px, 1240px) !important;
-    max-width: 1240px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    box-sizing: border-box !important;
+  #nusaModuleBottomNav .nusa-module-bottom-item {
+    min-width: 0 !important;
+    min-height: 48px !important;
+    padding: 4px 2px !important;
+    border: 0 !important;
+    border-radius: 15px !important;
+    background: transparent !important;
+    color: #9894aa !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    font-family: 'Nunito', sans-serif !important;
+    font-size: 0.63rem !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+    cursor: pointer !important;
   }
-  #studentApp .kid-scroll-area,
-  body .kid-scroll-area {
-    width: min(100% - 32px, 1240px) !important;
-    max-width: 1240px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    box-sizing: border-box !important;
+
+  #nusaModuleBottomNav .nusa-module-bottom-icon { font-size: 1.35rem !important; line-height: 1.1 !important; }
+  #nusaModuleBottomNav .nusa-module-bottom-item.is-active { color: #7555dc !important; background: #eee9ff !important; }
+
+  @media (max-width: 720px) {
+    :root { --nusa-4b-header-h: 56px; }
+
+    #studentApp .nusa-topbar {
+      top: 8px !important;
+      width: calc(100% - 24px) !important;
+      padding: 7px 9px !important;
+      border-radius: 18px !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.92) !important;
+      gap: 6px !important;
+    }
+
+    #studentApp .nusa-logo-badge {
+      width: 34px !important;
+      min-width: 34px !important;
+      height: 34px !important;
+      flex-basis: 34px !important;
+      border-radius: 10px !important;
+    }
+
+    #studentApp .nusa-brand-title { font-size: 0.85rem !important; }
+    #studentApp .nusa-brand-sub { display: none !important; }
+
+    #studentApp .nusa-topbar-actions { gap: 4px !important; }
+    #studentApp .nusa-topbar-actions > .tb-pill:not(#btnMasukTop):not(#btnKeluarTop) {
+      width: 34px !important;
+      min-width: 34px !important;
+      height: 34px !important;
+      border-radius: 11px !important;
+      font-size: 16px !important;
+    }
+
+    #studentApp .nusa-topbar-actions > #kidTotalStarsTop,
+    #studentApp .nusa-topbar-actions > #btnBackDashboard,
+    #studentApp .nusa-topbar-actions > #btnModeBebas {
+      padding: 0 7px !important;
+      font-size: 0.74rem !important;
+    }
+
+    #studentApp .kid-scroll-area {
+      width: calc(100% - 24px) !important;
+      padding-top: calc(var(--nusa-4b-header-h) + 22px) !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      scroll-padding-top: calc(var(--nusa-4b-header-h) + 22px) !important;
+    }
+
+    #nusaModuleBottomNav {
+      width: calc(100vw - 20px) !important;
+      bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
+      padding: 6px 5px !important;
+      border-radius: 21px !important;
+    }
   }
-}
-@media (max-width: 780px) {
-  #studentApp .nusa-topbar, body .nusa-topbar { width:100%; max-width:100%; }
-  #studentApp .kid-scroll-area, body .kid-scroll-area { width:100%; max-width:100%; }
-}
 </style>
 
 </head>
@@ -2129,157 +2047,6 @@ html, body {
 }
 @media(prefers-reduced-motion:reduce) {
   #kidMapView .nusa-level-banner .nlb-avatar .nusa-language-mascot {animation:none!important}
-}
-</style>
-
-
-<style id="nusa-v26-mobile-topbar-compact">
-/* DEV V26: topbar HP diringkas satu baris, mengikuti proporsi NUSA Ayo Berhitung */
-@media (max-width: 720px) {
-  #studentApp .nusa-topbar,
-  body #studentApp .nusa-topbar {
-    position: fixed !important;
-    top: 8px !important;
-    left: 16px !important;
-    right: 16px !important;
-    width: calc(100% - 32px) !important;
-    max-width: none !important;
-    min-height: 0 !important;
-    height: auto !important;
-    padding: 9px 10px !important;
-    margin: 0 !important;
-    transform: none !important;
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    flex-wrap: nowrap !important;
-    gap: 7px !important;
-    box-sizing: border-box !important;
-    border-radius: 18px !important;
-    background: rgba(246, 253, 255, .96) !important;
-    border: 1px solid rgba(255,255,255,.92) !important;
-    box-shadow: 0 4px 14px rgba(45,55,90,.10) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-    backdrop-filter: blur(8px) !important;
-  }
-  #studentApp .nusa-topbar .nusa-brand {
-    display: flex !important;
-    align-items: center !important;
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    width: auto !important;
-    max-width: none !important;
-    gap: 7px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  #studentApp .nusa-topbar .nusa-logo-badge {
-    width: 36px !important;
-    min-width: 36px !important;
-    max-width: 36px !important;
-    height: 36px !important;
-    min-height: 36px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border-radius: 10px !important;
-    overflow: hidden !important;
-    flex: 0 0 36px !important;
-  }
-  #studentApp .nusa-topbar .nusa-logo-badge img,
-  #studentApp .nusa-topbar .nusa-img-icon {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-  }
-  #studentApp .nusa-topbar .nusa-brand-title {
-    display: block !important;
-    max-width: 100% !important;
-    overflow: hidden !important;
-    white-space: nowrap !important;
-    text-overflow: ellipsis !important;
-    font-size: 13px !important;
-    line-height: 1.15 !important;
-    font-weight: 950 !important;
-    margin: 0 !important;
-  }
-  #studentApp .nusa-topbar .nusa-brand-sub {
-    display: none !important;
-  }
-  #studentApp .nusa-topbar .nusa-topbar-actions {
-    display: flex !important;
-    flex: 0 0 auto !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 4px !important;
-    width: auto !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  #studentApp .nusa-topbar-actions > #btnMusikBeranda,
-  #studentApp .nusa-topbar-actions > .tb-suara,
-  #studentApp .nusa-topbar-actions > #kidTotalStarsTop,
-  #studentApp .nusa-topbar-actions > .tb-star,
-  #studentApp .nusa-topbar-actions > a.tb-beranda {
-    box-sizing: border-box !important;
-    width: 34px !important;
-    min-width: 34px !important;
-    max-width: 34px !important;
-    height: 36px !important;
-    min-height: 36px !important;
-    max-height: 36px !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    flex: 0 0 34px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    border-radius: 11px !important;
-    font-size: 17px !important;
-    line-height: 1 !important;
-    white-space: nowrap !important;
-  }
-  #studentApp .nusa-topbar-actions > .tb-star,
-  #studentApp .nusa-topbar-actions > #kidTotalStarsTop {
-    font-size: 12px !important;
-    font-weight: 900 !important;
-  }
-  #studentApp .kid-scroll-area {
-    padding-top: 82px !important;
-    scroll-padding-top: 82px !important;
-  }
-}
-@media (max-width: 380px) {
-  #studentApp .nusa-topbar {
-    left: 10px !important;
-    right: 10px !important;
-    width: calc(100% - 20px) !important;
-    padding: 8px !important;
-    gap: 5px !important;
-  }
-  #studentApp .nusa-topbar .nusa-logo-badge {
-    width: 32px !important;
-    min-width: 32px !important;
-    max-width: 32px !important;
-    height: 32px !important;
-    min-height: 32px !important;
-    flex-basis: 32px !important;
-  }
-  #studentApp .nusa-topbar .nusa-brand-title { font-size: 12px !important; }
-  #studentApp .nusa-topbar-actions { gap: 3px !important; }
-  #studentApp .nusa-topbar-actions > #btnMusikBeranda,
-  #studentApp .nusa-topbar-actions > .tb-suara,
-  #studentApp .nusa-topbar-actions > #kidTotalStarsTop,
-  #studentApp .nusa-topbar-actions > .tb-star,
-  #studentApp .nusa-topbar-actions > a.tb-beranda {
-    width: 31px !important; min-width: 31px !important; max-width: 31px !important;
-    height: 33px !important; min-height: 33px !important; max-height: 33px !important;
-    flex-basis: 31px !important; font-size: 15px !important;
-  }
 }
 </style>
 
