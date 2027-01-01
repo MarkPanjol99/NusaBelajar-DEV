@@ -490,45 +490,40 @@ body #studentApp section.nusa-mod-banner.nusa-v5-card {
 </style>
 
 
-<style id="nusa-v6-banner-compact-match-modules">
-/* DEV V6: banner ringkas, tidak melebar penuh di desktop; setara lebar satu kartu bahasa. */
+<style id="nusa-v7-banner-match-ayo-baca-width">
+/* DEV V7: match banner width to Ayo Baca content container; not viewport-wide, not half-width. */
 html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card {
   box-sizing: border-box !important;
   display: block !important;
-  width: calc((100% - 22px) / 2) !important;
-  max-width: 700px !important;
+  width: min(100%, 1200px) !important;
+  max-width: 1200px !important;
   min-width: 0 !important;
   min-height: 0 !important;
   height: auto !important;
-  padding: 20px 18px 17px !important;
+  padding: 20px 20px 18px !important;
   margin: 0 auto 22px !important;
-  grid-column: auto !important;
+  grid-column: 1 / -1 !important;
   justify-self: center !important;
-  align-self: auto !important;
-  flex: 0 1 auto !important;
+  align-self: stretch !important;
+  flex: 0 1 1200px !important;
 }
 html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-body {
   width: 100% !important;
   min-height: 0 !important;
-  grid-template-columns: minmax(0, 1fr) 120px !important;
-  gap: 14px !important;
+  grid-template-columns: minmax(0, 1fr) 136px !important;
+  gap: 18px !important;
 }
 html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-art {
-  width: 120px !important;
-  height: 126px !important;
-}
-@media (min-width: 761px) and (max-width: 1100px) {
-  html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card {
-    width: min(68%, 700px) !important;
-  }
+  width: 136px !important;
+  height: 142px !important;
 }
 @media (max-width: 760px) {
   html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card {
     width: 100% !important;
     max-width: 100% !important;
-    min-height: 0 !important;
     padding: 14px 12px 12px !important;
     margin: 0 0 16px !important;
+    grid-column: 1 / -1 !important;
   }
   html body #studentApp #kidHomeView > section.nusa-mod-banner.nusa-v5-card .nusa-v5-body {
     min-height: 0 !important;
