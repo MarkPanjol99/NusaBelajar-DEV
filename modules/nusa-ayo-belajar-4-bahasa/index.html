@@ -1874,157 +1874,6 @@
 </script>
 
 
-<style id="nusa-v21-level-card-premium">
-/* DEV V21: kotak level lebih hidup, ramah anak, dan tetap mempertahankan ukuran serta alur lama */
-#kidMapView #petaJalan {
-  gap: 16px !important;
-}
-#kidMapView .nusa-level-card {
-  --level-accent: #4f46c8;
-  --level-soft: #f0efff;
-  --level-shadow: #d3d0fb;
-  position: relative !important;
-  isolation: isolate;
-  overflow: hidden !important;
-  display: flex !important;
-  flex-direction: column !important;
-  box-sizing: border-box !important;
-  min-width: 0 !important;
-  padding: 15px 15px 13px !important;
-  border: 1.5px solid color-mix(in srgb, var(--level-accent) 20%, white) !important;
-  border-radius: 22px !important;
-  background:
-    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--level-accent) 15%, white) 0, transparent 42%),
-    linear-gradient(145deg, #ffffff 0%, var(--level-soft) 100%) !important;
-  box-shadow: 0 5px 0 var(--level-shadow), 0 10px 20px rgba(45, 54, 94, .09) !important;
-  text-align: left !important;
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease !important;
-  color: #292b43 !important;
-}
-#kidMapView .nusa-level-card::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 105px;
-  height: 105px;
-  right: -38px;
-  bottom: 18px;
-  border-radius: 50%;
-  background: var(--level-accent);
-  opacity: .055;
-  pointer-events: none;
-}
-#kidMapView .nusa-level-card:active {
-  transform: translateY(3px) !important;
-  box-shadow: 0 2px 0 var(--level-shadow), 0 5px 12px rgba(45, 54, 94, .08) !important;
-}
-#kidMapView .nusa-level-card.lc-amber {--level-accent:#b77908;--level-soft:#fff8e5;--level-shadow:#f0d58d}
-#kidMapView .nusa-level-card.lc-orange {--level-accent:#d45b27;--level-soft:#fff0e7;--level-shadow:#f4c3a7}
-#kidMapView .nusa-level-card.lc-blue {--level-accent:#3268c8;--level-soft:#edf5ff;--level-shadow:#bfd6fb}
-#kidMapView .nusa-level-card.lc-green {--level-accent:#16805b;--level-soft:#eafaf2;--level-shadow:#b4e7ce}
-#kidMapView .nusa-level-card.lc-purple {--level-accent:#7951c5;--level-soft:#f4efff;--level-shadow:#d6c5f8}
-#kidMapView .nusa-level-card.lc-pink {--level-accent:#c74780;--level-soft:#fff0f6;--level-shadow:#f4c2d8}
-#kidMapView .nusa-level-card.lc-teal {--level-accent:#087e8b;--level-soft:#e8fbfc;--level-shadow:#afe5e8}
-#kidMapView .nusa-level-card.lc-indigo {--level-accent:#4f46c8;--level-soft:#f0efff;--level-shadow:#d3d0fb}
-#kidMapView .nusa-level-card.lc-magenta {--level-accent:#ad3c9d;--level-soft:#fff0fc;--level-shadow:#edc3e7}
-#kidMapView .nusa-level-card.lc-sky {--level-accent:#1879b8;--level-soft:#edf9ff;--level-shadow:#bce6fa}
-#kidMapView .nusa-level-card .nlc-top {
-  display:flex !important; align-items:center !important; justify-content:space-between !important;
-  gap:8px !important; margin-bottom:11px !important;
-}
-#kidMapView .nusa-level-card .nlc-pill {
-  display:inline-flex !important; align-items:center; gap:4px;
-  min-height:25px; padding:4px 10px !important; border-radius:999px !important;
-  background:var(--level-accent) !important; color:#fff !important;
-  font-size:.72rem !important; font-weight:900 !important; letter-spacing:.01em;
-  box-shadow:0 3px 7px color-mix(in srgb, var(--level-accent) 22%, transparent);
-}
-#kidMapView .nusa-level-card .nlc-arrow,
-#kidMapView .nusa-level-card .nlc-star-done {
-  display:inline-flex !important; align-items:center; justify-content:center;
-  min-width:32px; min-height:32px; padding:3px 6px; box-sizing:border-box;
-  border-radius:12px; background:rgba(255,255,255,.88);
-  border:1px solid color-mix(in srgb,var(--level-accent) 14%,white);
-  color:var(--level-accent); font-weight:1000;
-}
-#kidMapView .nusa-level-card .nlc-body {
-  display:grid !important; grid-template-columns:58px minmax(0,1fr) !important;
-  align-items:center !important; gap:11px !important; min-width:0 !important;
-}
-#kidMapView .nusa-level-card .nlc-icon {
-  display:flex !important; align-items:center !important; justify-content:center !important;
-  width:58px !important; height:58px !important; box-sizing:border-box;
-  border-radius:18px !important; background:linear-gradient(145deg,#fff,var(--level-soft)) !important;
-  border:1px solid color-mix(in srgb,var(--level-accent) 14%,white) !important;
-  box-shadow:inset 0 1px 0 white, 0 4px 8px rgba(40,45,70,.06) !important;
-  font-size:2rem !important; line-height:1 !important;
-}
-#kidMapView .nusa-level-card .nlc-text {min-width:0 !important}
-#kidMapView .nusa-level-card .nlc-title {
-  color:#292b43 !important; font-size:1rem !important; font-weight:1000 !important;
-  line-height:1.22 !important; overflow-wrap:anywhere;
-}
-#kidMapView .nusa-level-card .nlc-sub {
-  margin-top:5px !important; color:#74768a !important; font-size:.76rem !important;
-  font-weight:750 !important; line-height:1.3 !important;
-}
-#kidMapView .nusa-level-card .nlc-preview-strip {
-  display:flex !important; flex-wrap:wrap !important; align-items:center !important;
-  gap:5px !important; margin-top:12px !important; min-height:23px;
-}
-#kidMapView .nusa-level-card .nlc-mini-chip {
-  display:inline-flex !important; align-items:center !important;
-  max-width:100%; padding:4px 7px !important; border-radius:8px !important;
-  background:rgba(255,255,255,.82) !important;
-  border:1px solid color-mix(in srgb,var(--level-accent) 12%,white) !important;
-  color:var(--level-accent) !important; font-size:.61rem !important;
-  font-weight:900 !important; line-height:1.15 !important;
-}
-#kidMapView .nusa-level-card .nlc-last-tag {
-  display:inline-flex; padding:4px 7px; border-radius:8px;
-  background:#fff1c9; color:#855b00; font-size:.61rem; font-weight:950;
-}
-#kidMapView .nusa-level-card .nlc-prog-track {
-  display:block !important; width:100% !important; height:7px !important;
-  margin-top:12px !important; overflow:hidden !important; border-radius:999px !important;
-  background:rgba(80,85,120,.12) !important;
-}
-#kidMapView .nusa-level-card .nlc-prog-track span {
-  display:block !important; height:100% !important; border-radius:999px !important;
-  background:linear-gradient(90deg,color-mix(in srgb,var(--level-accent) 60%,white),var(--level-accent)) !important;
-  transition:width .3s ease;
-}
-#kidMapView .nusa-level-card.is-complete {
-  border-color:color-mix(in srgb,#159765 36%,white) !important;
-  background:radial-gradient(circle at 100% 0%,#c8f5df 0,transparent 43%),linear-gradient(145deg,#fff,#edfff5) !important;
-  --level-accent:#12805b; --level-soft:#eafff3; --level-shadow:#b6e8d0;
-}
-@media (hover:hover) {
-  #kidMapView .nusa-level-card:hover {
-    transform:translateY(-3px) !important;
-    border-color:color-mix(in srgb,var(--level-accent) 38%,white) !important;
-    box-shadow:0 8px 0 var(--level-shadow),0 15px 24px rgba(45,54,94,.12) !important;
-  }
-}
-@media(max-width:600px) {
-  #kidMapView #petaJalan {gap:12px !important}
-  #kidMapView .nusa-level-card {
-    padding:12px 11px 11px !important; border-radius:18px !important;
-    box-shadow:0 4px 0 var(--level-shadow),0 7px 13px rgba(45,54,94,.08) !important;
-  }
-  #kidMapView .nusa-level-card .nlc-top {margin-bottom:8px !important}
-  #kidMapView .nusa-level-card .nlc-pill {min-height:23px;padding:3px 8px !important;font-size:.66rem !important}
-  #kidMapView .nusa-level-card .nlc-body {grid-template-columns:46px minmax(0,1fr) !important;gap:9px !important}
-  #kidMapView .nusa-level-card .nlc-icon {width:46px !important;height:46px !important;border-radius:14px !important;font-size:1.65rem !important}
-  #kidMapView .nusa-level-card .nlc-title {font-size:.88rem !important;line-height:1.2 !important}
-  #kidMapView .nusa-level-card .nlc-sub {font-size:.68rem !important;margin-top:4px !important}
-  #kidMapView .nusa-level-card .nlc-preview-strip {gap:4px !important;margin-top:9px !important}
-  #kidMapView .nusa-level-card .nlc-mini-chip {font-size:.55rem !important;padding:3px 5px !important}
-  #kidMapView .nusa-level-card .nlc-prog-track {height:6px !important;margin-top:9px !important}
-}
-</style>
-
-
 
 <style id="nusa-v25-submodule-halfbody-mascots-larger">
 /* DEV V24: potret setengah badan, meniru ukuran karakter pada kartu modul */
@@ -2048,114 +1897,6 @@
 }
 @media(prefers-reduced-motion:reduce) {
   #kidMapView .nusa-level-banner .nlb-avatar .nusa-language-mascot {animation:none!important}
-}
-</style>
-
-
-<style id="nusa-v27-mobile-submodule-cards-compact">
-/* DEV V27: kartu materi/submodul dibuat lebih pendek dan mendatar di HP */
-@media (max-width: 600px) {
-  #kidMapView #petaJalan {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 10px !important;
-    align-items: stretch !important;
-  }
-  #kidMapView #petaJalan .nusa-level-card {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-rows: auto auto auto auto !important;
-    gap: 0 !important;
-    min-height: 0 !important;
-    height: auto !important;
-    padding: 10px 12px 9px !important;
-    margin: 0 !important;
-    border-radius: 17px !important;
-    text-align: left !important;
-    box-shadow: 0 3px 0 var(--level-shadow), 0 5px 10px rgba(45,54,94,.07) !important;
-  }
-  #kidMapView #petaJalan .nusa-level-card .nlc-top {
-    grid-row: 1 !important;
-    margin: 0 0 6px !important;
-    min-height: 22px !important;
-    gap: 6px !important;
-  }
-  #kidMapView #petaJalan .nusa-level-card .nlc-pill {
-    min-height: 21px !important;
-    padding: 3px 8px !important;
-    font-size: .62rem !important;
-  }
-  #kidMapView #petaJalan .nusa-level-card .nlc-arrow,
-  #kidMapView #petaJalan .nusa-level-card .nlc-star-done {
-    min-width: 25px !important;
-    min-height: 25px !important;
-    border-radius: 9px !important;
-    font-size: .8rem !important;
-  }
-  #kidMapView #petaJalan .nusa-level-card .nlc-body {
-    grid-row: 2 !important;
-    display: grid !important;
-    grid-template-columns: 42px minmax(0, 1fr) !important;
-    gap: 9px !important;
-    align-items: center !important;
-  }
-  #kidMapView #petaJalan .nusa-level-card .nlc-icon {
-    width: 42px !important;
-    height: 42px !important;
-    border-radius: 12px !important;
-    font-size: 1.45rem !important;
-  }
-  #kidMapView #petaJalan .nusa-level-card .nlc-title {
-    font-size: .84rem !important;
-    line-height: 1.18 !important;
-    font-weight: 950 !important;
-  }
-  #kidMapView #petaJalan .nusa-level-card .nlc-sub {
-    margin-top: 3px !important;
-    font-size: .66rem !important;
-    line-height: 1.22 !important;
-  }
-  #kidMapView #petaJalan .nusa-level-card .nlc-preview-strip {
-    grid-row: 3 !important;
-    margin: 7px 0 0 51px !important;
-    min-height: 0 !important;
-    gap: 4px !important;
-  }
-  #kidMapView #petaJalan .nusa-level-card .nlc-mini-chip,
-  #kidMapView #petaJalan .nusa-level-card .nlc-last-tag {
-    padding: 3px 6px !important;
-    border-radius: 7px !important;
-    font-size: .53rem !important;
-    line-height: 1.1 !important;
-  }
-  #kidMapView #petaJalan .nusa-level-card .nlc-prog-track {
-    grid-row: 4 !important;
-    height: 5px !important;
-    margin: 8px 0 0 51px !important;
-    width: calc(100% - 51px) !important;
-  }
-}
-@media (max-width: 380px) {
-  #kidMapView #petaJalan .nusa-level-card {
-    padding: 9px 10px 8px !important;
-    border-radius: 15px !important;
-  }
-  #kidMapView #petaJalan .nusa-level-card .nlc-body {
-    grid-template-columns: 38px minmax(0, 1fr) !important;
-    gap: 8px !important;
-  }
-  #kidMapView #petaJalan .nusa-level-card .nlc-icon {
-    width: 38px !important;
-    height: 38px !important;
-    font-size: 1.3rem !important;
-  }
-  #kidMapView #petaJalan .nusa-level-card .nlc-preview-strip {
-    margin-left: 46px !important;
-  }
-  #kidMapView #petaJalan .nusa-level-card .nlc-prog-track {
-    margin-left: 46px !important;
-    width: calc(100% - 46px) !important;
-  }
 }
 </style>
 
@@ -2436,190 +2177,206 @@
 }
 </style>
 
+<style id="nusa-level-card-unified">
+/* Penyeragaman kotak level submodul 4 Bahasa agar selaras dengan modul NUSA lain */
+#kidMapView #petaJalan,
+#kidMapView .nusa-level-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
 
-<style id="nusa-v30-submodule-level-cards-premium">
-/* DEV V30: kartu submodul lebih ceria, memakai palet NUSA lavender-ungu-putih-emas */
+@media (min-width: 960px) {
+  #kidMapView #petaJalan,
+  #kidMapView .nusa-level-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
 #kidMapView #petaJalan .nusa-level-card {
-  --level-accent: #6846cf !important;
-  --level-soft: #f3efff !important;
-  --level-shadow: #d5c9ff !important;
-  position: relative !important;
-  isolation: isolate !important;
-  padding: 13px 13px 12px !important;
-  border: 2px solid color-mix(in srgb, #a894f5 45%, white) !important;
-  border-radius: 21px !important;
-  background:
-    radial-gradient(circle at 100% 0%, rgba(213,199,255,.62) 0, transparent 44%),
-    linear-gradient(145deg, #ffffff 0%, #f8f5ff 56%, #eee8ff 100%) !important;
-  box-shadow: 0 4px 0 #d2c5ff, 0 8px 16px rgba(76,58,145,.10), inset 0 1px 0 #fff !important;
-  color: #29234e !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 15px 16px !important;
+  border: 1.5px solid #e2e8f0 !important;
+  border-bottom: 3px solid #cbd5e1 !important;
+  border-radius: 20px !important;
+  background: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(105, 91, 157, 0.08), 0 2px 7px rgba(105, 91, 157, 0.05) !important;
+  text-align: left !important;
+  color: #302a48 !important;
+  transform: none !important;
 }
+
 #kidMapView #petaJalan .nusa-level-card::before {
-  content: "" !important;
-  position: absolute !important;
-  z-index: -1 !important;
-  width: 96px !important;
-  height: 96px !important;
-  right: -30px !important;
-  bottom: 16px !important;
-  border-radius: 50% !important;
-  background: linear-gradient(145deg, #bba8ff, #e8ddff) !important;
-  opacity: .24 !important;
-  pointer-events: none !important;
+  display: none !important;
+  content: none !important;
 }
+
+#kidMapView #petaJalan .nusa-level-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 26px rgba(105, 91, 157, 0.12) !important;
+}
+
 #kidMapView #petaJalan .nusa-level-card .nlc-top {
-  margin-bottom: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin: 0 !important;
 }
+
 #kidMapView #petaJalan .nusa-level-card .nlc-pill {
-  background: linear-gradient(135deg, #8b5cf6, #6337c8) !important;
-  color: #fff !important;
-  border: 1px solid rgba(255,255,255,.65) !important;
-  box-shadow: 0 3px 0 #4c2a9c, 0 5px 10px rgba(98,55,200,.18) !important;
-  letter-spacing: .01em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  font-size: 0.72rem !important;
+  font-weight: 850 !important;
+  line-height: 1.15 !important;
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
-#kidMapView #petaJalan .nusa-level-card .nlc-icon {
-  background: linear-gradient(145deg, #fffdf5 0%, #fff 48%, #f0eaff 100%) !important;
-  border: 2px solid #e0d5ff !important;
-  border-radius: 17px !important;
-  box-shadow: 0 3px 0 #d7cbff, inset 0 1px 0 #fff, 0 5px 10px rgba(77,57,148,.08) !important;
-}
-#kidMapView #petaJalan .nusa-level-card .nlc-title {
-  color: #29234e !important;
-  font-weight: 1000 !important;
-  letter-spacing: -.015em !important;
-}
-#kidMapView #petaJalan .nusa-level-card .nlc-sub {
-  color: #6d6686 !important;
-}
-#kidMapView #petaJalan .nusa-level-card .nlc-mini-chip {
-  background: rgba(255,255,255,.92) !important;
-  border-color: #e0d6ff !important;
-  color: #6542be !important;
-  box-shadow: 0 1px 0 rgba(103,72,194,.06) !important;
-}
-#kidMapView #petaJalan .nusa-level-card .nlc-prog-track {
-  height: 7px !important;
-  background: #e7e0f7 !important;
-  border: 1px solid rgba(255,255,255,.9) !important;
-  box-shadow: inset 0 1px 2px rgba(50,35,90,.08) !important;
-}
-#kidMapView #petaJalan .nusa-level-card .nlc-prog-track span {
-  background: linear-gradient(90deg, #b7a0ff, #7447df 72%, #f4c94f) !important;
-}
+
 #kidMapView #petaJalan .nusa-level-card .nlc-arrow,
 #kidMapView #petaJalan .nusa-level-card .nlc-star-done {
-  background: linear-gradient(145deg, #fff9df, #fff) !important;
-  border: 1px solid #f2d67b !important;
-  color: #936200 !important;
-  box-shadow: 0 2px 0 #f4df9e !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  padding: 0 8px !important;
+  border-radius: 999px !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #475569 !important;
+  font-size: 0.82rem !important;
+  font-weight: 900 !important;
+  box-shadow: none !important;
 }
-#kidMapView #petaJalan .nusa-level-card.is-complete {
-  border-color: #a8dfc4 !important;
-  background: radial-gradient(circle at 100% 0%, #d8f7e8 0, transparent 43%), linear-gradient(145deg,#fff,#f0fff7) !important;
-  --level-accent: #17845f !important;
-  --level-soft: #edfff5 !important;
-  --level-shadow: #b8e8d1 !important;
+
+#kidMapView #petaJalan .nusa-level-card .nlc-body {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 0 !important;
 }
-@media (hover:hover) {
-  #kidMapView #petaJalan .nusa-level-card:hover {
-    transform: translateY(-3px) !important;
-    border-color: #a48af3 !important;
-    box-shadow: 0 6px 0 #cbbaff, 0 12px 22px rgba(76,58,145,.15), inset 0 1px 0 #fff !important;
+
+#kidMapView #petaJalan .nusa-level-card .nlc-icon {
+  width: 48px !important;
+  height: 48px !important;
+  flex: 0 0 48px !important;
+  border-radius: 14px !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.65rem !important;
+  box-shadow: none !important;
+}
+
+#kidMapView #petaJalan .nusa-level-card .nlc-text {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+#kidMapView #petaJalan .nusa-level-card .nlc-title {
+  font-size: 1rem !important;
+  font-weight: 850 !important;
+  line-height: 1.25 !important;
+  color: #302a48 !important;
+  margin: 0 !important;
+}
+
+#kidMapView #petaJalan .nusa-level-card .nlc-sub {
+  margin-top: 3px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: #77728d !important;
+}
+
+#kidMapView #petaJalan .nusa-level-card .nlc-preview-strip {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 6px 8px !important;
+  border-radius: 12px !important;
+  background: #f8fafc !important;
+  border: 1px dashed #e2e8f0 !important;
+}
+
+#kidMapView #petaJalan .nusa-level-card .nlc-mini-chip,
+#kidMapView #petaJalan .nusa-level-card .nlc-last-tag {
+  padding: 2px 8px !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #475569 !important;
+  font-size: 0.7rem !important;
+  font-weight: 800 !important;
+  box-shadow: none !important;
+}
+
+#kidMapView #petaJalan .nusa-level-card .nlc-prog-track {
+  width: 100% !important;
+  height: 6px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  background: #eef2ff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+#kidMapView #petaJalan .nusa-level-card .nlc-prog-track span {
+  display: block !important;
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: #8766ed !important;
+}
+
+/* Aksen warna tema ringan per kartu */
+#kidMapView #petaJalan .nusa-level-card.lc-amber { border-bottom-color: #f59e0b !important; }
+#kidMapView #petaJalan .nusa-level-card.lc-orange { border-bottom-color: #f97316 !important; }
+#kidMapView #petaJalan .nusa-level-card.lc-blue { border-bottom-color: #3b82f6 !important; }
+#kidMapView #petaJalan .nusa-level-card.lc-green { border-bottom-color: #10b981 !important; }
+#kidMapView #petaJalan .nusa-level-card.lc-purple { border-bottom-color: #8b5cf6 !important; }
+#kidMapView #petaJalan .nusa-level-card.lc-pink { border-bottom-color: #f43f5e !important; }
+#kidMapView #petaJalan .nusa-level-card.lc-teal { border-bottom-color: #14b8a6 !important; }
+#kidMapView #petaJalan .nusa-level-card.lc-indigo { border-bottom-color: #6366f1 !important; }
+#kidMapView #petaJalan .nusa-level-card.lc-magenta { border-bottom-color: #d946ef !important; }
+#kidMapView #petaJalan .nusa-level-card.lc-sky { border-bottom-color: #0ea5e9 !important; }
+
+@media (max-width: 640px) {
+  #kidMapView #petaJalan,
+  #kidMapView .nusa-level-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
   }
-}
-@media (max-width:600px) {
   #kidMapView #petaJalan .nusa-level-card {
-    padding: 11px 11px 10px !important;
-    border-radius: 18px !important;
-    box-shadow: 0 3px 0 #d2c5ff, 0 6px 12px rgba(76,58,145,.09), inset 0 1px 0 #fff !important;
+    padding: 12px 13px !important;
+    border-radius: 16px !important;
+    gap: 8px !important;
   }
-  #kidMapView #petaJalan .nusa-level-card .nlc-pill {
-    box-shadow: 0 2px 0 #4c2a9c !important;
+  #kidMapView #petaJalan .nusa-level-card .nlc-icon {
+    width: 42px !important;
+    height: 42px !important;
+    flex-basis: 42px !important;
+    border-radius: 12px !important;
+    font-size: 1.45rem !important;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  #kidMapView #petaJalan .nusa-level-card { transition: none !important; }
+  #kidMapView #petaJalan .nusa-level-card .nlc-title {
+    font-size: 0.92rem !important;
+  }
 }
 </style>
-
-
-<style id="nusa-v32-submodule-theme-color-cards">
-/* DEV V32: setiap kotak level memakai warna tema yang sudah disediakan oleh kelas lc-*. */
-#kidMapView #petaJalan .nusa-level-card.lc-amber {
-  --level-accent:#936500 !important; --level-soft:#fff5cf !important; --level-shadow:#efd47c !important;
-  border-color:#f0d778 !important;
-  background:radial-gradient(circle at 100% 0%,rgba(255,218,93,.58),transparent 45%),linear-gradient(145deg,#fffef8 0%,#fff8df 56%,#ffedb0 100%) !important;
-  box-shadow:0 4px 0 #efd47c,0 8px 16px rgba(147,101,0,.10),inset 0 1px 0 #fff !important;
-}
-#kidMapView #petaJalan .nusa-level-card.lc-amber::before {background:linear-gradient(145deg,#ffd85c,#fff0b4)!important;opacity:.34!important}
-#kidMapView #petaJalan .nusa-level-card.lc-amber .nlc-pill {background:linear-gradient(135deg,#f4c644,#d99a08)!important;box-shadow:0 3px 0 #a87400,0 5px 10px rgba(217,154,8,.18)!important;color:#553900!important}
-#kidMapView #petaJalan .nusa-level-card.lc-amber .nlc-icon {background:linear-gradient(145deg,#fffdf1,#fff0b7)!important;border-color:#f1d36e!important;box-shadow:0 3px 0 #eed37b,inset 0 1px 0 #fff!important}
-#kidMapView #petaJalan .nusa-level-card.lc-amber .nlc-title {color:#684900!important}
-#kidMapView #petaJalan .nusa-level-card.lc-amber .nlc-mini-chip {background:#fffdf4!important;border-color:#f0d98b!important;color:#8b6200!important}
-#kidMapView #petaJalan .nusa-level-card.lc-amber .nlc-prog-track span {background:linear-gradient(90deg,#ffe16a,#e5a400)!important}
-
-#kidMapView #petaJalan .nusa-level-card.lc-orange {
-  --level-accent:#b94720 !important; --level-soft:#fff0e5 !important; --level-shadow:#f2b99b !important;
-  border-color:#f2b99b!important;
-  background:radial-gradient(circle at 100% 0%,rgba(255,174,112,.55),transparent 45%),linear-gradient(145deg,#fffdfb 0%,#fff0e5 56%,#ffdbc5 100%)!important;
-  box-shadow:0 4px 0 #f2b99b,0 8px 16px rgba(185,71,32,.10),inset 0 1px 0 #fff!important;
-}
-#kidMapView #petaJalan .nusa-level-card.lc-orange::before {background:linear-gradient(145deg,#ffad79,#ffe1cc)!important;opacity:.34!important}
-#kidMapView #petaJalan .nusa-level-card.lc-orange .nlc-pill {background:linear-gradient(135deg,#ff9b55,#e45d2a)!important;box-shadow:0 3px 0 #b94720,0 5px 10px rgba(228,93,42,.18)!important;color:#fff!important}
-#kidMapView #petaJalan .nusa-level-card.lc-orange .nlc-icon {background:linear-gradient(145deg,#fffaf4,#ffe2ce)!important;border-color:#f4c2a5!important;box-shadow:0 3px 0 #f2b99b,inset 0 1px 0 #fff!important}
-#kidMapView #petaJalan .nusa-level-card.lc-orange .nlc-title {color:#853719!important}
-#kidMapView #petaJalan .nusa-level-card.lc-orange .nlc-mini-chip {background:#fffaf6!important;border-color:#f3c7ad!important;color:#b94720!important}
-#kidMapView #petaJalan .nusa-level-card.lc-orange .nlc-prog-track span {background:linear-gradient(90deg,#ffb27a,#e45d2a)!important}
-
-#kidMapView #petaJalan .nusa-level-card.lc-blue {
-  --level-accent:#2858ad!important;--level-soft:#edf5ff!important;--level-shadow:#b8d1f7!important;
-  border-color:#b8d1f7!important;
-  background:radial-gradient(circle at 100% 0%,rgba(125,184,255,.52),transparent 45%),linear-gradient(145deg,#fff 0%,#edf5ff 56%,#d9e9ff 100%)!important;
-  box-shadow:0 4px 0 #b8d1f7,0 8px 16px rgba(40,88,173,.10),inset 0 1px 0 #fff!important;
-}
-#kidMapView #petaJalan .nusa-level-card.lc-blue::before {background:linear-gradient(145deg,#85baff,#d4e6ff)!important;opacity:.34!important}
-#kidMapView #petaJalan .nusa-level-card.lc-blue .nlc-pill {background:linear-gradient(135deg,#63a5f5,#3268c8)!important;box-shadow:0 3px 0 #2853a0,0 5px 10px rgba(50,104,200,.18)!important;color:#fff!important}
-#kidMapView #petaJalan .nusa-level-card.lc-blue .nlc-icon {background:linear-gradient(145deg,#fff,#dcecff)!important;border-color:#c1d8fa!important;box-shadow:0 3px 0 #b8d1f7,inset 0 1px 0 #fff!important}
-#kidMapView #petaJalan .nusa-level-card.lc-blue .nlc-title {color:#234783!important}
-#kidMapView #petaJalan .nusa-level-card.lc-blue .nlc-mini-chip {background:#fff!important;border-color:#c7dcfa!important;color:#2858ad!important}
-#kidMapView #petaJalan .nusa-level-card.lc-blue .nlc-prog-track span {background:linear-gradient(90deg,#8fc5ff,#3268c8)!important}
-
-#kidMapView #petaJalan .nusa-level-card.lc-green {
-  --level-accent:#13734f!important;--level-soft:#eafaf2!important;--level-shadow:#aee3c8!important;
-  border-color:#aee3c8!important;
-  background:radial-gradient(circle at 100% 0%,rgba(113,226,171,.48),transparent 45%),linear-gradient(145deg,#fff 0%,#eafaf2 56%,#d2f4e2 100%)!important;
-  box-shadow:0 4px 0 #aee3c8,0 8px 16px rgba(19,115,79,.10),inset 0 1px 0 #fff!important;
-}
-#kidMapView #petaJalan .nusa-level-card.lc-green::before {background:linear-gradient(145deg,#7be0ac,#d0f5e1)!important;opacity:.34!important}
-#kidMapView #petaJalan .nusa-level-card.lc-green .nlc-pill {background:linear-gradient(135deg,#43c58d,#16805b)!important;box-shadow:0 3px 0 #116646,0 5px 10px rgba(22,128,91,.18)!important;color:#fff!important}
-#kidMapView #petaJalan .nusa-level-card.lc-green .nlc-icon {background:linear-gradient(145deg,#fff,#d9f8e7)!important;border-color:#b8e8d0!important;box-shadow:0 3px 0 #aee3c8,inset 0 1px 0 #fff!important}
-#kidMapView #petaJalan .nusa-level-card.lc-green .nlc-title {color:#155a41!important}
-#kidMapView #petaJalan .nusa-level-card.lc-green .nlc-mini-chip {background:#fff!important;border-color:#bce9d1!important;color:#13734f!important}
-#kidMapView #petaJalan .nusa-level-card.lc-green .nlc-prog-track span {background:linear-gradient(90deg,#86e6b5,#16805b)!important}
-
-#kidMapView #petaJalan .nusa-level-card.lc-purple {
-  --level-accent:#6846cf!important;--level-soft:#f3efff!important;--level-shadow:#d0c0ff!important;
-  border-color:#d0c0ff!important;
-  background:radial-gradient(circle at 100% 0%,rgba(190,168,255,.58),transparent 45%),linear-gradient(145deg,#fff 0%,#f3efff 56%,#e4d9ff 100%)!important;
-  box-shadow:0 4px 0 #d0c0ff,0 8px 16px rgba(76,58,145,.10),inset 0 1px 0 #fff!important;
-}
-#kidMapView #petaJalan .nusa-level-card.lc-purple::before {background:linear-gradient(145deg,#bba8ff,#e8ddff)!important;opacity:.34!important}
-#kidMapView #petaJalan .nusa-level-card.lc-purple .nlc-pill {background:linear-gradient(135deg,#9875ff,#6337c8)!important;box-shadow:0 3px 0 #4c2a9c,0 5px 10px rgba(98,55,200,.18)!important;color:#fff!important}
-#kidMapView #petaJalan .nusa-level-card.lc-purple .nlc-icon {background:linear-gradient(145deg,#fff,#e9e0ff)!important;border-color:#d0c0ff!important;box-shadow:0 3px 0 #d0c0ff,inset 0 1px 0 #fff!important}
-#kidMapView #petaJalan .nusa-level-card.lc-purple .nlc-title {color:#38256e!important}
-#kidMapView #petaJalan .nusa-level-card.lc-purple .nlc-mini-chip {background:#fff!important;border-color:#d7caff!important;color:#6846cf!important}
-#kidMapView #petaJalan .nusa-level-card.lc-purple .nlc-prog-track span {background:linear-gradient(90deg,#c0adff,#7447df 72%,#f4c94f)!important}
-
-#kidMapView #petaJalan .nusa-level-card.is-complete {
-  border-color:#9bd9bd!important;
-  background:radial-gradient(circle at 100% 0%,rgba(135,231,181,.45),transparent 45%),linear-gradient(145deg,#fff,#effff6)!important;
-  box-shadow:0 4px 0 #b8e8d1,0 8px 16px rgba(23,132,95,.10),inset 0 1px 0 #fff!important;
-}
-#kidMapView #petaJalan .nusa-level-card.is-complete .nlc-pill {background:linear-gradient(135deg,#46c78c,#17845f)!important;box-shadow:0 3px 0 #116646!important;color:#fff!important}
-@media(max-width:600px){
- #kidMapView #petaJalan .nusa-level-card {border-width:1.5px!important;border-radius:18px!important}
-}
-</style>
-
 </body>
 </html>
