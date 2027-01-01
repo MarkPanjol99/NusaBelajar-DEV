@@ -1,34 +1,24 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>NUSA Belajar 4 Bahasa</title>
-  <meta name="description" content="Aplikasi belajar 4 bahasa interaktif untuk anak TK: Bahasa Indonesia, Inggris, Jawa sehari-hari, dan Arab dasar (44 level).">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://belajarbahasa.tkceria.biz.id/">
-  <meta property="og:title" content="NUSA Belajar 4 Bahasa di TK Ceria">
-  <meta property="og:description" content="Belajar Bahasa Indonesia, Inggris, Jawa sehari-hari, dan Arab dasar secara seru untuk anak TK — dilengkapi suara pemandu, musik beranda, dan 44 level!">
-  <meta property="og:image" content="https://belajarbahasa.tkceria.biz.id/og_nusa_tk_ceria.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="NUSA Belajar 4 Bahasa di TK Ceria">
-  <meta name="twitter:description" content="Belajar 4 bahasa interaktif untuk anak TK — 44 level seru!">
-  <meta name="twitter:image" content="https://belajarbahasa.tkceria.biz.id/og_nusa_tk_ceria.jpg">
-  <link rel="icon" type="image/png" href="../../assets/icon_nusa.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=26">
-  <script src="../../config.js?v=20"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NUSA — Ayo Baca PAUD</title>
+  <link rel="icon" type="image/png" href="../../assets/icon_nusa.png" />
+  <link rel="apple-touch-icon" href="../../assets/icon_nusa.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/style.css?v=24" />
+  <link rel="stylesheet" href="style.css?v=22" />
+  <link rel="stylesheet" href="../../shared/module-ui.css?v=54" />
+  <script src="../../config.js?v=21"></script>
   <script src="../../shared/progress_sync.js?v=20"></script>
-  <script>window.checkNusaAccess('bahasa', '../../index.html');</script>
-  <style>
-    #loginScreen, #btnMasukTop, #btnKeluarTop { display: none !important; }
-  </style>
+  <script>window.checkNusaAccess('membaca', '../../index.html');</script>
 
 <style id="nusa-v5-adopted-card">
 .nusa-v5-card {
- --v5-accent:#5145b5;--v5-shadow:#38318a;--v5-bg1:#f7f6ff;--v5-bg2:#e8e7ff;--v5-glow:#c8c5ff;
+ --v5-accent:#2363b8;--v5-shadow:#184d91;--v5-bg1:#f4f9ff;--v5-bg2:#e5f0ff;--v5-glow:#b8d9ff;
  display:block!important;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
  padding:20px 18px 17px!important;border:1px solid color-mix(in srgb,var(--v5-accent) 16%,white);
  border-radius:25px!important;
@@ -81,1899 +71,229 @@
 @media(prefers-reduced-motion:reduce){.nusa-v5-art img{animation:none}}
 </style>
 
-<style id="nusa-v14-banner-one-card-width">
-/* DEV V14: banner pembuka dibuat selebar satu kartu bahasa di PC; layar kecil tetap penuh. */
-.nusa-mod-banner.nusa-v5-card {
-  box-sizing: border-box !important;
-  width: calc((100% - 22px) / 2) !important;
-  max-width: 700px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-@media (max-width: 760px) {
-  .nusa-mod-banner.nusa-v5-card {
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-}
-@media (min-width: 761px) and (max-width: 1100px) {
-  .nusa-mod-banner.nusa-v5-card {
-    width: min(68%, 700px) !important;
-  }
-}
-</style>
-
-<style id="nusa-header-icons-unified-v1">
-/* DEV-only: samakan ukuran dan bentuk tombol Musik, Suara, Beranda tanpa mengubah handler */
-.topbar-right > #btnMusic,
-.topbar-right > #btnSfx,
-.topbar-right > a[aria-label="Kembali ke Hub NUSA"],
-.nusa-topbar-actions > #btnMusikBeranda,
-.nusa-topbar-actions > .tb-suara,
-.nusa-topbar-actions > a.tb-beranda,
-.topbar-actions > #btnMusik,
-.topbar-actions > #btnSuara,
-.topbar-actions > a[aria-label="Kembali ke Hub NUSA"] {
-  box-sizing:border-box !important; width:40px !important; min-width:40px !important; max-width:40px !important;
-  height:40px !important; min-height:40px !important; max-height:40px !important;
-  padding:0 !important; margin:0; display:inline-flex !important; align-items:center !important; justify-content:center !important;
-  border-radius:13px !important; font-size:20px !important; line-height:1 !important; gap:0 !important;
-  text-decoration:none !important; flex:0 0 40px !important; vertical-align:middle;
-  border:1px solid rgba(128,145,165,.28) !important; box-shadow:0 2px 0 rgba(45,55,72,.10);
-}
-.topbar-right > #btnMusic, .topbar-right > #btnSfx,
-.topbar-right > a[aria-label="Kembali ke Hub NUSA"],
-.nusa-topbar-actions > #btnMusikBeranda, .nusa-topbar-actions > .tb-suara,
-.nusa-topbar-actions > a.tb-beranda, .topbar-actions > #btnMusik,
-.topbar-actions > #btnSuara, .topbar-actions > a[aria-label="Kembali ke Hub NUSA"] {
-  color:#4c4b75 !important; background:rgba(255,255,255,.94) !important;
-}
-@media (max-width:600px) {
- .topbar-right > #btnMusic, .topbar-right > #btnSfx,
- .topbar-right > a[aria-label="Kembali ke Hub NUSA"],
- .nusa-topbar-actions > #btnMusikBeranda, .nusa-topbar-actions > .tb-suara,
- .nusa-topbar-actions > a.tb-beranda, .topbar-actions > #btnMusik,
- .topbar-actions > #btnSuara, .topbar-actions > a[aria-label="Kembali ke Hub NUSA"] {
-   width:36px !important; min-width:36px !important; max-width:36px !important; height:36px !important; min-height:36px !important; max-height:36px !important; flex-basis:36px !important; border-radius:12px !important; font-size:18px !important;
- }
-}
-</style>
-
-
-<style id="nusa-4bahasa-header-icon-fix-v3">
-/* DEV V3: header submodul 4 Bahasa memakai ikon saja; status musik tetap aksesibel */
-.tb-pill.tb-musik, .tb-pill.tb-suara, .tb-pill.tb-beranda {
-  box-sizing:border-box !important; width:40px !important; min-width:40px !important; max-width:40px !important;
-  height:40px !important; min-height:40px !important; max-height:40px !important; padding:0 !important;
-  display:inline-flex !important; align-items:center !important; justify-content:center !important; gap:0 !important;
-  border-radius:13px !important; line-height:1 !important; flex:0 0 40px !important; text-decoration:none !important;
-}
-@media(max-width:600px) { .tb-pill.tb-musik, .tb-pill.tb-suara, .tb-pill.tb-beranda {
-  width:36px !important; min-width:36px !important; max-width:36px !important; height:36px !important;
-  min-height:36px !important; max-height:36px !important; flex-basis:36px !important; border-radius:12px !important; font-size:18px !important;
-} }
-</style>
-
-
-<style id="nusa-4bahasa-sticky-header-main-navbar-v4">
-/* DEV V4: jadikan area anak sebagai viewport sendiri agar header tidak ikut tergulir. */
-#studentApp.kid-world {
-  height: 100dvh !important;
-  min-height: 100dvh !important;
-  max-height: 100dvh !important;
-  overflow: hidden !important;
-  display: flex !important;
-  flex-direction: column !important;
-}
-#studentApp .nusa-topbar {
-  position: relative !important;
-  inset: auto !important;
-  z-index: 1200 !important;
-  flex: 0 0 auto !important;
-  width: 100% !important;
-}
-#studentApp .kid-scroll-area {
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
-}
-#nusaModuleBottomNav {
-  position: fixed !important;
-  z-index: 1500 !important;
-  left: 50% !important;
-  bottom: max(10px, env(safe-area-inset-bottom)) !important;
-  transform: translateX(-50%) !important;
-  width: min(540px, calc(100vw - 24px)) !important;
-  box-sizing: border-box !important;
-  display: grid !important;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-  gap: 3px !important;
-  padding: 7px 8px !important;
-  border: 1px solid rgba(255,255,255,.98) !important;
-  border-radius: 23px !important;
-  background: rgba(250,249,255,.94) !important;
-  box-shadow: 0 9px 30px rgba(105,91,157,.2), inset 0 1px 0 white !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-}
-#nusaModuleBottomNav .nusa-module-bottom-item {
-  min-width: 0 !important;
-  min-height: 48px !important;
-  padding: 4px 2px !important;
-  border: 0 !important;
-  border-radius: 15px !important;
-  background: transparent !important;
-  color: #9894aa !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 3px !important;
-  font-family: 'Nunito', sans-serif !important;
-  font-size: .63rem !important;
-  font-weight: 800 !important;
-  line-height: 1.1 !important;
-  cursor: pointer !important;
-}
-#nusaModuleBottomNav .nusa-module-bottom-icon { font-size: 1.35rem !important; line-height: 1.1 !important; }
-#nusaModuleBottomNav .nusa-module-bottom-item.is-active { color: #7555dc !important; background: #eee9ff !important; }
-#nusaModuleBottomNav .nusa-module-bottom-item:focus-visible { outline: 3px solid #a78bfa; outline-offset: 1px; }
-@media (max-width: 480px) {
-  #studentApp .nusa-topbar { padding: 8px 10px !important; gap: 6px !important; }
-  #studentApp .nusa-topbar-actions { gap: 4px !important; flex-wrap: nowrap !important; }
-  #studentApp .nusa-brand { min-width: 0 !important; }
-  #studentApp .nusa-brand-title { font-size: .8rem !important; }
-  #studentApp .nusa-brand-sub { font-size: .58rem !important; }
-  #studentApp .kid-scroll-area { padding-left: 12px !important; padding-right: 12px !important; padding-bottom: calc(108px + env(safe-area-inset-bottom)) !important; }
-  #nusaModuleBottomNav { width: calc(100vw - 24px) !important; bottom: max(8px, env(safe-area-inset-bottom)) !important; }
-  #nusaModuleBottomNav .nusa-module-bottom-item { min-height: 46px !important; font-size: .62rem !important; }
-  #nusaModuleBottomNav .nusa-module-bottom-icon { font-size: 1.25rem !important; }
-}
-</style>
-
-
-<style id="nusa-4bahasa-window-scroll-header-nav-v5">
-/* DEV V5: gunakan scroll halaman normal, bukan scrollbar bersarang di panel anak.
-   Header sticky pada viewport dan navbar utama tetap fixed di bawah. */
-html, body {
-  min-height: 100% !important;
-  height: auto !important;
-  overflow-x: clip !important;
-  overflow-y: auto !important;
-}
-#studentApp.kid-world {
-  height: auto !important;
-  min-height: 100vh !important;
-  min-height: 100dvh !important;
-  max-height: none !important;
-  overflow: visible !important;
-  display: block !important;
-}
-#studentApp .nusa-topbar {
-  position: sticky !important;
-  top: 0 !important;
-  inset-inline: 0 !important;
-  z-index: 1200 !important;
-  width: 100% !important;
-}
-#studentApp .kid-scroll-area {
-  flex: initial !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  overflow: visible !important;
-  overflow-x: clip !important;
-  overflow-y: visible !important;
-  overscroll-behavior-y: auto !important;
-  -webkit-overflow-scrolling: auto !important;
-  padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
-}
-#nusaModuleBottomNav {
-  position: fixed !important;
-  z-index: 1500 !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: max(10px, env(safe-area-inset-bottom)) !important;
-  transform: translateX(-50%) !important;
-  width: min(540px, calc(100vw - 24px)) !important;
-  display: grid !important;
-  visibility: visible !important;
-}
-@media (max-width: 640px) {
-  #studentApp .nusa-topbar { position: sticky !important; top: 0 !important; }
-  #nusaModuleBottomNav {
-    width: calc(100vw - 20px) !important;
-    bottom: max(8px, env(safe-area-inset-bottom)) !important;
-    padding: 6px 5px !important;
-    border-radius: 21px !important;
-  }
-  #nusaModuleBottomNav .nusa-module-bottom-item {
-    min-height: 46px !important;
-    font-size: .62rem !important;
-  }
-}
-</style>
-
-
-<style id="nusa-4bahasa-header-fixed-scroll-v6">
-/* DEV V6: header selalu menempel pada viewport; scroll tetap pada halaman utama. */
-html, body {
-  height: auto !important;
-  min-height: 100% !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-}
-#studentApp.kid-world {
-  height: auto !important;
-  min-height: 100vh !important;
-  min-height: 100dvh !important;
-  max-height: none !important;
-  overflow: visible !important;
-  display: block !important;
-}
-#studentApp > .nusa-topbar,
-#studentApp .nusa-topbar {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-  z-index: 3000 !important;
-  margin: 0 !important;
-  border-radius: 0 0 16px 16px !important;
-  background: rgba(255,255,255,.98) !important;
-  box-shadow: 0 4px 16px rgba(45,35,90,.10) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-/* Header fixed keluar dari aliran dokumen, jadi beri ruang aman untuk konten. */
-#studentApp .kid-scroll-area {
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  overflow: visible !important;
-  overflow-x: clip !important;
-  overflow-y: visible !important;
-  padding-top: 78px !important;
-  padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)) !important;
-  scroll-padding-top: 78px !important;
-  scroll-padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)) !important;
-}
-#nusaModuleBottomNav {
-  position: fixed !important;
-  z-index: 3100 !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
-  transform: translateX(-50%) !important;
-  width: min(540px, calc(100vw - 20px)) !important;
-  box-sizing: border-box !important;
-  display: grid !important;
-  visibility: visible !important;
-}
-@media (max-width: 640px) {
-  #studentApp .nusa-topbar { min-height: 58px !important; }
-  #studentApp .kid-scroll-area {
-    padding-top: 68px !important;
-    padding-left: 12px !important;
-    padding-right: 12px !important;
-    padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)) !important;
-    scroll-padding-top: 68px !important;
-  }
-  #nusaModuleBottomNav {
-    width: calc(100vw - 20px) !important;
-    bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
-  }
-}
-</style>
-
-
-<style id="nusa-4bahasa-header-match-module-desktop-v9">
-/* DEV V9: samakan lebar header PC dengan pola modul NUSA lain seperti Ayo Baca.
-   Mobile tetap memakai perilaku V6 agar perubahan yang sudah baik tidak terganggu. */
-@media (min-width: 721px) {
-  #studentApp > .nusa-topbar,
-  #studentApp .nusa-topbar {
-    left: 50% !important;
-    right: auto !important;
-    width: min(1330px, calc(100vw - 32px)) !important;
-    max-width: 1330px !important;
-    transform: translateX(-50%) !important;
-    margin: 0 !important;
-    border-radius: 0 0 16px 16px !important;
-    box-sizing: border-box !important;
-  }
-}
-@media (max-width: 720px) {
-  #studentApp > .nusa-topbar,
-  #studentApp .nusa-topbar {
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    transform: none !important;
-  }
-}
-</style>
-
-
-<style id="nusa-4bahasa-desktop-size-parity-ayo-membaca-v11">
-/* DEV V11: samakan lebar header dan area konten desktop dengan acuan Ayo Membaca.
-   Selector header dibuat global karena topbar berada di luar #studentApp pada sebagian struktur. */
-@media (min-width: 721px) {
-  .nusa-topbar,
-  #studentApp > .nusa-topbar,
-  #studentApp .nusa-topbar {
-    left: 50% !important;
-    right: auto !important;
-    width: min(1240px, calc(100vw - 32px)) !important;
-    max-width: 1240px !important;
-    transform: translateX(-50%) !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    box-sizing: border-box !important;
-  }
-  #studentApp .kid-scroll-area {
-    width: min(1240px, calc(100vw - 32px)) !important;
-    max-width: 1240px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    box-sizing: border-box !important;
-  }
-}
-@media (max-width: 720px) {
-  .nusa-topbar,
-  #studentApp > .nusa-topbar,
-  #studentApp .nusa-topbar {
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    transform: none !important;
-  }
-}
-</style>
-
-<style id="nusa-4bahasa-desktop-width-fix-v12">
-/* DEV V12: samakan lebar header dan area konten dengan modul lain pada PC. */
-@media (min-width: 781px) {
-  #studentApp .nusa-topbar,
-  body .nusa-topbar {
-    width: min(100% - 32px, 1240px) !important;
-    max-width: 1240px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    box-sizing: border-box !important;
-  }
-  #studentApp .kid-scroll-area,
-  body .kid-scroll-area {
-    width: min(100% - 32px, 1240px) !important;
-    max-width: 1240px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    box-sizing: border-box !important;
-  }
-}
-@media (max-width: 780px) {
-  #studentApp .nusa-topbar, body .nusa-topbar { width:100%; max-width:100%; }
-  #studentApp .kid-scroll-area, body .kid-scroll-area { width:100%; max-width:100%; }
-}
-</style>
-
-
-
-
-<style id="nusa-v17-banner-adopt-reading-width">
-/* DEV V17: adopsi lebar banner modul Ayo Membaca.
-   Banner mengikuti lebar area konten; kartu bahasa tidak disentuh. */
-body #studentApp section.nusa-mod-banner.nusa-v5-card {
-  box-sizing: border-box !important;
-  display: block !important;
-  width: 100% !important;
-  max-width: 1200px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  flex: 0 1 auto !important;
-  align-self: stretch !important;
-}
-@media (max-width: 760px) {
-  body #studentApp section.nusa-mod-banner.nusa-v5-card {
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-}
-</style>
-
 </head>
 <body>
-<audio id="bgMusic" src="../../assets/musik_beranda.mp3" loop preload="auto"></audio>
+  <!-- Musik Latar Beranda -->
+  <audio id="bgmHome" src="../../assets/musik_beranda.mp3" loop preload="auto"></audio>
 
-<div id="syncToast" class="sync-toast">☁️ Menyinkronkan data dengan server...</div>
+  <!-- Dekorasi latar lembut -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="cloud c1">☁️</span>
+    <span class="cloud c2">☁️</span>
+    <span class="cloud c3">✨</span>
+    <span class="cloud c4">🌟</span>
+  </div>
 
-<div class="tablet-shell">
-  <div class="tablet-screen">
-
-    <!-- ==================== 1. DASHBOARD GURU & ADMIN (TIDAK DIPAKAI - DIALIHKAN KE HUB) ==================== -->
-    <div id="staffDashboard" class="dashboard-layout" style="display:none;">
-      <aside class="sidebar">
-        <div>
-          <div class="sidebar-brand">
-            <div class="brand-avatar">🤖</div>
-            <div>
-              <div class="brand-text-title">Panel Guru</div>
-              <div class="brand-text-sub">4 Bahasa</div>
-            </div>
-          </div>
-          <nav class="nav-list">
-            <button class="nav-item active" id="navHome" onclick="bukaMenuStaff('home', this)"><span>🏠</span> Beranda</button>
-            <button class="nav-item" id="navClass" onclick="bukaMenuStaff('class', this)"><span>👥</span> Data Siswa</button>
-            <button class="nav-item" id="navHistory" onclick="bukaMenuStaff('history', this)"><span>📜</span> Riwayat</button>
-            <button class="nav-item" id="navReports" onclick="bukaMenuStaff('reports', this)"><span>📊</span> Rekap Nilai</button>
-            <button class="nav-item" id="navLessons" onclick="masukModePratinjau()"><span>🎮</span> Uji Soal</button>
-            <button class="nav-item" id="navGuru" onclick="bukaMenuStaff('guru', this)" style="display:none;"><span>👩‍🏫</span> Data Guru</button>
-          </nav>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btnBack" class="icon-btn hidden" type="button" aria-label="Kembali">⬅️</button>
+        <div class="brand" id="brandHome" title="Kembali ke Beranda">
+          <img src="../../assets/logo_nusa.png" alt="Logo NUSA" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <span class="brand-logo hidden" aria-hidden="true">📖</span>
+          <h1 id="headerTitle">NUSA Ayo Baca</h1>
         </div>
-        <div class="sidebar-bottom">
-          <button class="nav-item" onclick="sinkronkanDariServer(true)"><span>🔄</span> Segarkan</button>
-          <button class="nav-item" id="navSettings" onclick="bukaMenuStaff('settings', this)"><span>⚙️</span> Pengaturan</button>
-          <button class="nav-item" onclick="logout()" style="color:#c95d5b;"><span>🚪</span> Keluar</button>
-        </div>
-      </aside>
-      <main class="main-area">
-        <div id="viewStaffHome"><div id="overviewCardsGrid"></div><div id="smartActionsList"></div></div>
-        <div id="viewStaffClass" style="display:none;"><tbody id="tabelSiswaBody"></tbody></div>
-        <div id="viewStaffHistory" style="display:none;"><select id="filterLogSiswa"></select><select id="filterLogBahasa"></select><tbody id="tabelRiwayatBody"></tbody></div>
-        <div id="viewStaffReports" style="display:none;"><select id="filterBahasaRekap"></select><tbody id="tabelRekapBody"></tbody></div>
-        <div id="viewStaffGuru" style="display:none;"><tbody id="tabelGuruBody"></tbody></div>
-        <div id="viewStaffSettings" style="display:none;"><input type="text" id="inputGasApiUrl"></div>
-      </main>
-    </div>
+      </div>
+      <div class="topbar-right">
+        <button id="btnMusic" class="icon-btn sfx-btn" type="button" aria-label="Musik Beranda" title="Musik Beranda">🎵</button>
+        <button id="btnSfx" class="icon-btn sfx-btn" type="button" aria-label="Efek Suara" title="Efek Suara">🔊</button>
+        <button id="btnTrophy" class="star-pill" type="button" title="Lihat Piala &amp; Bintang">
+          <span class="star-spin">⭐</span>
+          <span id="starCount">0</span>
+        </button>
+        <a href="../../index.html" class="icon-btn" aria-label="Kembali ke Hub NUSA" title="Menu Utama" style="text-decoration:none;">🏠</a>
+      </div>
+    </header>
 
-    <!-- ==================== 2. DASHBOARD ANAK (TERHUBUNG KE HUB NUSA) ==================== -->
-    <div id="studentApp" class="kid-world" style="display:flex;">
-      <header class="nusa-topbar">
-        <div class="nusa-brand" onclick="bukaBerandaAnak()">
-          <div class="nusa-logo-badge"><img src="../../assets/logo_nusa.png" alt="Logo NUSA" class="nusa-img-icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><svg class="nusa-svg-fb" width="28" height="28" viewBox="0 0 64 64" style="display:none;"><circle cx="32" cy="34" r="22" fill="#06d6a0"/><circle cx="24" cy="29" r="4" fill="#fff"/><circle cx="40" cy="29" r="4" fill="#fff"/><circle cx="25" cy="29" r="2" fill="#1e293b"/><circle cx="41" cy="29" r="2" fill="#1e293b"/><path d="M24 41 Q32 48 40 41" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/><polygon points="32,6 26,16 38,16" fill="#ffd166"/></svg></div>
-          <div>
-            <div class="nusa-brand-title">NUSA Belajar</div>
-            <div class="nusa-brand-sub" id="studentHeaderSub">Petualangan 4 Bahasa</div>
+    <!-- 1. HALAMAN BERANDA (PROFIL) -->
+    <main id="homeView" class="view hidden">
+      <section class="hero-card hero-landing">
+        <div class="hero-logo-wrap">
+          <img src="../../assets/icon_nusa.png" alt="Nusa Sahabat Belajar" class="hero-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hero-mascot-fallback hidden" aria-hidden="true">🦊</span>
+        </div>
+        <div class="hero-text">
+          <span class="hero-chip">NUSA Dunia Belajar PAUD</span>
+          <h2>Belajar Membaca Jadi Cepat, Seru &amp; Menyenangkan</h2>
+          <p>Dirancang bertahap dari <strong>Papan A–Z sampai Level 10</strong> dengan pendekatan Suku Kata &amp; Fonik agar anak cepat lancar membaca.</p>
+          <div class="hero-actions">
+            <button id="btnStartLearn" class="btn btn-cta" type="button">🚀 Mulai Belajar</button>
+            <button id="btnScrollProfile" class="btn btn-ghost" type="button">ℹ️ Lihat Profil</button>
           </div>
         </div>
+      </section>
 
-        <div class="nusa-topbar-actions">
-          <button id="btnBackDashboard" class="tb-pill tb-indigo" onclick="kembaliKeDashboardStaff()" style="display:none;">← Guru</button>
-          <button id="btnModeBebas" class="tb-pill tb-amber" onclick="toggleModeBebas()" style="display:none;">🔓 Bebas</button>
-          <button id="btnMasukTop" class="tb-pill tb-masuk" onclick="bukaModalLogin()" style="display:none;">🔐 Masuk</button>
-          <button id="btnKeluarTop" class="tb-pill tb-keluar" onclick="logout()" style="display:none;">🚪 Keluar</button>
-          <button id="btnMusikBeranda" class="tb-pill tb-musik" type="button" onclick="toggleMusikBeranda()" aria-label="Musik" title="Musik">🎵</button>
-          <button class="tb-pill tb-suara" type="button" onclick="sapaMaskotNusa()" aria-label="Suara" title="Suara">🔊</button>
-          <div class="tb-pill tb-star" id="kidTotalStarsTop">⭐ 0</div>
-          <a href="../../index.html" class="tb-pill tb-beranda" aria-label="Kembali ke Hub NUSA" title="Beranda" style="text-decoration:none;">🏠</a>
+      <!-- Statistik Ringkas -->
+      <section class="stats-grid" aria-label="Ringkasan Materi">
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-value">11</div>
+          <div class="stat-label">Modul &amp; Level</div>
         </div>
-      </header>
+        <div class="stat-card">
+          <div class="stat-icon">🔤</div>
+          <div class="stat-value">26</div>
+          <div class="stat-label">Huruf A–Z</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-value" id="statTrophyUnlocked">0/5</div>
+          <div class="stat-label">Piala Terbuka</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-value" id="statStars">0</div>
+          <div class="stat-label">Total Bintang</div>
+        </div>
+      </section>
 
-      <div class="kid-scroll-area">
-        <!-- HOME HUB 4 BAHASA -->
-        <div id="kidHomeView">
-          <section class="nusa-hero-card" style="display:none;">
-            <div class="hero-left">
-              <div class="hero-status-pill">
-                <span class="hero-dot"></span> 4 Bahasa Terpadu • 44 Materi Interaktif
-              </div>
-              <h1 class="hero-greeting">
-                Halo, <span class="hero-name-pill" id="heroStudentName">Adik</span> 👋!
-              </h1>
-              <div class="hero-question">Mau main &amp; belajar bahasa apa hari ini?</div>
-              <p class="hero-desc">
-                Pilih satu bahasa di bawah ini. Semua dilengkapi suara pemandu Bahasa Indonesia, aktivitas seru, dan hadiah bintang.
-              </p>
+      <!-- Profil Metode & Keunggulan -->
+      <section id="profileSection" class="profile-panel">
+        <div class="section-head">
+          <h3>Tentang Aplikasi &amp; Metode</h3>
+          <p>Mengapa tidak sekadar menghafal nama huruf A–Z di awal?</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🔊</div>
+            <h4>Fonik &amp; Suku Kata</h4>
+            <p>Anak langsung mengenal bunyi huruf dan suku kata terbuka (<em>BA–BI–BU–BE–BO</em>) supaya lebih cepat lancar membaca kata baru.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">✨</div>
+            <h4>Efek Karaoke Interaktif</h4>
+            <p>Kotak suku kata menyala bergantian mengikuti suara, membantu mata anak fokus menyambung bunyi secara alami.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🎤</div>
+            <h4>Latihan Ucap &amp; Kuis</h4>
+            <p>Dilengkapi mikrofon deteksi suara Bahasa Indonesia (<code>id-ID</code>), kuis mini, cerita pendek, konfeti, dan koleksi piala.</p>
+          </article>
+        </div>
+      </section>
 
-              <div class="hero-stats-row">
-                <div class="hero-stat-card">
-                  <div class="hero-stat-icon">⭐</div>
-                  <div>
-                    <div class="hero-stat-val" id="heroTotalStars">0</div>
-                    <div class="hero-stat-lbl">Total Bintang</div>
-                  </div>
-                </div>
-                <div class="hero-stat-card">
-                  <div class="hero-stat-icon">🏆</div>
-                  <div>
-                    <div class="hero-stat-val" id="heroTrophyCount">0 / 4</div>
-                    <div class="hero-stat-lbl">Piala Terbuka</div>
-                  </div>
-                </div>
-              </div>
+      <!-- Alur Belajar -->
+      <section class="profile-panel">
+        <div class="section-head">
+          <h3>Alur Belajar Bertahap (Level 1–10)</h3>
+          <p>Ikuti urutan dari pengenalan sampai membaca cerita mini.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <h4>Kenal Bunyi</h4>
+            <p>Papan A–Z, Level 1 Vokal &amp; Level 2 Suku Kata KV.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <h4>Rangkai Kata</h4>
+            <p>Level 3–5: 2 &amp; 3 suku kata terbuka.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <h4>Bunyi Khusus</h4>
+            <p>Level 6–8: Huruf mati KVK, NG/NY &amp; diftong AI/AU/OI.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">4</span>
+            <h4>Kalimat &amp; Cerita</h4>
+            <p>Level 9 kalimat pendek &amp; Level 10 cerita mini.</p>
+          </div>
+        </div>
+        <div class="bottom-cta">
+          <button id="btnStartBottom" class="btn btn-primary" type="button">📖 Pilih Level Sekarang</button>
+        </div>
+      </section>
 
-              <div class="hero-progress-wrap">
-                <div class="hero-progress-top">
-                  <span>Target Bintang Berikutnya</span>
-                  <span id="heroProgressLabel">0 / 20</span>
-                </div>
-                <div class="hero-progress-track">
-                  <div class="hero-progress-fill" id="heroProgressBar" style="width:0%;"></div>
-                </div>
-              </div>
-            </div>
+      <footer class="app-footer">
+        <p><strong>NUSA — Ayo Baca PAUD</strong> · Media Belajar Membaca Interaktif · Data progres tersimpan otomatis di perangkat.</p>
+      </footer>
+    </main>
 
-            <div class="hero-right">
-              <div class="hero-mascot-ring">
-                <div class="hero-mascot-circle" onclick="sapaMaskotNusa()"><img src="../../assets/icon_nusa.png" alt="NUSA" class="nusa-img-hero" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><svg class="nusa-svg-fb" width="78" height="78" viewBox="0 0 64 64" style="display:none;"><circle cx="32" cy="34" r="24" fill="#06d6a0"/><circle cx="24" cy="29" r="4.5" fill="#fff"/><circle cx="40" cy="29" r="4.5" fill="#fff"/><circle cx="25" cy="29" r="2.2" fill="#1e293b"/><circle cx="41" cy="29" r="2.2" fill="#1e293b"/><path d="M23 41 Q32 49 41 41" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linecap="round"/><polygon points="32,4 25,16 39,16" fill="#ffd166"/><circle cx="13" cy="22" r="5" fill="#05b384"/><circle cx="51" cy="22" r="5" fill="#05b384"/></svg></div>
-                <span class="float-chip chip-1">🇮🇩 ID</span>
-                <span class="float-chip chip-2">🇬🇧 EN</span>
-                <span class="float-chip chip-3">🏛️ Jawa</span>
-                <span class="float-chip chip-4">🌙 Arab</span>
-              </div>
-            </div>
-          </section>
-
-          <!-- HEADER ANIMASI 4 BAHASA -->
-          <section class="nusa-mod-banner mod-hero-indigo nusa-v5-card">
+    <!-- 2. HALAMAN MENU PILIH LEVEL -->
+    <main id="menuView" class="view">
+      <section class="hero-card compact-hero mod-hero-blue nusa-v5-card">
   <div class="nusa-v5-body">
     <div class="hero-text nusa-v5-copy">
-      <h2>Mulai Belajar Bahasa</h2>
-      <p>Yuk, kenali kata-kata baru dalam berbagai bahasa!</p>
+      <h2>Mulai Membaca</h2>
+      <p>Yuk, kenali huruf dan temukan keseruan membaca!</p>
       <div class="nusa-v5-motivation">
         <span class="nusa-v5-motivation-label">✨ SEMANGAT!</span>
-        Ayo belajar kata baru dalam empat bahasa!
+        Yuk, kenali huruf dan temukan cerita seru!
       </div>
-      <div class="nusa-v5-chips"><span>Indonesia</span><span>Inggris</span><span>Jawa</span><span>Arab</span></div>
-      
-      
+      <div class="nusa-v5-chips"><span>A–Z</span><span>Suku Kata</span><span>Level 1–10</span></div>
+      <div class="hero-progress nusa-v5-progress">
+          <div class="hero-progress-bar"><div id="homeProgressFill" class="hero-progress-fill" style="width:0%;"></div></div>
+          <span id="heroProgressLabel" class="hero-progress-label">0 / 10 ⭐</span>
+        </div>
+      <div class="mb-hero-meta-row">
+            <span id="mbHeroLevelsDone" class="mb-hero-levels-pill">0 / 11 Level Selesai · 🏆 0/5</span>
+          </div>
     </div>
-    <div class="nusa-v5-art" aria-hidden="true" onclick="sapaMaskotNusa()" title="Sapa NUSA">
-      <img src="data:image/webp;base64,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" alt="" loading="eager" />
+    <div class="nusa-v5-art" aria-hidden="true">
+      <img src="data:image/webp;base64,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" alt="" loading="eager" />
     </div>
   </div>
 </section>
 
-          <div id="bh4ResumeBanner" style="display:none;"></div>
-          <div id="bh4FilterBar" class="bh4-filter-bar"></div>
+      <div id="mbResumeBanner" class="hidden"></div>
+      <div id="mbFilterBar" class="mb-filter-bar"></div>
+      <div id="mbMenuGrid" class="menu-grid mb-menu-grid"></div>
+    </main>
 
-          <div class="nusa-modules-grid">
-            <!-- Kartu 1: Bahasa Indonesia (Biru) -->
-            <div class="nusa-mod-card theme-blue" onclick="bukaModulBahasa('indo')">
-              <div class="mod-top-row">
-                <span class="mod-badge-count">11 Materi</span>
-                <span class="mod-star-pill" id="homeStarIndo">⭐ 0</span>
-              </div>
-              <div class="mod-body-row">
-                <div class="mod-icon-box"><svg viewBox="0 0 36 24" width="42" height="28" style="border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.16);border:1px solid rgba(0,0,0,0.08);display:block;"><rect width="36" height="12" fill="#ef4444"/><rect y="12" width="36" height="12" fill="#ffffff"/></svg></div>
-                <div class="mod-text">
-                  <div class="mod-title">Bahasa Indonesia</div>
-                  <div class="mod-desc">Kenal gambar, huruf awal, suku kata, kosakata, hingga cerita pendek Level 10.</div>
-                  <div class="mod-tags">
-                    <span class="mod-tag">Dasar</span>
-                    <span class="mod-tag">Suku Kata</span>
-                    <span class="mod-tag">Level 1–10</span>
-                  </div>
-                </div>
-              </div>
-              <div class="mod-prog-track"><span id="homeBarIndo" style="width:0%;"></span></div>
-              <div class="mod-footer-row">
-                <span class="mod-prog-mini" id="homeProgIndo">0 / 11 Selesai</span>
-                <span class="mod-cta-btn">Mulai Main →</span>
-              </div>
-            </div>
-
-            <!-- Kartu 2: Bahasa Inggris (Hijau) -->
-            <div class="nusa-mod-card theme-green" onclick="bukaModulBahasa('inggris')">
-              <div class="mod-top-row">
-                <span class="mod-badge-count">11 Materi</span>
-                <span class="mod-star-pill" id="homeStarInggris">⭐ 0</span>
-              </div>
-              <div class="mod-body-row">
-                <div class="mod-icon-box"><svg viewBox="0 0 60 36" width="42" height="28" style="border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.16);display:block;"><rect width="60" height="36" fill="#1d4ed8"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#dc2626" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#dc2626" stroke-width="6"/></svg></div>
-                <div class="mod-text">
-                  <div class="mod-title">Bahasa Inggris</div>
-                  <div class="mod-desc">Warna, angka, hewan, sapaan, benda sehari-hari, hingga kalimat sederhana.</div>
-                  <div class="mod-tags">
-                    <span class="mod-tag">Vocabulary</span>
-                    <span class="mod-tag">Greetings</span>
-                    <span class="mod-tag">Level 1–10</span>
-                  </div>
-                </div>
-              </div>
-              <div class="mod-prog-track"><span id="homeBarInggris" style="width:0%;"></span></div>
-              <div class="mod-footer-row">
-                <span class="mod-prog-mini" id="homeProgInggris">0 / 11 Selesai</span>
-                <span class="mod-cta-btn">Mulai Main →</span>
-              </div>
-            </div>
-
-            <!-- Kartu 3: Bahasa Jawa (Oranye) -->
-            <div class="nusa-mod-card theme-orange" onclick="bukaModulBahasa('jawa')">
-              <div class="mod-top-row">
-                <span class="mod-badge-count">11 Materi</span>
-                <span class="mod-star-pill" id="homeStarJawa">⭐ 0</span>
-              </div>
-              <div class="mod-body-row">
-                <div class="mod-icon-box">🏛️</div>
-                <div class="mod-text">
-                  <div class="mod-title">Bahasa Jawa</div>
-                  <div class="mod-desc">Angka krama, salam halus, anggota tubuh, unggah-ungguh, dan percakapan sopan.</div>
-                  <div class="mod-tags">
-                    <span class="mod-tag">Krama</span>
-                    <span class="mod-tag">Sopan Santun</span>
-                    <span class="mod-tag">Level 1–10</span>
-                  </div>
-                </div>
-              </div>
-              <div class="mod-prog-track"><span id="homeBarJawa" style="width:0%;"></span></div>
-              <div class="mod-footer-row">
-                <span class="mod-prog-mini" id="homeProgJawa">0 / 11 Selesai</span>
-                <span class="mod-cta-btn">Mulai Main →</span>
-              </div>
-            </div>
-
-            <!-- Kartu 4: Bahasa Arab (Ungu) -->
-            <div class="nusa-mod-card theme-purple" onclick="bukaModulBahasa('arab')">
-              <div class="mod-top-row">
-                <span class="mod-badge-count">11 Materi</span>
-                <span class="mod-star-pill" id="homeStarArab">⭐ 0</span>
-              </div>
-              <div class="mod-body-row">
-                <div class="mod-icon-box">🌙</div>
-                <div class="mod-text">
-                  <div class="mod-title">Bahasa Arab</div>
-                  <div class="mod-desc">Angka, warna, anggota tubuh, keluarga, hewan, dan sapaan Islami dasar.</div>
-                  <div class="mod-tags">
-                    <span class="mod-tag">Kosakata</span>
-                    <span class="mod-tag">Sapaan</span>
-                    <span class="mod-tag">Level 1–10</span>
-                  </div>
-                </div>
-              </div>
-              <div class="mod-prog-track"><span id="homeBarArab" style="width:0%;"></span></div>
-              <div class="mod-footer-row">
-                <span class="mod-prog-mini" id="homeProgArab">0 / 11 Selesai</span>
-                <span class="mod-cta-btn">Mulai Main →</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="nusa-trophy-strip" onclick="bukaTabAnak('trophy')">
-            <div class="nts-left">
-              <div class="nts-icon">🏆</div>
-              <div>
-                <div class="nts-title">Lemari Piala &amp; Bintang</div>
-                <div class="nts-sub">Buka piala juara dari keempat bahasa</div>
-              </div>
-            </div>
-            <div class="nts-right">
-              <span class="mod-star-pill" id="homeTrophyBadge">🏆 0/4</span>
-              <span class="nts-btn">Lihat Piala →</span>
-            </div>
-          </div>
-
-          <div class="nusa-footer-note">
-            NUSA Belajar 4 Bahasa • Terhubung dengan Akun Utama Hub NUSA
-          </div>
-        </div>
-
-        <!-- VIEW DAFTAR LEVEL PER BAHASA -->
-        <div id="kidMapView" style="display:none;">
-          <div class="view-nav-bar" style="margin-bottom:12px;">
-            <button class="btn-back-home" onclick="bukaBerandaAnak()">← Pilih Bahasa</button>
-            <div class="view-lang-title" id="mapLangTitle"><svg viewBox="0 0 36 24" width="22" height="15" style="vertical-align:-2px;margin-right:6px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);"><rect width="36" height="12" fill="#ef4444"/><rect y="12" width="36" height="12" fill="#ffffff"/></svg>Bahasa Indonesia</div>
-          </div>
-
-          <section class="nusa-level-banner theme-blue" id="levelBanner">
-            <div class="nlb-avatar"><img src="../../assets/icon_nusa.png" alt="NUSA" class="nusa-img-banner" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><svg class="nusa-svg-fb" width="28" height="28" viewBox="0 0 64 64" style="display:none;"><circle cx="32" cy="34" r="22" fill="#06d6a0"/><circle cx="24" cy="29" r="4" fill="#fff"/><circle cx="40" cy="29" r="4" fill="#fff"/><circle cx="25" cy="29" r="2" fill="#1e293b"/><circle cx="41" cy="29" r="2" fill="#1e293b"/><path d="M24 41 Q32 48 40 41" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/><polygon points="32,6 26,16 38,16" fill="#ffd166"/></svg></div>
-            <div class="nlb-content">
-              <div class="nlb-title" id="nlbTitle">Pilih Level Bahasa Indonesia</div>
-              <div class="nlb-sub">Kumpulkan bintang untuk membuka semua piala keren!</div>
-              <div class="bh4-map-motivation">✨ <strong>SEMANGAT!</strong><br><span id="bh4MapMotivationText">Ayo belajar Bahasa Indonesia, temukan kata baru setiap hari!</span></div>
-              <div class="bh4-map-tags"><span>Dasar</span><span>Suku Kata</span><span>Level 1–10</span></div>
-              <div class="nlb-progress-row">
-                <div class="nlb-track">
-                  <div class="nlb-fill" id="nlbFill" style="width:0%;"></div>
-                </div>
-                <div class="nlb-count" id="nlbCount">0 / 11 ★</div>
-              </div>
-            </div>
-          </section>
-
-          <div class="lang-cards-row" style="display:none;">
-            <div class="lang-portal indo active" id="portalIndo" onclick="pilihKategori('indo')"><div class="portal-prog" id="progIndo">0 / 11</div></div>
-            <div class="lang-portal inggris" id="portalInggris" onclick="pilihKategori('inggris')"><div class="portal-prog" id="progInggris">0 / 11</div></div>
-            <div class="lang-portal jawa" id="portalJawa" onclick="pilihKategori('jawa')"><div class="portal-prog" id="progJawa">0 / 11</div></div>
-            <div class="lang-portal arab" id="portalArab" onclick="pilihKategori('arab')"><div class="portal-prog" id="progArab">0 / 11</div></div>
-          </div>
-
-          <div id="bh4MapResumeBanner" style="display:none;"></div>
-          <div id="bh4MapFilterBar" class="bh4-map-filterbar" style="display:none;">
-            <div id="bh4MapFilterChips" class="bh4-map-filterchips"></div>
-            <label class="bh4-map-search"><span aria-hidden="true">🔍</span><input id="bh4MapSearchInput" type="search" placeholder="Cari materi Bahasa Indonesia..." autocomplete="off" /></label>
-          </div>
-          <nav id="bh4LevelPills" class="bh4-level-pills" aria-label="Pilih Level Cepat"></nav>
-          <div class="nusa-level-grid" id="petaJalan"></div>
-        </div>
-
-        <!-- VIEW PIALA -->
-        <div id="kidTrophyView" style="display:none;">
-          <div class="view-nav-bar">
-            <button class="btn-back-home" onclick="bukaBerandaAnak()">← Pilih Bahasa</button>
-            <div class="view-lang-title">🏆 Lemari Piala &amp; Bintang</div>
-          </div>
-          <div class="nusa-banner" style="cursor:default;">
-            <div class="nusa-mascot" style="font-size:2rem;">🏆</div>
-            <div class="nusa-speech">
-              <div class="nusa-speech-title">Koleksi Piala Juara</div>
-              <div class="nusa-speech-text">Selesaikan Dasar s.d. Level 10 pada setiap bahasa untuk membuka piala emas!</div>
-            </div>
-          </div>
-          <div class="trophy-grid" id="kidTrophyGrid"></div>
-        </div>
-
-        <!-- AREA KUIS -->
-        <div id="quizBox" class="quiz-box">
-          <div class="quiz-top">
-            <span id="namaModulQuiz">Modul 1</span>
-            <span id="progressText">Soal 1 / 10</span>
-          </div>
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" id="progressBar"></div>
-          </div>
-
-          <div class="audio-controls-row">
-            <button class="btn-suara" onclick="ulangiBacakanSoalDanOpsi()">🔊 Ulangi Soal</button>
-            <button class="mic-status-pill" id="micStatusPill" onclick="aktifkanMikrofonManual()">
-              <span id="micIcon">🎙️</span>
-              <span id="micLabel">Menyiapkan suara...</span>
-            </button>
-          </div>
-          <div class="heard-text" id="heardText"></div>
-
-          <div class="tipe-pill" id="tipePill">TEBAK GAMBAR</div>
-          <div class="soal-gambar" id="soalGambar">🍎</div>
-          <div class="soal-teks" id="soalTeks">Pertanyaan muncul di sini</div>
-          <div id="areaJawaban"></div>
-          <div class="feedback-banner" id="feedbackBanner"></div>
-          <button class="btn-kembali" onclick="tutupKuis()">⬅ Kembali ke Daftar Level</button>
-        </div>
+    <!-- 3. HALAMAN BELAJAR & KUIS -->
+    <main id="levelView" class="view hidden">
+      <nav id="mbLevelPills" class="mb-level-pills" aria-label="Pilih Level Cepat"></nav>
+      <div class="mode-tabs">
+        <button id="tabLearn" class="tab-btn active" type="button">📖 Belajar</button>
+        <button id="tabQuiz" class="tab-btn" type="button">🎯 Kuis Mini</button>
       </div>
 
-      
-<nav id="nusaModuleBottomNav" aria-label="Navigasi utama NUSA">
-  <button type="button" class="nusa-module-bottom-item" data-hub-tab="home" aria-label="Home">
-    <span class="nusa-module-bottom-icon" aria-hidden="true">⌂</span><span>Home</span>
-  </button>
-  <button type="button" class="nusa-module-bottom-item is-active" data-hub-tab="learn" aria-current="page" aria-label="Learn">
-    <span class="nusa-module-bottom-icon" aria-hidden="true">🎓</span><span>Learn</span>
-  </button>
-  <button type="button" class="nusa-module-bottom-item" data-hub-tab="games" aria-label="Games">
-    <span class="nusa-module-bottom-icon" aria-hidden="true">🎮</span><span>Games</span>
-  </button>
-  <button type="button" class="nusa-module-bottom-item" data-hub-tab="rewards" aria-label="Rewards">
-    <span class="nusa-module-bottom-icon" aria-hidden="true">★</span><span>Rewards</span>
-  </button>
-  <button type="button" class="nusa-module-bottom-item" data-hub-tab="profile" aria-label="Profile">
-    <span class="nusa-module-bottom-icon" aria-hidden="true">♙</span><span>Profile</span>
-  </button>
-</nav>
-
-<div id="kidBottomNav" style="display:none;"></div>
-      <div id="nusaGreetingTitle" style="display:none;"></div>
-      <div id="studentHeaderName" style="display:none;"></div>
-      <div id="kidAvatarTop" style="display:none;"></div>
-    </div>
-
-    <!-- Modal Selesai Modul -->
-    <div class="modal-overlay" id="modalSelesai">
-      <div class="modal-card">
-        <h2 id="modalJudul" style="font-family:var(--font-display); margin:0; color:#1e293b;">Hebat!</h2>
-        <div class="modal-bintang" id="modalBintang">⭐⭐⭐</div>
-        <p id="modalPesan" style="font-size:1rem; font-weight:700; color:#64748b;">Skor kamu 10 dari 10</p>
-        <div id="modalPialaTamat" style="display:none; background:#fff3b0; padding:10px; border-radius:14px; font-weight:800; color:#c2410c; margin-top:10px;">
-          🏆 SELAMAT! Kamu Menamatkan Seluruh Level (Dasar–Level 10) Bahasa Ini!
-        </div>
-        <button class="modal-btn" onclick="tutupModalDanKembali()">Lanjut Petualangan 🚀</button>
+      <div id="loadingBox" class="loading-box hidden">
+        <div class="spinner"></div>
+        <p>Menyiapkan kartu seru...</p>
       </div>
+      <div id="levelContent" class="level-content"></div>
+    </main>
+  </div>
+
+  <!-- Modal Koleksi Piala & Stiker -->
+  <div id="trophyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="trophyTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="trophyTitle">🏆 Koleksi Piala</h2>
+        <button id="btnCloseTrophy" class="icon-btn close-btn" type="button" aria-label="Tutup">✖</button>
+      </div>
+      <p class="modal-sub">Kumpulkan bintang untuk membuka semua piala keren!</p>
+      <div id="trophyGrid" class="trophy-grid"></div>
     </div>
   </div>
-</div>
 
-<!-- Memuat Bank Soal Modular (dasar + level1–level10) per bahasa -->
-<script>window.BANK_INDO = []; window.BANK_INGGRIS = []; window.BANK_JAWA = []; window.BANK_ARAB = [];</script>
-<script src="./modul/indonesia/data/dasar.js"></script>
-<script src="./modul/indonesia/data/level1.js"></script>
-<script src="./modul/indonesia/data/level2.js"></script>
-<script src="./modul/indonesia/data/level3.js"></script>
-<script src="./modul/indonesia/data/level4.js"></script>
-<script src="./modul/indonesia/data/level5.js"></script>
-<script src="./modul/indonesia/data/level6.js"></script>
-<script src="./modul/indonesia/data/level7.js"></script>
-<script src="./modul/indonesia/data/level8.js"></script>
-<script src="./modul/indonesia/data/level9.js"></script>
-<script src="./modul/indonesia/data/level10.js"></script>
-<script src="./modul/inggris/data/dasar.js"></script>
-<script src="./modul/inggris/data/level1.js"></script>
-<script src="./modul/inggris/data/level2.js"></script>
-<script src="./modul/inggris/data/level3.js"></script>
-<script src="./modul/inggris/data/level4.js"></script>
-<script src="./modul/inggris/data/level5.js"></script>
-<script src="./modul/inggris/data/level6.js"></script>
-<script src="./modul/inggris/data/level7.js"></script>
-<script src="./modul/inggris/data/level8.js"></script>
-<script src="./modul/inggris/data/level9.js"></script>
-<script src="./modul/inggris/data/level10.js"></script>
-<script src="./modul/jawa/data/dasar.js"></script>
-<script src="./modul/jawa/data/level1.js"></script>
-<script src="./modul/jawa/data/level2.js"></script>
-<script src="./modul/jawa/data/level3.js"></script>
-<script src="./modul/jawa/data/level4.js"></script>
-<script src="./modul/jawa/data/level5.js"></script>
-<script src="./modul/jawa/data/level6.js"></script>
-<script src="./modul/jawa/data/level7.js"></script>
-<script src="./modul/jawa/data/level8.js"></script>
-<script src="./modul/jawa/data/level9.js"></script>
-<script src="./modul/jawa/data/level10.js"></script>
-<script src="./modul/arab/data/dasar.js"></script>
-<script src="./modul/arab/data/level1.js"></script>
-<script src="./modul/arab/data/level2.js"></script>
-<script src="./modul/arab/data/level3.js"></script>
-<script src="./modul/arab/data/level4.js"></script>
-<script src="./modul/arab/data/level5.js"></script>
-<script src="./modul/arab/data/level6.js"></script>
-<script src="./modul/arab/data/level7.js"></script>
-<script src="./modul/arab/data/level8.js"></script>
-<script src="./modul/arab/data/level9.js"></script>
-<script src="./modul/arab/data/level10.js"></script>
-
-<script>
-  const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbwTFeLRwfeTn5hP7_51iWed7rH_D2k5BCXswFBLzDtOj3afJiq3HL8HIaCZxIpuhwAY/exec";
-  function getGasApiUrl() {
-    return DEFAULT_GAS_API_URL || localStorage.getItem('gas_api_url_3bahasa') || '';
-  }
-
-  let DB_CACHE = { siswa: [], guru: [], bintang: {}, logs: [] };
-
-  function tampilkanToast(pesan) {
-    const el = document.getElementById('syncToast');
-    if (!el) return;
-    el.innerText = pesan;
-    el.style.display = 'block';
-    setTimeout(() => { el.style.display = 'none'; }, 2200);
-  }
-
-  async function kirimKeServerGAS(action, payload = {}) {
-    const apiUrl = getGasApiUrl();
-    if (!apiUrl || !/^https?:\/\//i.test(apiUrl)) return null;
-    const body = Object.assign({ action }, payload || {});
-    if (window.nusaAttachSessionPayload) {
-      Object.assign(body, window.nusaAttachSessionPayload(body));
-    }
-    try {
-      const resp = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(body)
-      });
-      return await resp.json();
-    } catch (err) {
-      return null;
-    }
-  }
-
-  async function sinkronkanDariServer(tampilNotif = false, callback = null) {
-    // Cache nilai per materi tetap lokal; backend hanya menyediakan progres bintang agregat.
-    const lokal = localStorage.getItem('cache_3bahasa_server');
-    if (lokal) {
-      try {
-        const parsed = JSON.parse(lokal);
-        if (parsed && typeof parsed === 'object') {
-          DB_CACHE = {
-            siswa: Array.isArray(parsed.siswa) ? parsed.siswa : [],
-            guru: Array.isArray(parsed.guru) ? parsed.guru : [],
-            bintang: parsed.bintang && typeof parsed.bintang === 'object' ? parsed.bintang : {},
-            logs: Array.isArray(parsed.logs) ? parsed.logs : []
-          };
-        }
-      } catch (e) {}
-    }
-
-    const apiUrl = getGasApiUrl();
-    let hubSession = null;
-    try { hubSession = JSON.parse(localStorage.getItem('nusa_session_v1') || 'null'); } catch (e) {}
-    if (!apiUrl || !/^https?:\/\//i.test(apiUrl) || !hubSession || !hubSession.id || !hubSession.sessionToken) {
-      if (callback) callback();
-      return;
-    }
-
-    if (tampilNotif) tampilkanToast("☁️ Memeriksa progres akun...");
-    try {
-      const json = await kirimKeServerGAS('get_progress', { userId: hubSession.id });
-      if (json && window.nusaCheckApiResponse) window.nusaCheckApiResponse(json);
-      if (json && json.ok && json.stars && typeof json.stars === 'object') {
-        // Simpan hanya progres agregat di sesi Hub. Jangan timpa bintang per materi di cache lokal.
-        const latest = Object.assign({}, hubSession);
-        latest.stars = Object.assign({}, latest.stars || {}, json.stars);
-        if (Array.isArray(json.aksesModul)) latest.aksesModul = json.aksesModul;
-        if (json.aktifSampai !== undefined) latest.aktifSampai = json.aktifSampai;
-        localStorage.setItem('nusa_session_v1', JSON.stringify(latest));
-        if (tampilNotif) tampilkanToast("✅ Progres akun berhasil diperiksa.");
-      } else if (tampilNotif) {
-        tampilkanToast("⚠️ Progres server belum dapat dimuat; cache lokal tetap tersedia.");
-      }
-    } catch (e) {
-      if (tampilNotif) tampilkanToast("⚠️ Mode lokal aktif; cache nilai tidak dihapus.");
-    }
-    if (callback) callback();
-  }
-
-  let currentUser = null;
-  let kategoriAktif = 'indo';
-  let zonaAktif = 0;
-  let modeBebas = true;
-  let modulAktif = null;
-  let indexSoal = 0;
-  let skor = 0;
-  let jawabanPuzzleUser = [];
-  let soalSudahTerjawab = false;
-  let sesiPembacaanId = 0;
-  let kidTabAktif = 'home';
-  let isRestoringState = false;
-  let bh4Filter = 'all';
-  let bh4Query = '';
-  const STATE_KEY = 'state_3bahasa_v3';
-
-  const LANG_CARDS_META = [
-    { key: 'indo',    cat: 'dasar',  label: 'Bahasa Indonesia', tags: ['dasar', 'suku kata', 'level 1-10', 'cerita'] },
-    { key: 'inggris', cat: 'global', label: 'Bahasa Inggris',   tags: ['vocabulary', 'greetings', 'english', 'level 1-10'] },
-    { key: 'jawa',    cat: 'budaya', label: 'Bahasa Jawa',      tags: ['krama', 'sopan santun', 'jawa', 'level 1-10'] },
-    { key: 'arab',    cat: 'budaya', label: 'Bahasa Arab',      tags: ['kosakata', 'sapaan', 'arab', 'level 1-10'] }
-  ];
-
-  function simpanStateAktivitas(extra = {}) {
-    if (isRestoringState || !currentUser) return;
-    let lama = {};
-    try { lama = JSON.parse(sessionStorage.getItem(STATE_KEY) || '{}'); } catch (e) {}
-    const baru = { ...lama, kategoriAktif, zonaAktif, kidTabAktif, ...extra };
-    sessionStorage.setItem(STATE_KEY, JSON.stringify(baru));
-  }
-
-  function bacaStateAktivitas() {
-    try { return JSON.parse(sessionStorage.getItem(STATE_KEY) || '{}'); } catch (e) { return {}; }
-  }
-
-  function hapusStateKuis() {
-    const s = bacaStateAktivitas();
-    delete s.inQuiz; delete s.modulIdx; delete s.modulId; delete s.indexSoal; delete s.skor;
-    sessionStorage.setItem(STATE_KEY, JSON.stringify(s));
-  }
-
-  function hapusSemuaState() { sessionStorage.removeItem(STATE_KEY); }
-
-  const AUDIO_CACHE = {};
-  let activeAudioPlayer = new Audio();
-  let suaraToken = 0;
-  let suaraIndoBrowser = null;
-
-  function muatSuaraBrowser() {
-    if (!('speechSynthesis' in window)) return;
-    const voices = window.speechSynthesis.getVoices();
-    suaraIndoBrowser = voices.find(v => v.lang.includes('id') && v.name.toLowerCase().includes('google'))
-      || voices.find(v => v.lang.includes('id') && v.name.toLowerCase().includes('gadis'))
-      || voices.find(v => v.lang.toLowerCase().startsWith('id'))
-      || null;
-  }
-  if ('speechSynthesis' in window) {
-    muatSuaraBrowser();
-    window.speechSynthesis.onvoiceschanged = muatSuaraBrowser;
-  }
-
-  function bersihkanTeksUntukSuara(teks) {
-    return String(teks || '')
-      .replace(/\.{2,}/g, ', ')
-      .replace(/\bB\.\s*Indonesia\b/gi, 'Bahasa Indonesia')
-      .replace(/\bB\.\s*Inggris\b/gi, 'Bahasa Inggris')
-      .replace(/\bB\.\s*Jawa\b/gi, 'Bahasa Jawa')
-      .trim();
-  }
-
-  async function prefetchAudio(teks) {
-    // Backend DEV saat ini belum menyediakan action getAudio.
-    // Audio tetap menggunakan cache lokal bila tersedia dan fallback suara browser.
-    const bersih = bersihkanTeksUntukSuara(teks);
-    return bersih && AUDIO_CACHE[bersih] ? AUDIO_CACHE[bersih] : null;
-  }
-
-  function hentikanSemuaSuara() {
-    suaraToken++;
-    try {
-      activeAudioPlayer.pause();
-      activeAudioPlayer.currentTime = 0;
-      activeAudioPlayer.onended = null;
-      activeAudioPlayer.onerror = null;
-    } catch (e) {}
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  }
-
-  function ucapkanFallbackBrowser(teks, token, onSelesai) {
-    if (token !== suaraToken) return;
-    if (!('speechSynthesis' in window)) { if (onSelesai) onSelesai(); return; }
-    if (!suaraIndoBrowser) muatSuaraBrowser();
-    const msg = new SpeechSynthesisUtterance(teks);
-    if (suaraIndoBrowser) msg.voice = suaraIndoBrowser;
-    msg.lang = 'id-ID'; msg.rate = 0.96; msg.pitch = 1.06;
-    msg.onend = () => { if (token === suaraToken && onSelesai) onSelesai(); };
-    msg.onerror = () => { if (token === suaraToken && onSelesai) onSelesai(); };
-    window.speechSynthesis.speak(msg);
-  }
-
-  async function ucapkanTeks(teks, onSelesai) {
-    hentikanSemuaSuara();
-    const token = suaraToken;
-    const teksLuwes = bersihkanTeksUntukSuara(teks);
-    if (!teksLuwes) { if (onSelesai) onSelesai(); return; }
-    if (AUDIO_CACHE[teksLuwes]) {
-      activeAudioPlayer.src = AUDIO_CACHE[teksLuwes];
-      activeAudioPlayer.onended = () => { if (token === suaraToken && onSelesai) onSelesai(); };
-      activeAudioPlayer.onerror = () => ucapkanFallbackBrowser(teksLuwes, token, onSelesai);
-      activeAudioPlayer.play().catch(() => ucapkanFallbackBrowser(teksLuwes, token, onSelesai));
-      return;
-    }
-    // Backend DEV saat ini belum memiliki action getAudio; gunakan suara browser.
-    ucapkanFallbackBrowser(teksLuwes, token, onSelesai);
-  }
-
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let recognition = null;
-  let isListening = false;
-
-  if (SpeechRecognition) {
-    recognition = new SpeechRecognition();
-    recognition.lang = 'id-ID';
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 3;
-    recognition.onstart = () => { isListening = true; updateTampilanMic('listening', '🎙️ Mendengarkan jawabanmu...'); };
-    recognition.onresult = (event) => {
-      if (soalSudahTerjawab) return;
-      const hasilUcapan = [];
-      for (let i = 0; i < event.results[0].length; i++) hasilUcapan.push(event.results[0][i].transcript.trim());
-      document.getElementById('heardText').innerText = `🗣️ Terdengar: "${hasilUcapan[0] || ''}"`;
-      prosesJawabanSuara(hasilUcapan);
-    };
-    recognition.onerror = () => { isListening = false; if (!soalSudahTerjawab) updateTampilanMic('idle', '🎙️ Ketuk mic atau pilih tombol'); };
-    recognition.onend = () => { isListening = false; if (!soalSudahTerjawab) updateTampilanMic('idle', '🎙️ Ketuk mic untuk bicara lagi'); };
-  }
-
-  function updateTampilanMic(status, label) {
-    const pill = document.getElementById('micStatusPill');
-    const lbl = document.getElementById('micLabel');
-    if (!pill || !lbl) return;
-    pill.classList.toggle('listening', status === 'listening');
-    lbl.innerText = label;
-  }
-
-  function mulaiDengarkanMic() {
-    if (!recognition || soalSudahTerjawab) return;
-    try { if (isListening) recognition.stop(); setTimeout(() => { if (!soalSudahTerjawab) recognition.start(); }, 150); } catch (e) {}
-  }
-
-  function hentikanMic() {
-    if (!recognition) return;
-    try { recognition.abort(); isListening = false; } catch (e) {}
-  }
-
-  function aktifkanMikrofonManual() {
-    if (soalSudahTerjawab) return;
-    hentikanSemuaSuara();
-    sesiPembacaanId++;
-    mulaiDengarkanMic();
-  }
-
-  function sapaMaskotNusa() {
-    const nama = currentUser ? currentUser.nama : "Teman";
-    const mapLabel = { indo: "Bahasa Indonesia", inggris: "Bahasa Inggris", jawa: "Bahasa Jawa", arab: "Bahasa Arab" };
-    ucapkanTeks(`Halo ${nama}! Ayo kita lanjutkan petualangan ${mapLabel[kategoriAktif]}! Ketuk pos modul yang menyala ya!`);
-  }
-
-  function bacakanSoalDanPilihan(s) {
-    hentikanMic();
-    sesiPembacaanId++;
-    const tokenSekarang = sesiPembacaanId;
-    updateTampilanMic('idle', '⏳ Menyiapkan suara...');
-    document.getElementById('heardText').innerText = '';
-    const daftarOpsi = s.pilihanAcak || s.pilihan || [];
-    const urutanLabel = ["Pilihan pertama", "Pilihan kedua", "Pilihan ketiga", "Pilihan keempat"];
-    if (daftarOpsi.length > 0) daftarOpsi.forEach((pil, i) => prefetchAudio(`${urutanLabel[i] || 'Pilihan'}: ${pil}`));
-    setTimeout(() => { if (tokenSekarang === sesiPembacaanId && !soalSudahTerjawab) updateTampilanMic('idle', '🔊 Membacakan soal...'); }, 350);
-    ucapkanTeks(s.tanya, () => {
-      if (tokenSekarang !== sesiPembacaanId || soalSudahTerjawab) return;
-      if (s.tipe === 'PUZZLE') {
-        ucapkanTeks("Susun huruf-huruf di bawah ini, atau ucapkan kata jawabannya!", () => {
-          if (tokenSekarang === sesiPembacaanId && !soalSudahTerjawab) mulaiDengarkanMic();
-        });
-      } else if (daftarOpsi.length > 0) {
-        let idx = 0;
-        function bacaOpsiBerikutnya() {
-          if (tokenSekarang !== sesiPembacaanId || soalSudahTerjawab) return;
-          const semuaBtn = document.querySelectorAll('.pilihan-btn');
-          semuaBtn.forEach((b, i) => b.classList.toggle('sedang-dibaca', i === idx));
-          if (idx < daftarOpsi.length) {
-            const kalimatOpsi = `${urutanLabel[idx] || 'Pilihan'}: ${daftarOpsi[idx]}`;
-            idx++;
-            ucapkanTeks(kalimatOpsi, () => setTimeout(bacaOpsiBerikutnya, 160));
-          } else {
-            semuaBtn.forEach(b => b.classList.remove('sedang-dibaca'));
-            mulaiDengarkanMic();
-          }
-        }
-        bacaOpsiBerikutnya();
-      } else {
-        mulaiDengarkanMic();
-      }
-    });
-  }
-
-  function ulangiBacakanSoalDanOpsi() {
-    if (!modulAktif || soalSudahTerjawab) return;
-    bacakanSoalDanPilihan(modulAktif.soal[indexSoal]);
-  }
-
-  function prosesJawabanSuara(daftarTranskrip) {
-    if (soalSudahTerjawab) return;
-    const s = modulAktif.soal[indexSoal];
-    const normalisasi = (str) => String(str || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
-    if (s.tipe === 'PUZZLE') {
-      const target = normalisasi(s.jawaban);
-      if (daftarTranskrip.some(t => normalisasi(t).includes(target))) selesaikanPuzzleOtomatisDariSuara(s);
-      else {
-        document.getElementById('heardText').innerText = `🗣️ Terdengar: "${daftarTranskrip[0]}" — Coba sebutkan lagi atau susun hurufnya!`;
-        setTimeout(() => { if (!soalSudahTerjawab) mulaiDengarkanMic(); }, 600);
-      }
-      return;
-    }
-    const daftarOpsi = s.pilihanAcak || s.pilihan || [];
-    const tombolPilihan = Array.from(document.querySelectorAll('.pilihan-btn'));
-    let indeksCocok = -1;
-    for (const transkrip of daftarTranskrip) {
-      const ucap = normalisasi(transkrip);
-      if (ucap.includes('pertama') || ucap === 'satu' || ucap === '1') indeksCocok = 0;
-      else if (ucap.includes('kedua') || ucap === 'dua' || ucap === '2') indeksCocok = 1;
-      else if (ucap.includes('ketiga') || ucap === 'tiga' || ucap === '3') indeksCocok = 2;
-      if (indeksCocok === -1) {
-        indeksCocok = daftarOpsi.findIndex(pil => {
-          const pNorm = normalisasi(pil);
-          return ucap === pNorm || ucap.includes(pNorm) || pNorm.includes(ucap);
-        });
-      }
-      if (indeksCocok !== -1 && indeksCocok < tombolPilihan.length) break;
-    }
-    if (indeksCocok !== -1 && tombolPilihan[indeksCocok]) prosesJawabanPilihan(tombolPilihan[indeksCocok], daftarOpsi[indeksCocok], s.jawaban);
-    else {
-      document.getElementById('heardText').innerText = `🗣️ Terdengar: "${daftarTranskrip[0]}" — Ucapkan pilihan yang tersedia ya!`;
-      setTimeout(() => { if (!soalSudahTerjawab) mulaiDengarkanMic(); }, 600);
-    }
-  }
-
-  function selesaikanPuzzleOtomatisDariSuara(s) {
-    soalSudahTerjawab = true; hentikanMic(); sesiPembacaanId++;
-    const targetKata = s.jawaban.toUpperCase();
-    const slots = document.querySelectorAll('#puzzleSlots .puzzle-slot');
-    for (let i = 0; i < targetKata.length; i++) if (slots[i]) slots[i].innerText = targetKata[i];
-    document.querySelectorAll('.huruf-btn').forEach(b => b.disabled = true);
-    skor++;
-    const namaPanggilan = currentUser ? currentUser.nama : 'Hebat';
-    const fb = document.getElementById('feedbackBanner');
-    fb.style.color = '#059669'; fb.innerText = `🎉 Luar biasa, ${namaPanggilan}! Jawabanmu: ${targetKata}`;
-    ucapkanTeks(`Luar biasa, ${namaPanggilan}! Jawabanmu benar, ${targetKata}!`, () => setTimeout(lanjutSoalBerikutnya, 350));
-  }
-
-  function bukaModalLogin() { window.location.replace('../../index.html?needLogin=1'); }
-  function tutupModalLogin() { window.location.replace('../../index.html'); }
-  function pastikanSudahLogin() { if (currentUser) return true; window.location.replace('../../index.html?needLogin=1'); return false; }
-
-  function aktifkanSesi(sesi) {
-    currentUser = sesi;
-    document.getElementById('staffDashboard').style.display = 'none';
-    document.getElementById('studentApp').style.display = 'flex';
-    document.getElementById('kidAvatarTop').innerText = sesi.avatar || '🧒';
-    document.getElementById('studentHeaderName').innerText = `Halo, ${sesi.nama}!`;
-    document.getElementById('nusaGreetingTitle').innerText = `Ayo Berpetualang, ${sesi.nama}! 🔊`;
-    document.getElementById('btnBackDashboard').style.display = 'none';
-    modeBebas = true;
-
-    const st = bacaStateAktivitas();
-    isRestoringState = true;
-    if (st.kategoriAktif && ['indo', 'inggris', 'jawa', 'arab'].includes(st.kategoriAktif)) {
-      kategoriAktif = st.kategoriAktif;
-      document.getElementById('portalIndo').classList.toggle('active', kategoriAktif === 'indo');
-      document.getElementById('portalInggris').classList.toggle('active', kategoriAktif === 'inggris');
-      document.getElementById('portalJawa').classList.toggle('active', kategoriAktif === 'jawa');
-      const pA = document.getElementById('portalArab'); if (pA) pA.classList.toggle('active', kategoriAktif === 'arab');
-    }
-    const tabRestore = ['home', 'map', 'trophy'].includes(st.kidTabAktif) ? st.kidTabAktif : 'home';
-    bukaTabAnak(tabRestore);
-    renderPetaModul();
-    if (st.inQuiz && st.modulId) {
-      const bank = getBankSoal();
-      const foundIdx = bank.findIndex(m => m.id === st.modulId);
-      if (foundIdx !== -1) {
-        modulAktif = bank[foundIdx];
-        indexSoal = Math.min(Math.max(0, parseInt(st.indexSoal || 0, 10)), modulAktif.soal.length - 1);
-        skor = parseInt(st.skor || 0, 10);
-        document.getElementById('kidHomeView').style.display = 'none';
-        document.getElementById('kidMapView').style.display = 'none';
-        document.getElementById('kidTrophyView').style.display = 'none';
-        document.getElementById('kidBottomNav').style.display = 'none';
-        document.getElementById('quizBox').style.display = 'block';
-        document.getElementById('namaModulQuiz').innerText = modulAktif.judul;
-        jedaMusikUntukKuis();
-        tampilkanSoal();
-      } else {
-        hapusStateKuis();
-      }
-    }
-    isRestoringState = false;
-  }
-
-  function logout() {
-    hentikanMic(); sesiPembacaanId++; hentikanSemuaSuara();
-    sessionStorage.removeItem('sesi_3bahasa_v3'); hapusSemuaState();
-    currentUser = null; window.location.replace('../../index.html');
-  }
-  function kembaliKeDashboardStaff() { window.location.href = '../../index.html'; }
-  function bukaBerandaAnak() { bukaTabAnak('home'); }
-
-  function getTitleMapHtml(kat) {
-    const titleMap = {
-      indo: '<svg viewBox="0 0 36 24" width="22" height="15" style="vertical-align:-2px;margin-right:6px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);"><rect width="36" height="12" fill="#ef4444"/><rect y="12" width="36" height="12" fill="#ffffff"/></svg>Bahasa Indonesia',
-      inggris: '<svg viewBox="0 0 60 36" width="22" height="15" style="vertical-align:-2px;margin-right:6px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,0.18);"><rect width="60" height="36" fill="#1d4ed8"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#dc2626" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#dc2626" stroke-width="6"/></svg>Bahasa Inggris',
-      jawa: '🏛️ Bahasa Jawa',
-      arab: '🌙 Bahasa Arab'
-    };
-    return titleMap[kat] || 'Daftar Level';
-  }
-
-  function bukaModulBahasa(kat) {
-    if (!pastikanSudahLogin()) return;
-    kategoriAktif = kat;
-    document.getElementById('portalIndo').classList.toggle('active', kat === 'indo');
-    document.getElementById('portalInggris').classList.toggle('active', kat === 'inggris');
-    document.getElementById('portalJawa').classList.toggle('active', kat === 'jawa');
-    const pA = document.getElementById('portalArab'); if (pA) pA.classList.toggle('active', kat === 'arab');
-    const tEl = document.getElementById('mapLangTitle');
-    if (tEl) tEl.innerHTML = getTitleMapHtml(kat);
-    simpanStateAktivitas({ kategoriAktif: kat });
-    bukaTabAnak('map');
-  }
-
-  function bukaTabAnak(tab) {
-    if ((tab === 'map' || tab === 'trophy') && !pastikanSudahLogin()) return;
-    hentikanMic(); sesiPembacaanId++; hentikanSemuaSuara();
-    document.getElementById('quizBox').style.display = 'none';
-    const homeEl = document.getElementById('kidHomeView');
-    const mapEl = document.getElementById('kidMapView');
-    const trophyEl = document.getElementById('kidTrophyView');
-    kidTabAktif = tab;
-    hapusStateKuis();
-    simpanStateAktivitas({ kidTabAktif: tab });
-    if (homeEl) homeEl.style.display = tab === 'home' ? 'block' : 'none';
-    if (mapEl) mapEl.style.display = tab === 'map' ? 'block' : 'none';
-    if (trophyEl) trophyEl.style.display = tab === 'trophy' ? 'block' : 'none';
-    if (tab === 'home') updateRingkasanPortalAnak();
-    else if (tab === 'map') {
-      const tEl = document.getElementById('mapLangTitle');
-      if (tEl) tEl.innerHTML = getTitleMapHtml(kategoriAktif);
-      renderPetaModul();
-    } else if (tab === 'trophy') renderKoleksiPiala();
-    lanjutkanMusikBeranda();
-  }
-
-  function toggleModeBebas() {
-    modeBebas = !modeBebas;
-    const btn = document.getElementById('btnModeBebas');
-    if (btn) btn.innerText = modeBebas ? '🔓 Bebas' : '🔒 Urut';
-    renderPetaModul();
-  }
-
-  function pilihKategori(kat) {
-    kategoriAktif = kat;
-    document.getElementById('portalIndo').classList.toggle('active', kat === 'indo');
-    document.getElementById('portalInggris').classList.toggle('active', kat === 'inggris');
-    document.getElementById('portalJawa').classList.toggle('active', kat === 'jawa');
-    const pA = document.getElementById('portalArab'); if (pA) pA.classList.toggle('active', kat === 'arab');
-    const tEl = document.getElementById('mapLangTitle');
-    if (tEl) tEl.innerHTML = getTitleMapHtml(kat);
-    simpanStateAktivitas({ kategoriAktif: kat });
-    renderPetaModul();
-  }
-
-  function getBankSoal() {
-    if (kategoriAktif === 'indo') return BANK_INDO;
-    if (kategoriAktif === 'inggris') return BANK_INGGRIS;
-    if (kategoriAktif === 'jawa') return BANK_JAWA;
-    if (kategoriAktif === 'arab') return BANK_ARAB;
-    return [];
-  }
-
-  function getBintangAktif(idModul) {
-    const uid = currentUser ? currentUser.id : 'guest';
-    return parseInt(DB_CACHE.bintang[`${uid}_${idModul}`] || '0', 10);
-  }
-
-  async function simpanHasilKeServer(modul, skorBenar, totalSoal, bintang) {
-    if (!currentUser || !modul) return;
-    const keyBintang = `${currentUser.id}_${modul.id}`;
-    const lama = parseInt(DB_CACHE.bintang[keyBintang] || '0', 10);
-    if (bintang > lama) DB_CACHE.bintang[keyBintang] = bintang;
-
-    const labelBahasa = {
-      indo: '🇮🇩 B. Indonesia',
-      inggris: '🇬🇧 B. Inggris',
-      jawa: '🏛️ B. Jawa',
-      arab: '🌙 B. Arab'
-    };
-    const bahasa = labelBahasa[kategoriAktif] || kategoriAktif;
-    const waktuFormat = new Date().toLocaleDateString('id-ID', {
-      day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
-    });
-    const catatanNilai = `${bahasa} — ${modul.judul}: nilai ${skorBenar}/${totalSoal}, ${bintang} bintang`;
-    const payloadLokal = {
-      waktu: waktuFormat,
-      siswaId: currentUser.id,
-      namaSiswa: currentUser.nama,
-      bahasa,
-      kodeBahasa: kategoriAktif,
-      modulId: modul.id,
-      judulModul: modul.judul,
-      skor: `${skorBenar} / ${totalSoal}`,
-      bintang
-    };
-
-    // Nilai rinci per materi dipertahankan di perangkat; backend saat ini tidak punya action simpanHasil.
-    DB_CACHE.logs.unshift({ idLog: 'log_' + Date.now(), ...payloadLokal });
-    if (DB_CACHE.logs.length > 250) DB_CACHE.logs = DB_CACHE.logs.slice(0, 250);
-    localStorage.setItem('cache_3bahasa_server', JSON.stringify(DB_CACHE));
-
-    const semua = [...BANK_INDO, ...BANK_INGGRIS, ...BANK_JAWA, ...BANK_ARAB];
-    const totalBintangBahasa = semua.reduce((sum, m) => sum + getBintangAktif(m.id), 0);
-
-    // progress_sync.js mengirim progres agregat ke save_progress dan detail nilai ke save_log.
-    if (window.syncNusaStar) {
-      window.syncNusaStar('bahasa', totalBintangBahasa, catatanNilai);
-      tampilkanToast("⭐ Progres bintang dikirim ke server; nilai rinci disimpan di perangkat ini.");
-    } else {
-      tampilkanToast("💾 Nilai tersimpan di perangkat ini; sinkronisasi server belum tersedia.");
-    }
-  }
-
-  function ensureBh4HomeControls() {
-    const bar = document.getElementById('bh4FilterBar');
-    if (!bar) return;
-    if (!bar.dataset.ready) {
-      bar.dataset.ready = '1';
-      bar.innerHTML = `
-        <div class="bh4-filter-group" id="bh4FilterChips"></div>
-        <div class="bh4-search-wrap">
-          <span class="bh4-search-ico" aria-hidden="true">🔍</span>
-          <input id="bh4SearchInput" class="bh4-search-input" type="search" placeholder="Cari bahasa..." autocomplete="off" />
-        </div>
-      `;
-      document.getElementById('bh4SearchInput')?.addEventListener('input', (e) => {
-        bh4Query = (e.target.value || '').trim().toLowerCase();
-        applyBh4HomeFilter();
-      });
-    }
-    const chips = document.getElementById('bh4FilterChips');
-    if (chips) {
-      const defs = [
-        { id: 'all',    label: 'Semua',  count: 4 },
-        { id: 'dasar',  label: 'Dasar',  count: 1 },
-        { id: 'global', label: 'Global', count: 1 },
-        { id: 'budaya', label: 'Budaya', count: 2 }
-      ];
-      chips.innerHTML = defs.map(d => `
-        <button type="button" class="bh4-filter-chip${bh4Filter === d.id ? ' is-active' : ''}" data-bh4-f="${d.id}">
-          ${d.label} <b>${d.count}</b>
-        </button>
-      `).join('');
-      chips.querySelectorAll('[data-bh4-f]').forEach(btn => {
-        btn.onclick = () => { bh4Filter = btn.dataset.bh4F; ensureBh4HomeControls(); applyBh4HomeFilter(); };
-      });
-    }
-  }
-
-  function applyBh4HomeFilter() {
-    const grid = document.querySelector('#kidHomeView .nusa-modules-grid');
-    if (!grid) return;
-    const cards = Array.from(grid.querySelectorAll('.nusa-mod-card'));
-    let visible = 0;
-    cards.forEach((card, idx) => {
-      const meta = LANG_CARDS_META[idx];
-      if (!meta) return;
-      const matchCat = bh4Filter === 'all' || meta.cat === bh4Filter;
-      const matchQ = !bh4Query || `${meta.label} ${meta.tags.join(' ')}`.toLowerCase().includes(bh4Query);
-      const show = matchCat && matchQ;
-      card.style.display = show ? '' : 'none';
-      if (show) visible++;
-    });
-    let empty = document.getElementById('bh4EmptyState');
-    if (!visible) {
-      if (!empty) {
-        empty = document.createElement('div');
-        empty.id = 'bh4EmptyState';
-        empty.className = 'bh4-empty-state';
-        empty.innerHTML = `<div style="font-size:2rem;">🌍</div><div style="font-weight:900;color:#0f172a;">Bahasa tidak ditemukan</div><button type="button" class="bh4-reset-btn" id="bh4ResetBtn">Tampilkan Semua</button>`;
-        grid.appendChild(empty);
-        empty.querySelector('#bh4ResetBtn').onclick = () => {
-          bh4Filter = 'all'; bh4Query = '';
-          const inp = document.getElementById('bh4SearchInput'); if (inp) inp.value = '';
-          ensureBh4HomeControls(); applyBh4HomeFilter();
-        };
-      }
-      empty.style.display = 'block';
-    } else if (empty) {
-      empty.style.display = 'none';
-    }
-  }
-
-  function refreshBh4ResumeBanner() {
-    const banner = document.getElementById('bh4ResumeBanner');
-    if (!banner) return;
-    const st = bacaStateAktivitas();
-    const kat = (st && st.kategoriAktif && ['indo', 'inggris', 'jawa', 'arab'].includes(st.kategoriAktif)) ? st.kategoriAktif : 'indo';
-    const bankMap = { indo: BANK_INDO, inggris: BANK_INGGRIS, jawa: BANK_JAWA, arab: BANK_ARAB };
-    const bank = bankMap[kat] || [];
-    if (!bank.length) { banner.style.display = 'none'; return; }
-    const nextIdx = Math.max(0, bank.findIndex(m => getBintangAktif(m.id) === 0));
-    const mod = bank[nextIdx] || bank[0];
-    const doneCnt = bank.filter(m => getBintangAktif(m.id) > 0).length;
-    const labelMap = { indo: 'Bahasa Indonesia', inggris: 'Bahasa Inggris', jawa: 'Bahasa Jawa', arab: 'Bahasa Arab' };
-    const lvLabel = nextIdx === 0 ? 'Dasar' : `Level ${nextIdx}`;
-    banner.style.display = 'block';
-    banner.innerHTML = `
-      <div class="bh4-resume-card" role="button" tabindex="0">
-        <div class="bh4-resume-thumb">${mod.ikon || '🌍'}</div>
-        <div class="bh4-resume-info">
-          <span class="bh4-resume-pill">🌍 Lanjutkan 4 Bahasa</span>
-          <div class="bh4-resume-title">${labelMap[kat]} · ${lvLabel}</div>
-          <div class="bh4-resume-sub">${doneCnt} / ${bank.length} modul selesai · Ketuk untuk lanjut</div>
-        </div>
-        <span class="bh4-resume-btn">Lanjutkan →</span>
-      </div>
-    `;
-    banner.querySelector('.bh4-resume-card').onclick = () => {
-      bukaModulBahasa(kat);
-      setTimeout(() => klikModul(nextIdx, false), 60);
-    };
-  }
-
-  function updateRingkasanPortalAnak() {
-    const hitung = (arr) => {
-      let done = 0, stars = 0;
-      arr.forEach(m => { const b = getBintangAktif(m.id); if (b > 0) done++; stars += b; });
-      return { done, stars, total: arr.length };
-    };
-    const pIndo = hitung(BANK_INDO), pIng = hitung(BANK_INGGRIS), pJawa = hitung(BANK_JAWA), pArab = hitung(BANK_ARAB);
-    document.getElementById('progIndo').innerText = `${pIndo.done} / ${pIndo.total} ⭐`;
-    document.getElementById('progInggris').innerText = `${pIng.done} / ${pIng.total} ⭐`;
-    document.getElementById('progJawa').innerText = `${pJawa.done} / ${pJawa.total} ⭐`;
-    const paEl = document.getElementById('progArab'); if (paEl) paEl.innerText = `${pArab.done} / ${pArab.total} ⭐`;
-
-    const totalBintangSemua = pIndo.stars + pIng.stars + pJawa.stars + pArab.stars;
-    document.getElementById('kidTotalStarsTop').innerText = `⭐ ${totalBintangSemua}`;
-    const nama = currentUser ? currentUser.nama : 'Adik';
-    const heroName = document.getElementById('heroStudentName'); if (heroName) heroName.innerText = nama;
-    const heroStars = document.getElementById('heroTotalStars'); if (heroStars) heroStars.innerText = totalBintangSemua;
-    const pialaTerbuka = [pIndo, pIng, pJawa, pArab].filter(p => p.total > 0 && p.done === p.total).length;
-    const heroTrophy = document.getElementById('heroTrophyCount'); if (heroTrophy) heroTrophy.innerText = `${pialaTerbuka} / 4`;
-    const homeTrophyBadge = document.getElementById('homeTrophyBadge'); if (homeTrophyBadge) homeTrophyBadge.innerText = `🏆 ${pialaTerbuka}/4`;
-
-    const target = Math.max(20, Math.ceil((totalBintangSemua + 1) / 20) * 20);
-    const pct = Math.min(100, Math.round((totalBintangSemua / target) * 100));
-    const hLbl = document.getElementById('heroProgressLabel'); if (hLbl) hLbl.innerText = `${totalBintangSemua} / ${target}`;
-    const hBar = document.getElementById('heroProgressBar'); if (hBar) hBar.style.width = `${pct}%`;
-
-    const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
-    const setBar = (id, p) => { const el = document.getElementById(id); if (el) el.style.width = `${p}%`; };
-    setEl('homeStarIndo', `⭐ ${pIndo.stars}`); setEl('homeProgIndo', `${pIndo.done} / ${pIndo.total} Selesai`); setBar('homeBarIndo', pIndo.total ? Math.round(pIndo.done / pIndo.total * 100) : 0);
-    setEl('homeStarInggris', `⭐ ${pIng.stars}`); setEl('homeProgInggris', `${pIng.done} / ${pIng.total} Selesai`); setBar('homeBarInggris', pIng.total ? Math.round(pIng.done / pIng.total * 100) : 0);
-    setEl('homeStarJawa', `⭐ ${pJawa.stars}`); setEl('homeProgJawa', `${pJawa.done} / ${pJawa.total} Selesai`); setBar('homeBarJawa', pJawa.total ? Math.round(pJawa.done / pJawa.total * 100) : 0);
-    setEl('homeStarArab', `⭐ ${pArab.stars}`); setEl('homeProgArab', `${pArab.done} / ${pArab.total} Selesai`); setBar('homeBarArab', pArab.total ? Math.round(pArab.done / pArab.total * 100) : 0);
-
-    ensureBh4HomeControls();
-    applyBh4HomeFilter();
-    refreshBh4ResumeBanner();
-  }
-
-  function renderLevelPills(semuaModul) {
-    const pills = document.getElementById('bh4LevelPills');
-    if (!pills) return;
-    const st = bacaStateAktivitas();
-    const activeId = st.modulId || '';
-    pills.innerHTML = semuaModul.map((m, i) => {
-      const done = getBintangAktif(m.id) > 0;
-      const lbl = i === 0 ? 'Dasar' : `Level ${i}`;
-      return `<button type="button" class="bh4-lv-pill${m.id === activeId ? ' is-active' : ''}" data-bh4-idx="${i}"><span>${m.ikon || '📘'}</span><span>${lbl}${done ? ' ✓' : ''}</span></button>`;
-    }).join('');
-    pills.querySelectorAll('[data-bh4-idx]').forEach(btn => {
-      btn.onclick = () => klikModul(Number(btn.dataset.bh4Idx), false);
-    });
-  }
-
-  function renderPetaModul() {
-    updateRingkasanPortalAnak();
-    const wadah = document.getElementById('petaJalan');
-    const semuaModul = getBankSoal();
-    renderLevelPills(semuaModul);
-    wadah.innerHTML = '';
-
-    const banner = document.getElementById('levelBanner');
-    const nlbTitle = document.getElementById('nlbTitle');
-    const nlbFill = document.getElementById('nlbFill');
-    const nlbCount = document.getElementById('nlbCount');
-
-    const metaMap = {
-      indo: { cls: 'theme-blue', title: 'Pilih Level Bahasa Indonesia' },
-      inggris: { cls: 'theme-green', title: 'Pilih Level Bahasa Inggris' },
-      jawa: { cls: 'theme-orange', title: 'Pilih Level Bahasa Jawa' },
-      arab: { cls: 'theme-purple', title: 'Pilih Level Bahasa Arab' }
-    };
-    const meta = metaMap[kategoriAktif] || metaMap.indo;
-    if (banner) banner.className = `nusa-level-banner ${meta.cls}`;
-    if (nlbTitle) nlbTitle.innerText = meta.title;
-    const motivation = document.getElementById('bh4MapMotivationText');
-    if (motivation) motivation.innerText = ({indo:'Ayo belajar kata baru dalam Bahasa Indonesia!',inggris:'Let’s learn new English words together!',jawa:'Ayo sinau Basa Jawa kanthi nyenengake!',arab:'Yuk, kenali kosakata Bahasa Arab!'})[kategoriAktif] || 'Ayo belajar kata baru setiap hari!';
-
-    const doneCount = semuaModul.filter(m => getBintangAktif(m.id) > 0).length;
-    const pct = semuaModul.length > 0 ? Math.round((doneCount / semuaModul.length) * 100) : 0;
-    if (nlbFill) nlbFill.style.width = `${pct}%`;
-    if (nlbCount) nlbCount.innerText = `${doneCount} / ${semuaModul.length} ★`;
-
-    const cardColors = ['lc-amber', 'lc-orange', 'lc-blue', 'lc-green', 'lc-purple', 'lc-pink', 'lc-teal', 'lc-indigo', 'lc-magenta', 'lc-sky', 'lc-amber'];
-    const st = bacaStateAktivitas();
-
-    for (let i = 0; i < semuaModul.length; i++) {
-      const mod = semuaModul[i];
-      const bintang = getBintangAktif(mod.id);
-      const badgeText = i === 0 ? 'Dasar' : `Level ${i}`;
-      const colorCls = cardColors[i % cardColors.length];
-      const cleanTitle = String(mod.judul || '').replace(/^Dasar\s*:\s*/i, '').replace(/^Level\s*\d+\s*:\s*/i, '').trim();
-      const jmlSoal = Array.isArray(mod.soal) ? mod.soal.length : 0;
-      const tipeSet = new Set((mod.soal || []).map(s => s.tipe));
-      let subDesc = `${jmlSoal} soal pilihan & suara`;
-      if (tipeSet.has('PUZZLE') && tipeSet.has('KALIMAT')) subDesc = `${jmlSoal} soal pilihan, kalimat & puzzle`;
-      else if (tipeSet.has('PUZZLE')) subDesc = `${jmlSoal} soal pilihan & susun huruf`;
-
-      const rightBadge = bintang > 0 ? `<span class="nlc-star-done">${'⭐'.repeat(bintang)}</span>` : `<span class="nlc-arrow">→</span>`;
-      const sampleChips = (mod.soal || []).slice(0, 2).map(s => `<span class="nlc-mini-chip">${s.tipe || 'SOAL'}</span>`).join('');
-      const lastTag = st.modulId === mod.id ? `<span class="nlc-last-tag">Terakhir</span>` : '';
-      const barPct = bintang >= 3 ? 100 : bintang === 2 ? 75 : bintang === 1 ? 45 : 0;
-
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = `nusa-level-card ${colorCls}${bintang >= 3 ? ' is-complete' : ''}`;
-      const mapCategory = i === 0 ? 'dasar' : (i <= 3 ? 'suku' : (i <= 7 ? 'kosakata' : 'lanjutan'));
-      card.dataset.mapCategory = mapCategory;
-      card.dataset.mapSearch = `${cleanTitle} ${subDesc} ${badgeText} ${(mod.soal || []).map(s => `${s.tanya || ''} ${s.tipe || ''}`).join(' ')}`.toLowerCase();
-      card.onclick = () => klikModul(i, false);
-      card.innerHTML = `
-        <div class="nlc-top"><span class="nlc-pill">${badgeText}</span>${rightBadge}</div>
-        <div class="nlc-body">
-          <div class="nlc-icon">${mod.ikon || '📘'}</div>
-          <div class="nlc-text"><div class="nlc-title">${cleanTitle}</div><div class="nlc-sub">${subDesc}</div></div>
-        </div>
-        <div class="nlc-preview-strip">${sampleChips}<span class="nlc-mini-chip">${jmlSoal} Soal</span>${lastTag}</div>
-        <div class="nlc-prog-track"><span style="width:${barPct}%;"></span></div>
-      `;
-      wadah.appendChild(card);
-    }
-    renderBh4MapControls(semuaModul);
-  }
-
-  let bh4MapFilter = 'all';
-  let bh4MapQuery = '';
-  function renderBh4MapControls(modulList) {
-    const mapView = document.getElementById('kidMapView');
-    const isIndo = kategoriAktif === 'indo';
-    if (mapView) mapView.classList.toggle('map-theme-indo', isIndo);
-    const resume = document.getElementById('bh4MapResumeBanner');
-    const bar = document.getElementById('bh4MapFilterBar');
-    if (!resume || !bar) return;
-    resume.style.display = isIndo ? 'block' : 'none';
-    bar.style.display = isIndo ? 'flex' : 'none';
-    if (!isIndo) return;
-    const st = bacaStateAktivitas();
-    const nextIdx = Math.max(0, modulList.findIndex(m => getBintangAktif(m.id) === 0));
-    const nextMod = modulList[nextIdx] || modulList[0];
-    const done = modulList.filter(m => getBintangAktif(m.id) > 0).length;
-    resume.innerHTML = `<div class="bh4-map-resume" role="button" tabindex="0"><div class="bh4-map-resume-thumb">${(nextMod && nextMod.ikon) || '📘'}</div><div class="bh4-map-resume-info"><span class="bh4-map-resume-pill">📚 Lanjutkan 4 Bahasa</span><div class="bh4-map-resume-title">${nextMod ? String(nextMod.judul || 'Bahasa Indonesia').replace(/^Dasar\s*:\s*/i,'').replace(/^Level\s*\d+\s*:\s*/i,'') : 'Bahasa Indonesia'}</div><div class="bh4-map-resume-sub">${done} / ${modulList.length} modul selesai · Ketuk untuk lanjut</div></div><span class="bh4-map-resume-btn">Lanjutkan →</span></div>`;
-    const resumeCard = resume.querySelector('.bh4-map-resume');
-    const resumeAction = () => { if (nextMod) klikModul(nextIdx, false); };
-    resumeCard.onclick = resumeAction;
-    resumeCard.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); resumeAction(); } };
-    const chips = document.getElementById('bh4MapFilterChips');
-    const defs = [
-      {id:'all',label:'Semua',count:modulList.length},
-      {id:'dasar',label:'Dasar',count:modulList.filter((m,i)=>i===0).length},
-      {id:'suku',label:'Suku Kata',count:modulList.filter((m,i)=>i>=1&&i<=3).length},
-      {id:'kosakata',label:'Kosakata',count:modulList.filter((m,i)=>i>=4&&i<=7).length},
-      {id:'lanjutan',label:'Lanjutan',count:modulList.filter((m,i)=>i>=8).length}
-    ];
-    chips.innerHTML = defs.map(d=>`<button type="button" class="bh4-map-filterchip${bh4MapFilter===d.id?' is-active':''}" data-map-filter="${d.id}">${d.label} <b>${d.count}</b></button>`).join('');
-    chips.querySelectorAll('[data-map-filter]').forEach(btn=>btn.onclick=()=>{bh4MapFilter=btn.dataset.mapFilter;renderBh4MapControls(modulList);applyBh4MapFilters();});
-    const input = document.getElementById('bh4MapSearchInput');
-    if (input && input.value !== bh4MapQuery) input.value = bh4MapQuery;
-    if (input && !input.dataset.bound) { input.dataset.bound='1'; input.addEventListener('input',()=>{bh4MapQuery=(input.value||'').trim().toLowerCase();applyBh4MapFilters();}); }
-    applyBh4MapFilters();
-  }
-  function applyBh4MapFilters() {
-    const mapView = document.getElementById('kidMapView');
-    if (!mapView || !mapView.classList.contains('map-theme-indo')) return;
-    let visible = 0;
-    document.querySelectorAll('#petaJalan .nusa-level-card').forEach(card=>{
-      const showCat = bh4MapFilter === 'all' || card.dataset.mapCategory === bh4MapFilter;
-      const showQuery = !bh4MapQuery || (card.dataset.mapSearch || '').includes(bh4MapQuery);
-      card.style.display = showCat && showQuery ? '' : 'none';
-      if (showCat && showQuery) visible++;
-    });
-    let empty = document.getElementById('bh4MapEmptyState');
-    const grid = document.getElementById('petaJalan');
-    if (!visible) {
-      if (!empty) { empty=document.createElement('div'); empty.id='bh4MapEmptyState'; empty.className='bh4-empty-state'; empty.innerHTML='<div style="font-size:2rem">🔎</div><div style="font-weight:900">Materi tidak ditemukan</div><button type="button" class="bh4-reset-btn">Tampilkan Semua</button>'; grid.appendChild(empty); empty.querySelector('button').onclick=()=>{bh4MapFilter='all';bh4MapQuery='';const input=document.getElementById('bh4MapSearchInput');if(input)input.value='';renderBh4MapControls(getBankSoal());}; }
-      empty.style.display='block';
-    } else if (empty) empty.style.display='none';
-  }
-
-  function renderKoleksiPiala() {
-    const grid = document.getElementById('kidTrophyGrid');
-    const daftar = [
-      { judul: "Juara B. Indonesia", ikon: '<svg viewBox="0 0 36 24" width="46" height="31" style="border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.16);border:1px solid rgba(0,0,0,0.08);display:inline-block;vertical-align:middle;"><rect width="36" height="12" fill="#ef4444"/><rect y="12" width="36" height="12" fill="#ffffff"/></svg>', data: BANK_INDO },
-      { judul: "Juara B. Inggris", ikon: '<svg viewBox="0 0 60 36" width="46" height="31" style="border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.16);display:inline-block;vertical-align:middle;"><rect width="60" height="36" fill="#1d4ed8"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#dc2626" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#dc2626" stroke-width="6"/></svg>', data: BANK_INGGRIS },
-      { judul: "Juara B. Jawa", ikon: "🏛️", data: BANK_JAWA },
-      { judul: "Juara B. Arab", ikon: "🌙", data: BANK_ARAB }
-    ];
-    grid.innerHTML = '';
-    daftar.forEach(item => {
-      const done = item.data.filter(m => getBintangAktif(m.id) > 0).length;
-      const tamat = done === item.data.length;
-      const card = document.createElement('div');
-      card.className = `trophy-card ${tamat ? '' : 'locked'}`;
-      card.innerHTML = `
-        <div style="font-size:2.8rem; margin-bottom:6px;">${tamat ? '🏆' : item.ikon}</div>
-        <div style="font-weight:800; font-size:0.88rem;">${item.judul}</div>
-        <div style="font-size:0.76rem; color:#6c757d; margin-top:4px;">${done} / ${item.data.length} Modul</div>
-      `;
-      grid.appendChild(card);
-    });
-  }
-
-  function klikModul(idxModul, terkunci) {
-    if (!pastikanSudahLogin()) return;
-    if (terkunci) { ucapkanTeks(`Selesaikan modul sebelumnya dulu ya, ${currentUser.nama}!`); return; }
-    const semuaModul = getBankSoal();
-    modulAktif = semuaModul[idxModul];
-    indexSoal = 0; skor = 0;
-    document.getElementById('kidMapView').style.display = 'none';
-    document.getElementById('kidBottomNav').style.display = 'none';
-    document.getElementById('quizBox').style.display = 'block';
-    document.getElementById('namaModulQuiz').innerText = modulAktif.judul;
-    simpanStateAktivitas({ inQuiz: true, modulId: modulAktif.id, indexSoal: 0, skor: 0 });
-    jedaMusikUntukKuis();
-    tampilkanSoal();
-  }
-
-  function tampilkanSoal() {
-    soalSudahTerjawab = false;
-    const s = modulAktif.soal[indexSoal];
-    const total = modulAktif.soal.length;
-    document.getElementById('progressText').innerText = `Soal ${indexSoal + 1} / ${total}`;
-    document.getElementById('progressBar').style.width = `${((indexSoal + 1) / total) * 100}%`;
-    document.getElementById('soalGambar').innerText = s.gambar || '❓';
-    document.getElementById('soalTeks').innerText = s.tanya;
-    document.getElementById('feedbackBanner').innerText = '';
-    const labelTipe = { PILIHAN: "🖼️ TEBAK GAMBAR", AUDIO: "🎧 DENGAR & PILIH", PUZZLE: "🧩 SUSUN HURUF", KALIMAT: "💬 LENGKAPI KALIMAT" };
-    document.getElementById('tipePill').innerText = labelTipe[s.tipe] || "🎯 TANTANGAN";
-    if (s.pilihan && s.pilihan.length > 0) {
-      s.pilihanAcak = [...s.pilihan];
-      for (let i = s.pilihanAcak.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [s.pilihanAcak[i], s.pilihanAcak[j]] = [s.pilihanAcak[j], s.pilihanAcak[i]];
-      }
-    }
-    const area = document.getElementById('areaJawaban');
-    area.innerHTML = '';
-    if (s.tipe === 'PUZZLE') renderPuzzle(s, area);
-    else renderPilihanGanda(s, area);
-    bacakanSoalDanPilihan(s);
-  }
-
-  function renderPilihanGanda(s, area) {
-    const grid = document.createElement('div');
-    grid.className = 'pilihan-grid';
-    const daftarOpsi = s.pilihanAcak || s.pilihan || [];
-    daftarOpsi.forEach(pil => {
-      const btn = document.createElement('button');
-      btn.className = 'pilihan-btn';
-      btn.innerText = pil;
-      btn.onclick = () => prosesJawabanPilihan(btn, pil, s.jawaban);
-      grid.appendChild(btn);
-    });
-    area.appendChild(grid);
-  }
-
-  function prosesJawabanPilihan(btnDipilih, nilai, kunci) {
-    if (soalSudahTerjawab) return;
-    soalSudahTerjawab = true; hentikanMic(); sesiPembacaanId++;
-    document.querySelectorAll('.pilihan-btn').forEach(b => { b.disabled = true; b.classList.remove('sedang-dibaca'); });
-    const fb = document.getElementById('feedbackBanner');
-    const namaPanggilan = currentUser ? currentUser.nama : 'Hebat';
-    if (nilai === kunci) {
-      btnDipilih.classList.add('benar'); skor++;
-      fb.style.color = '#059669'; fb.innerText = `🎉 Hebat sekali, ${namaPanggilan}! Jawabanmu benar!`;
-      ucapkanTeks(`Hebat sekali, ${namaPanggilan}! Jawabanmu benar!`, () => setTimeout(lanjutSoalBerikutnya, 350));
-    } else {
-      btnDipilih.classList.add('salah');
-      document.querySelectorAll('.pilihan-btn').forEach(b => { if (b.innerText === kunci) b.classList.add('benar'); });
-      fb.style.color = '#e11d48'; fb.innerText = `💡 Tetap semangat, ${namaPanggilan}! Jawaban tepat: ${kunci}`;
-      ucapkanTeks(`Tetap semangat, ${namaPanggilan}! Jawaban yang tepat adalah ${kunci}`, () => setTimeout(lanjutSoalBerikutnya, 350));
-    }
-  }
-
-  function renderPuzzle(s, area) {
-    const targetKata = s.jawaban.toUpperCase();
-    jawabanPuzzleUser = [];
-    const slotWrap = document.createElement('div');
-    slotWrap.className = 'puzzle-slot-wrap'; slotWrap.id = 'puzzleSlots';
-    for (let i = 0; i < targetKata.length; i++) {
-      const slot = document.createElement('div');
-      slot.className = 'puzzle-slot';
-      slot.innerText = targetKata[i] === ' ' ? ' ' : '';
-      if (targetKata[i] === ' ') slot.style.border = 'none';
-      slotWrap.appendChild(slot);
-    }
-    const hurufArray = targetKata.replace(/\s+/g, '').split('');
-    for (let i = hurufArray.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [hurufArray[i], hurufArray[j]] = [hurufArray[j], hurufArray[i]];
-    }
-    const hurufWrap = document.createElement('div');
-    hurufWrap.className = 'puzzle-huruf-wrap';
-    hurufArray.forEach((h) => {
-      const btn = document.createElement('button');
-      btn.className = 'huruf-btn'; btn.innerText = h;
-      btn.onclick = () => { if (soalSudahTerjawab) return; btn.disabled = true; jawabanPuzzleUser.push(h); updateSlotPuzzle(targetKata, hurufWrap); };
-      hurufWrap.appendChild(btn);
-    });
-    const resetBtn = document.createElement('button');
-    resetBtn.className = 'btn-reset-puzzle'; resetBtn.innerText = '🔄 Ulangi Susunan';
-    resetBtn.onclick = () => { if (!soalSudahTerjawab) renderPuzzle(s, area); };
-    area.innerHTML = ''; area.appendChild(slotWrap); area.appendChild(hurufWrap); area.appendChild(resetBtn);
-  }
-
-  function updateSlotPuzzle(targetKata, hurufWrap) {
-    const targetTanpaSpasi = targetKata.replace(/\s+/g, '');
-    const slots = document.querySelectorAll('#puzzleSlots .puzzle-slot');
-    let ptr = 0;
-    for (let i = 0; i < targetKata.length; i++) {
-      if (targetKata[i] === ' ') continue;
-      slots[i].innerText = jawabanPuzzleUser[ptr] || ''; ptr++;
-    }
-    if (jawabanPuzzleUser.length === targetTanpaSpasi.length) {
-      soalSudahTerjawab = true; hentikanMic(); sesiPembacaanId++;
-      hurufWrap.querySelectorAll('button').forEach(b => b.disabled = true);
-      const susunan = jawabanPuzzleUser.join('');
-      const fb = document.getElementById('feedbackBanner');
-      const namaPanggilan = currentUser ? currentUser.nama : 'Keren';
-      if (susunan === targetTanpaSpasi) {
-        skor++; fb.style.color = '#059669'; fb.innerText = `🎉 Keren sekali, ${namaPanggilan}! Tersusun: ${targetKata}`;
-        ucapkanTeks(`Keren sekali, ${namaPanggilan}! Susunanmu benar, ${targetKata}!`, () => setTimeout(lanjutSoalBerikutnya, 350));
-      } else {
-        fb.style.color = '#e11d48'; fb.innerText = `💡 Tetap semangat, ${namaPanggilan}! Susunan benar: ${targetKata}`;
-        ucapkanTeks(`Tetap semangat, ${namaPanggilan}! Susunan yang benar adalah ${targetKata}`, () => setTimeout(lanjutSoalBerikutnya, 350));
-      }
-    }
-  }
-
-  function lanjutSoalBerikutnya() {
-    indexSoal++;
-    if (indexSoal < modulAktif.soal.length) {
-      simpanStateAktivitas({ inQuiz: true, modulId: modulAktif.id, indexSoal, skor });
-      tampilkanSoal();
-    } else {
-      hapusStateKuis();
-      tampilkanModalHasil();
-    }
-  }
-
-  function tampilkanModalHasil() {
-    hentikanMic();
-    const total = modulAktif.soal.length;
-    const persen = (skor / total) * 100;
-    let bintang = persen === 100 ? 3 : persen >= 60 ? 2 : 1;
-    simpanHasilKeServer(modulAktif, skor, total, bintang);
-    const semuaModul = getBankSoal();
-    const tamatSemua = semuaModul.every(m => getBintangAktif(m.id) > 0);
-    const namaPanggilan = currentUser ? currentUser.nama : '';
-    document.getElementById('modalJudul').innerText = bintang === 3 ? `Sempurna, ${namaPanggilan}! 🎉` : `Modul Selesai, ${namaPanggilan}! 👏`;
-    document.getElementById('modalBintang').innerText = '⭐'.repeat(bintang);
-    document.getElementById('modalPesan').innerText = `Kamu menjawab benar ${skor} dari ${total} soal!`;
-    document.getElementById('modalPialaTamat').style.display = tamatSemua ? 'block' : 'none';
-    document.getElementById('modalSelesai').style.display = 'flex';
-    ucapkanTeks(`Selamat ${namaPanggilan}! Kamu hebat sekali, modul selesai dan kamu mendapatkan ${bintang} bintang!`);
-  }
-
-  function tutupModalDanKembali() { document.getElementById('modalSelesai').style.display = 'none'; tutupKuis(); }
-  function tutupKuis() {
-    hentikanMic(); sesiPembacaanId++; hentikanSemuaSuara(); hapusStateKuis();
-    document.getElementById('quizBox').style.display = 'none';
-    document.getElementById('kidMapView').style.display = 'block';
-    document.getElementById('kidBottomNav').style.display = 'flex';
-    renderPetaModul(); lanjutkanMusikBeranda();
-  }
-
-  let musikAktif = localStorage.getItem('nusa_musik_aktif') !== '0';
-  function sedangDiKuis() { const qb = document.getElementById('quizBox'); return Boolean(qb && qb.style.display === 'block'); }
-  function updateTombolMusik() { const btn = document.getElementById('btnMusikBeranda'); if (!btn) return; btn.classList.toggle('is-playing', musikAktif); btn.textContent = '🎵'; btn.setAttribute('aria-label', musikAktif ? 'Matikan musik' : 'Nyalakan musik'); btn.title = musikAktif ? 'Musik aktif' : 'Musik nonaktif'; }
-  function jedaMusikUntukKuis() { const bg = document.getElementById('bgMusic'); if (bg) bg.pause(); }
-  function lanjutkanMusikBeranda() {
-    const bg = document.getElementById('bgMusic'); updateTombolMusik();
-    if (!bg || !musikAktif || sedangDiKuis()) return;
-    bg.volume = 0.25; bg.play().catch(() => {});
-  }
-  function toggleMusikBeranda() {
-    const bg = document.getElementById('bgMusic'); if (!bg) return;
-    musikAktif = !musikAktif; localStorage.setItem('nusa_musik_aktif', musikAktif ? '1' : '0'); updateTombolMusik();
-    if (musikAktif && !sedangDiKuis()) {
-      bg.volume = 0.25;
-      bg.play().catch(() => tampilkanToast('⚠️ File musik_beranda.mp3 belum tersedia atau diblokir browser'));
-    } else bg.pause();
-  }
-  function cobaPutarMusikJikaAktif() { lanjutkanMusikBeranda(); }
-  function aktifkanMusikSaatInteraksiPertama(e) {
-    if (e && e.target && e.target.closest && e.target.closest('#btnMusikBeranda')) return;
-    if (!musikAktif || sedangDiKuis()) return;
-    const bg = document.getElementById('bgMusic');
-    if (bg && bg.paused) { bg.volume = 0.25; bg.play().catch(() => {}); }
-  }
-  document.addEventListener('pointerdown', aktifkanMusikSaatInteraksiPertama, { passive: true });
-  document.addEventListener('keydown', aktifkanMusikSaatInteraksiPertama, { passive: true });
-
-  window.onload = () => {
-    try { const lokal = localStorage.getItem('cache_3bahasa_server'); if (lokal) DB_CACHE = JSON.parse(lokal); } catch (e) {}
-    let hubSess = null;
-    try { hubSess = JSON.parse(localStorage.getItem('nusa_session_v1') || 'null'); } catch (e) {}
-    if (!hubSess || !hubSess.id) { window.location.replace('../../index.html?needLogin=1'); return; }
-    if (window.hasNusaAccess && !window.hasNusaAccess('bahasa')) { window.location.replace('../../index.html?noAccess=bahasa'); return; }
-    const sesiDariHub = { role: 'siswa', id: hubSess.id, nama: hubSess.nama || hubSess.username || 'Teman Kecil', avatar: hubSess.avatar || '🧒' };
-    sessionStorage.setItem('sesi_3bahasa_v3', JSON.stringify(sesiDariHub));
-    aktifkanSesi(sesiDariHub);
-    if (hubSess.role === 'guru' || hubSess.role === 'admin') {
-      const btnModeBebas = document.getElementById('btnModeBebas');
-      if (btnModeBebas) btnModeBebas.style.display = 'inline-flex';
-      modeBebas = true;
-    }
-    sinkronkanDariServer(false);
-    cobaPutarMusikJikaAktif();
-  };
-</script>
-
-<script id="nusa-4bahasa-module-bottom-nav-v4">
-(function () {
-  'use strict';
-  var nav = document.getElementById('nusaModuleBottomNav');
-  if (!nav) return;
-  nav.addEventListener('click', function (event) {
-    var button = event.target.closest('[data-hub-tab]');
-    if (!button) return;
-    var tab = button.getAttribute('data-hub-tab') || 'home';
-    try {
-      if (tab === 'home') sessionStorage.removeItem('nusa_student_tab_before_refresh_v1');
-      else sessionStorage.setItem('nusa_student_tab_before_refresh_v1', tab);
-    } catch (e) {}
-    window.location.href = '../../index.html';
-  });
-})();
-</script>
-
+  <!-- Layer Konfeti -->
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="../../shared/nusa_tts.js?v=2"></script>
+  <script src="../../shared/learning_results.js?v=1"></script>
+  <script src="app.js?v=12"></script>
+<!-- NUSA shared bottom navigation, matching the main home UI -->
+  <nav class="nusa-bottom-nav" id="nusaModuleBottomNav" aria-label="Navigasi utama NUSA">
+    <a class="nusa-bottom-nav-item" data-nusa-tab="home" href="../../index.html?nusaTab=home" aria-label="Home">
+      <span class="nusa-bottom-nav-icon" aria-hidden="true">⌂</span><span>Home</span>
+    </a>
+    <a class="nusa-bottom-nav-item is-active" data-nusa-tab="learn" href="../../index.html?nusaTab=learn" aria-current="page" aria-label="Learn">
+      <span class="nusa-bottom-nav-icon" aria-hidden="true">🎓</span><span>Learn</span>
+    </a>
+    <a class="nusa-bottom-nav-item" data-nusa-tab="games" href="../../index.html?nusaTab=games" aria-label="Games">
+      <span class="nusa-bottom-nav-icon" aria-hidden="true">🎮</span><span>Games</span>
+    </a>
+    <a class="nusa-bottom-nav-item" data-nusa-tab="rewards" href="../../index.html?nusaTab=rewards" aria-label="Rewards">
+      <span class="nusa-bottom-nav-icon" aria-hidden="true">★</span><span>Rewards</span>
+    </a>
+    <a class="nusa-bottom-nav-item" data-nusa-tab="profile" href="../../index.html?nusaTab=profile" aria-label="Profile">
+      <span class="nusa-bottom-nav-icon" aria-hidden="true">♙</span><span>Profile</span>
+    </a>
+  </nav>
+  <script src="../../shared/module-nav.js?v=54" defer></script>
 </body>
 </html>
