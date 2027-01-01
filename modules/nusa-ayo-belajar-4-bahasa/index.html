@@ -489,282 +489,6 @@ body #studentApp section.nusa-mod-banner.nusa-v5-card {
 }
 </style>
 
-
-<style id="nusa-v18-match-reading-layout-dev">
-/* DEV V18: samakan lebar kerangka halaman 4 Bahasa dengan Ayo Membaca.
-   Kontainer banner, resume, filter, dan kartu memakai satu batas lebar;
-   tidak mengecilkan kartu secara terpisah. */
-body #studentApp > .nusa-topbar {
-  box-sizing: border-box !important;
-  width: calc(100% - 32px) !important;
-  max-width: 1280px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-body #studentApp > .kid-scroll-area {
-  box-sizing: border-box !important;
-  width: 100% !important;
-  max-width: 1280px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-body #studentApp .nusa-mod-banner.nusa-v5-card {
-  box-sizing: border-box !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-/* Sembunyikan slot resume kosong agar tidak menjadi garis putih tipis. */
-body #studentApp #bh4ResumeBanner:empty { display: none !important; }
-@media (max-width: 760px) {
-  body #studentApp > .nusa-topbar { width: calc(100% - 20px) !important; }
-  body #studentApp > .kid-scroll-area { width: 100% !important; padding-left: 12px !important; padding-right: 12px !important; }
-  body #studentApp .nusa-mod-banner.nusa-v5-card { width: 100% !important; max-width: 100% !important; }
-}
-</style>
-
-<style id="nusa-4bahasa-home-parity-reading-v1">
-/* DEV V1: halaman utama 4 Bahasa mengikuti pola kartu NUSA Ayo Baca.
-   Hanya tampilan home; alur belajar dan handler yang ada tetap dipakai. */
-body #studentApp .nusa-modules-grid {
-  display:grid !important;
-  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  align-items:stretch !important;
-  gap:18px !important;
-  width:100% !important;
-  margin:18px 0 22px !important;
-}
-body #studentApp .nusa-modules-grid > .nusa-mod-card {
-  box-sizing:border-box !important;
-  position:relative !important;
-  min-width:0 !important;
-  min-height:285px !important;
-  padding:18px 18px 16px !important;
-  border-radius:24px !important;
-  display:flex !important;
-  flex-direction:column !important;
-  gap:12px !important;
-  overflow:hidden !important;
-  cursor:pointer !important;
-  transition:transform .18s ease,box-shadow .18s ease !important;
-}
-body #studentApp .nusa-modules-grid > .nusa-mod-card:hover {
-  transform:translateY(-2px) !important;
-}
-body #studentApp .nusa-modules-grid .mod-top-row {
-  display:flex !important;
-  align-items:center !important;
-  flex-wrap:wrap !important;
-  gap:7px !important;
-  margin:0 !important;
-}
-body #studentApp .nusa-modules-grid .mod-category-badge {
-  display:inline-flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  min-height:27px !important;
-  padding:5px 11px !important;
-  border-radius:999px !important;
-  font-size:.69rem !important;
-  font-weight:1000 !important;
-  letter-spacing:.025em !important;
-  color:#fff !important;
-  background:var(--mod-accent,#3478e5) !important;
-}
-body #studentApp .nusa-modules-grid .mod-badge-count {
-  display:inline-flex !important;
-  align-items:center !important;
-  min-height:27px !important;
-  padding:5px 10px !important;
-  border:1px solid color-mix(in srgb,var(--mod-accent,#3478e5) 20%,white) !important;
-  border-radius:999px !important;
-  background:rgba(255,255,255,.8) !important;
-  color:var(--mod-accent,#3478e5) !important;
-  font-size:.72rem !important;
-  font-weight:900 !important;
-}
-body #studentApp .nusa-modules-grid .mod-star-pill {
-  margin-left:auto !important;
-  flex:0 0 auto !important;
-}
-body #studentApp .nusa-modules-grid .mod-body-row {
-  display:flex !important;
-  align-items:flex-start !important;
-  gap:13px !important;
-  min-width:0 !important;
-  margin:0 !important;
-}
-body #studentApp .nusa-modules-grid .mod-icon-box {
-  flex:0 0 62px !important;
-  width:62px !important;
-  height:62px !important;
-  min-width:62px !important;
-  min-height:62px !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  border-radius:19px !important;
-  background:rgba(255,255,255,.82) !important;
-  border:1px solid color-mix(in srgb,var(--mod-accent,#3478e5) 22%,white) !important;
-  box-shadow:0 3px 0 color-mix(in srgb,var(--mod-accent,#3478e5) 14%,white) !important;
-  font-size:31px !important;
-}
-body #studentApp .nusa-modules-grid .mod-text {
-  flex:1 1 auto !important;
-  min-width:0 !important;
-}
-body #studentApp .nusa-modules-grid .mod-title {
-  margin:2px 0 4px !important;
-  font-family:'Fredoka','Nunito',sans-serif !important;
-  font-size:1.22rem !important;
-  line-height:1.18 !important;
-  font-weight:1000 !important;
-  overflow-wrap:anywhere !important;
-}
-body #studentApp .nusa-modules-grid .mod-desc {
-  font-size:.86rem !important;
-  line-height:1.42 !important;
-  color:#566174 !important;
-  font-weight:700 !important;
-}
-body #studentApp .nusa-modules-grid .mod-tags {
-  display:flex !important;
-  flex-wrap:wrap !important;
-  gap:5px !important;
-  margin-top:9px !important;
-}
-body #studentApp .nusa-modules-grid .mod-tag {
-  display:inline-flex !important;
-  align-items:center !important;
-  border-radius:999px !important;
-  padding:4px 9px !important;
-  background:rgba(255,255,255,.8) !important;
-  border:1px solid rgba(148,163,184,.22) !important;
-  color:#566174 !important;
-  font-size:.68rem !important;
-  line-height:1.2 !important;
-  font-weight:850 !important;
-}
-body #studentApp .nusa-modules-grid .mod-preview-row {
-  display:flex !important;
-  align-items:center !important;
-  flex-wrap:wrap !important;
-  gap:7px !important;
-  min-height:42px !important;
-  padding:7px 9px !important;
-  border:1px dashed color-mix(in srgb,var(--mod-accent,#3478e5) 25%,white) !important;
-  border-radius:14px !important;
-  background:rgba(255,255,255,.62) !important;
-}
-body #studentApp .nusa-modules-grid .mod-preview-row span {
-  display:inline-flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  min-height:29px !important;
-  padding:4px 10px !important;
-  border:1px solid rgba(148,163,184,.28) !important;
-  border-radius:10px !important;
-  background:#fff !important;
-  color:var(--mod-accent,#3478e5) !important;
-  font-size:.76rem !important;
-  font-weight:1000 !important;
-  white-space:nowrap !important;
-}
-body #studentApp .nusa-modules-grid .mod-prog-track {
-  flex:0 0 auto !important;
-  width:100% !important;
-  height:7px !important;
-  margin:0 !important;
-  border-radius:999px !important;
-  overflow:hidden !important;
-  background:rgba(148,163,184,.18) !important;
-}
-body #studentApp .nusa-modules-grid .mod-prog-track span {
-  display:block !important;
-  height:100% !important;
-  border-radius:999px !important;
-  background:var(--mod-accent,#3478e5) !important;
-  transition:width .25s ease !important;
-}
-body #studentApp .nusa-modules-grid .mod-footer-row {
-  display:flex !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  gap:10px !important;
-  margin-top:auto !important;
-}
-body #studentApp .nusa-modules-grid .mod-prog-mini {
-  font-size:.76rem !important;
-  font-weight:900 !important;
-  color:#64748b !important;
-}
-body #studentApp .nusa-modules-grid .mod-cta-btn {
-  display:inline-flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  min-height:42px !important;
-  padding:0 17px !important;
-  border-radius:999px !important;
-  color:#fff !important;
-  background:var(--mod-accent,#3478e5) !important;
-  font-size:.82rem !important;
-  font-weight:1000 !important;
-  white-space:nowrap !important;
-  box-shadow:0 4px 0 color-mix(in srgb,var(--mod-accent,#3478e5) 75%,#26334a) !important;
-}
-body #studentApp .nusa-modules-grid .theme-blue {--mod-accent:#3478e5;background:linear-gradient(135deg,#fff 0%,#eef6ff 100%) !important;border:1px solid #c9e0ff !important;box-shadow:0 7px 0 #acd2ff,0 12px 22px rgba(50,100,180,.10) !important}
-body #studentApp .nusa-modules-grid .theme-green {--mod-accent:#10a979;background:linear-gradient(135deg,#fff 0%,#effdf7 100%) !important;border:1px solid #b5f0d7 !important;box-shadow:0 7px 0 #7ce6bd,0 12px 22px rgba(20,150,110,.09) !important}
-body #studentApp .nusa-modules-grid .theme-orange {--mod-accent:#d18a12;background:linear-gradient(135deg,#fff 0%,#fff9e9 100%) !important;border:1px solid #f6df91 !important;box-shadow:0 7px 0 #f5dc77,0 12px 22px rgba(180,130,20,.09) !important}
-body #studentApp .nusa-modules-grid .theme-purple {--mod-accent:#8150d9;background:linear-gradient(135deg,#fff 0%,#f7f1ff 100%) !important;border:1px solid #e0d0ff !important;box-shadow:0 7px 0 #d1b9ff,0 12px 22px rgba(120,70,190,.09) !important}
-/* Pastikan filter yang dirender JavaScript tampak seperti toolbar Ayo Baca. */
-body #studentApp #bh4FilterBar {
-  display:flex !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  flex-wrap:wrap !important;
-  gap:12px !important;
-  box-sizing:border-box !important;
-  width:100% !important;
-  min-height:60px !important;
-  padding:9px 13px !important;
-  margin:0 0 18px !important;
-  border:1px solid #c9d8ff !important;
-  border-radius:19px !important;
-  background:rgba(255,255,255,.94) !important;
-  box-shadow:0 3px 0 rgba(93,120,220,.08) !important;
-}
-body #studentApp #bh4FilterBar .bh4-filter-group {
-  display:flex !important;align-items:center !important;flex-wrap:wrap !important;gap:7px !important;min-width:0 !important;
-}
-body #studentApp #bh4FilterBar .bh4-filter-chip {
-  display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:6px !important;
-  min-height:38px !important;padding:0 13px !important;border:1px solid #d8dee9 !important;border-radius:999px !important;
-  background:#fff !important;color:#354052 !important;font-size:.8rem !important;font-weight:900 !important;white-space:nowrap !important;
-}
-body #studentApp #bh4FilterBar .bh4-filter-chip b {display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:#e8edf5;color:#334155;font-size:.72rem}
-body #studentApp #bh4FilterBar .bh4-filter-chip.is-active {background:#5549d9 !important;color:#fff !important;border-color:#5549d9 !important;box-shadow:0 3px 0 #3e369c !important}
-body #studentApp #bh4FilterBar .bh4-filter-chip.is-active b {background:rgba(255,255,255,.2);color:#fff}
-body #studentApp #bh4FilterBar .bh4-search-wrap {display:flex !important;align-items:center !important;gap:8px !important;flex:0 1 280px !important;min-width:190px !important;padding:0 12px !important;height:40px !important;border:1px solid #d8dee9 !important;border-radius:999px !important;background:#f8fafc !important}
-body #studentApp #bh4FilterBar .bh4-search-input {width:100% !important;min-width:0 !important;border:0 !important;outline:0 !important;background:transparent !important;font:800 .82rem 'Nunito',sans-serif !important;color:#334155 !important}
-@media(max-width:760px){
- body #studentApp .nusa-modules-grid {grid-template-columns:minmax(0,1fr) !important;gap:15px !important;margin-top:14px !important}
- body #studentApp .nusa-modules-grid > .nusa-mod-card {min-height:0 !important;padding:14px 13px 13px !important;border-radius:21px !important;gap:10px !important}
- body #studentApp .nusa-modules-grid .mod-body-row {gap:10px !important}
- body #studentApp .nusa-modules-grid .mod-icon-box {flex-basis:52px !important;width:52px !important;height:52px !important;min-width:52px !important;min-height:52px !important;border-radius:16px !important;font-size:26px !important}
- body #studentApp .nusa-modules-grid .mod-title {font-size:1.08rem !important}
- body #studentApp .nusa-modules-grid .mod-desc {font-size:.78rem !important;line-height:1.35 !important}
- body #studentApp .nusa-modules-grid .mod-tag {font-size:.63rem !important;padding:4px 7px !important}
- body #studentApp .nusa-modules-grid .mod-preview-row {min-height:36px !important;padding:5px 6px !important;gap:5px !important}
- body #studentApp .nusa-modules-grid .mod-preview-row span {min-height:26px !important;padding:3px 8px !important;font-size:.68rem !important}
- body #studentApp .nusa-modules-grid .mod-cta-btn {min-height:38px !important;padding:0 13px !important;font-size:.76rem !important}
- body #studentApp #bh4FilterBar {align-items:stretch !important;padding:9px !important;gap:9px !important}
- body #studentApp #bh4FilterBar .bh4-filter-group {width:100% !important}
- body #studentApp #bh4FilterBar .bh4-search-wrap {flex:1 1 100% !important;min-width:0 !important}
-}
-@media(prefers-reduced-motion:reduce){body #studentApp .nusa-modules-grid > .nusa-mod-card{transition:none !important}}
-</style>
-
 </head>
 <body>
 <audio id="bgMusic" src="../../assets/musik_beranda.mp3" loop preload="auto"></audio>
@@ -915,7 +639,6 @@ body #studentApp #bh4FilterBar .bh4-search-input {width:100% !important;min-widt
             <!-- Kartu 1: Bahasa Indonesia (Biru) -->
             <div class="nusa-mod-card theme-blue" onclick="bukaModulBahasa('indo')">
               <div class="mod-top-row">
-                <span class="mod-category-badge">DASAR</span>
                 <span class="mod-badge-count">11 Materi</span>
                 <span class="mod-star-pill" id="homeStarIndo">⭐ 0</span>
               </div>
@@ -931,7 +654,6 @@ body #studentApp #bh4FilterBar .bh4-search-input {width:100% !important;min-widt
                   </div>
                 </div>
               </div>
-              <div class="mod-preview-row" aria-label="Contoh materi"><span>A a</span><span>Ba Bi Bu</span><span>+23 huruf</span></div>
               <div class="mod-prog-track"><span id="homeBarIndo" style="width:0%;"></span></div>
               <div class="mod-footer-row">
                 <span class="mod-prog-mini" id="homeProgIndo">0 / 11 Selesai</span>
@@ -942,7 +664,6 @@ body #studentApp #bh4FilterBar .bh4-search-input {width:100% !important;min-widt
             <!-- Kartu 2: Bahasa Inggris (Hijau) -->
             <div class="nusa-mod-card theme-green" onclick="bukaModulBahasa('inggris')">
               <div class="mod-top-row">
-                <span class="mod-category-badge">GLOBAL</span>
                 <span class="mod-badge-count">11 Materi</span>
                 <span class="mod-star-pill" id="homeStarInggris">⭐ 0</span>
               </div>
@@ -958,7 +679,6 @@ body #studentApp #bh4FilterBar .bh4-search-input {width:100% !important;min-widt
                   </div>
                 </div>
               </div>
-              <div class="mod-preview-row" aria-label="Contoh materi"><span>Hello!</span><span>Apple</span><span>Colors</span></div>
               <div class="mod-prog-track"><span id="homeBarInggris" style="width:0%;"></span></div>
               <div class="mod-footer-row">
                 <span class="mod-prog-mini" id="homeProgInggris">0 / 11 Selesai</span>
@@ -969,7 +689,6 @@ body #studentApp #bh4FilterBar .bh4-search-input {width:100% !important;min-widt
             <!-- Kartu 3: Bahasa Jawa (Oranye) -->
             <div class="nusa-mod-card theme-orange" onclick="bukaModulBahasa('jawa')">
               <div class="mod-top-row">
-                <span class="mod-category-badge">BUDAYA</span>
                 <span class="mod-badge-count">11 Materi</span>
                 <span class="mod-star-pill" id="homeStarJawa">⭐ 0</span>
               </div>
@@ -985,7 +704,6 @@ body #studentApp #bh4FilterBar .bh4-search-input {width:100% !important;min-widt
                   </div>
                 </div>
               </div>
-              <div class="mod-preview-row" aria-label="Contoh materi"><span>Sugeng</span><span>Matur nuwun</span><span>Krama</span></div>
               <div class="mod-prog-track"><span id="homeBarJawa" style="width:0%;"></span></div>
               <div class="mod-footer-row">
                 <span class="mod-prog-mini" id="homeProgJawa">0 / 11 Selesai</span>
@@ -996,7 +714,6 @@ body #studentApp #bh4FilterBar .bh4-search-input {width:100% !important;min-widt
             <!-- Kartu 4: Bahasa Arab (Ungu) -->
             <div class="nusa-mod-card theme-purple" onclick="bukaModulBahasa('arab')">
               <div class="mod-top-row">
-                <span class="mod-category-badge">DASAR</span>
                 <span class="mod-badge-count">11 Materi</span>
                 <span class="mod-star-pill" id="homeStarArab">⭐ 0</span>
               </div>
@@ -1012,7 +729,6 @@ body #studentApp #bh4FilterBar .bh4-search-input {width:100% !important;min-widt
                   </div>
                 </div>
               </div>
-              <div class="mod-preview-row" aria-label="Contoh materi"><span>أَ</span><span>بَ</span><span>السَّلَامُ</span></div>
               <div class="mod-prog-track"><span id="homeBarArab" style="width:0%;"></span></div>
               <div class="mod-footer-row">
                 <span class="mod-prog-mini" id="homeProgArab">0 / 11 Selesai</span>
@@ -2231,14 +1947,6 @@ body #studentApp #bh4FilterBar .bh4-search-input {width:100% !important;min-widt
     const sesiDariHub = { role: 'siswa', id: hubSess.id, nama: hubSess.nama || hubSess.username || 'Teman Kecil', avatar: hubSess.avatar || '🧒' };
     sessionStorage.setItem('sesi_3bahasa_v3', JSON.stringify(sesiDariHub));
     aktifkanSesi(sesiDariHub);
-    // DEV V1: render toolbar filter sejak halaman beranda pertama kali dibuka.
-    try {
-      ensureBh4HomeControls();
-      applyBh4HomeFilter();
-      updateRingkasanPortalAnak();
-    } catch (e) {
-      console.warn('Inisialisasi beranda 4 Bahasa:', e);
-    }
     if (hubSess.role === 'guru' || hubSess.role === 'admin') {
       const btnModeBebas = document.getElementById('btnModeBebas');
       if (btnModeBebas) btnModeBebas.style.display = 'inline-flex';
