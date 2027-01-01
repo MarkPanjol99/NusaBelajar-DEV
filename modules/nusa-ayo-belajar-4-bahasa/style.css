@@ -319,3 +319,199 @@ button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
   .bh4-resume-btn { width: 100%; text-align: center; }
   .bh4-search-wrap { max-width: 100%; width: 100%; flex-basis: 100%; }
 }
+
+/* =========================================================
+   NUSA DEV V7 — Penyelarasan visual submodul Bahasa Indonesia
+   Scope: tampilan peta level (#kidMapView:has(#levelBanner.theme-blue)), tanpa mengubah
+   bank soal, progres, event handler, atau alur kuis.
+   ========================================================= */
+#kidMapView:has(#levelBanner.theme-blue) .view-nav-bar {
+  gap: 12px;
+  margin-bottom: 16px !important;
+  align-items: center;
+}
+#kidMapView:has(#levelBanner.theme-blue) .btn-back-home {
+  border: 1.5px solid #ddd6fe;
+  background: linear-gradient(180deg, #fff 0%, #faf7ff 100%);
+  color: #51418f;
+  border-radius: 16px;
+  padding: 10px 16px;
+  box-shadow: 0 3px 0 #e5defb;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+#kidMapView:has(#levelBanner.theme-blue) .btn-back-home:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #e5defb;
+}
+#kidMapView:has(#levelBanner.theme-blue) .view-lang-title {
+  color: #49358b;
+  font-size: clamp(1rem, 2.2vw, 1.28rem);
+  font-weight: 900;
+}
+#kidMapView:has(#levelBanner.theme-blue) #levelBanner.nusa-level-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 18px;
+  padding: clamp(16px, 2.4vw, 24px);
+  min-height: 132px;
+  color: #463581;
+  border: 1.5px solid #e3d9ff;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 94% 12%, rgba(255,255,255,.8), transparent 28%),
+    linear-gradient(120deg, #fff7fb 0%, #f5efff 52%, #e8f4ff 100%);
+  box-shadow: 0 6px 0 #d8c9ff, 0 14px 28px rgba(100, 78, 160, .12);
+}
+#kidMapView:has(#levelBanner.theme-blue) #levelBanner.nusa-level-banner.theme-blue,
+#kidMapView:has(#levelBanner.theme-blue) #levelBanner.nusa-level-banner.theme-green,
+#kidMapView:has(#levelBanner.theme-blue) #levelBanner.nusa-level-banner.theme-orange,
+#kidMapView:has(#levelBanner.theme-blue) #levelBanner.nusa-level-banner.theme-purple {
+  color: #463581;
+  border-color: #e3d9ff;
+  background:
+    radial-gradient(circle at 94% 12%, rgba(255,255,255,.8), transparent 28%),
+    linear-gradient(120deg, #fff7fb 0%, #f5efff 52%, #e8f4ff 100%);
+  box-shadow: 0 6px 0 #d8c9ff, 0 14px 28px rgba(100, 78, 160, .12);
+}
+#kidMapView:has(#levelBanner.theme-blue) .nlb-avatar {
+  width: clamp(58px, 7vw, 78px);
+  height: clamp(58px, 7vw, 78px);
+  flex: 0 0 auto;
+  border: 1.5px solid rgba(196,181,253,.7);
+  border-radius: 20px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 5px 14px rgba(109,40,217,.09);
+}
+#kidMapView:has(#levelBanner.theme-blue) .nlb-content {
+  min-width: 0;
+  flex: 1;
+}
+#kidMapView:has(#levelBanner.theme-blue) .nlb-title {
+  color: #49358b;
+  font-size: clamp(1.08rem, 2.4vw, 1.48rem);
+  font-weight: 900;
+  line-height: 1.22;
+  letter-spacing: -.02em;
+}
+#kidMapView:has(#levelBanner.theme-blue) .nlb-sub {
+  margin-top: 5px;
+  color: #665b7f;
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+#kidMapView:has(#levelBanner.theme-blue) .nlb-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 13px;
+}
+#kidMapView:has(#levelBanner.theme-blue) .nlb-track {
+  height: 10px;
+  flex: 1;
+  background: #e7e1f4;
+  border-radius: 999px;
+  overflow: hidden;
+}
+#kidMapView:has(#levelBanner.theme-blue) .nlb-fill {
+  background: linear-gradient(90deg, #a78bfa, #60a5fa);
+}
+#kidMapView:has(#levelBanner.theme-blue) .nlb-count {
+  color: #5b4798;
+  font-size: .84rem;
+  font-weight: 900;
+}
+#kidMapView:has(#levelBanner.theme-blue) .bh4-level-pills {
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 4px 3px 11px;
+  scrollbar-width: thin;
+  scrollbar-color: #d8ccfa transparent;
+}
+#kidMapView:has(#levelBanner.theme-blue) .bh4-lv-pill {
+  border: 1.5px solid #e2dafa;
+  background: rgba(255,255,255,.94);
+  color: #5d5276;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #eee8fb;
+  padding: 8px 13px;
+  font-size: .82rem;
+}
+#kidMapView:has(#levelBanner.theme-blue) .bh4-lv-pill.is-active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  box-shadow: 0 3px 0 #5140a0;
+}
+#kidMapView:has(#levelBanner.theme-blue) .nusa-level-grid {
+  gap: 14px;
+  align-items: stretch;
+}
+#kidMapView:has(#levelBanner.theme-blue) .nusa-level-card {
+  min-width: 0;
+  padding: 15px 16px 16px;
+  border: 1.5px solid #e5ddf8;
+  border-bottom: 4px solid #c4b5fd;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #fff 0%, #fdfbff 100%);
+  box-shadow: 0 5px 0 rgba(196,181,253,.42), 0 10px 22px rgba(71,54,120,.07);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+#kidMapView:has(#levelBanner.theme-blue) .nusa-level-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 rgba(196,181,253,.42), 0 14px 25px rgba(71,54,120,.1);
+}
+#kidMapView:has(#levelBanner.theme-blue) .nlc-icon {
+  border-color: #e7defb;
+  background: linear-gradient(145deg, #fff, #f5f0ff);
+  border-radius: 16px;
+}
+#kidMapView:has(#levelBanner.theme-blue) .nlc-title {
+  color: #24203b;
+  font-weight: 900;
+}
+#kidMapView:has(#levelBanner.theme-blue) .nlc-sub {
+  color: #756b87;
+  line-height: 1.45;
+}
+#kidMapView:has(#levelBanner.theme-blue) .nlc-preview-strip {
+  border-color: #eee8f8;
+  background: #fbfaff;
+  border-radius: 14px;
+}
+#kidMapView:has(#levelBanner.theme-blue) .nlc-prog-track {
+  background: #eee9f7;
+}
+#kidMapView:has(#levelBanner.theme-blue) .nlc-prog-track span {
+  background: linear-gradient(90deg, #a78bfa, #60a5fa);
+}
+@media (max-width: 640px) {
+  #kidMapView:has(#levelBanner.theme-blue) .view-nav-bar { gap: 9px; }
+  #kidMapView:has(#levelBanner.theme-blue) .btn-back-home { padding: 9px 12px; font-size: .82rem; }
+  #kidMapView:has(#levelBanner.theme-blue) #levelBanner.nusa-level-banner {
+    gap: 12px;
+    min-height: 0;
+    padding: 15px 14px;
+    border-radius: 22px;
+    margin-bottom: 16px;
+  }
+  #kidMapView:has(#levelBanner.theme-blue) .nlb-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+  }
+  #kidMapView:has(#levelBanner.theme-blue) .nlb-title { font-size: 1.03rem; }
+  #kidMapView:has(#levelBanner.theme-blue) .nlb-sub { font-size: .79rem; }
+  #kidMapView:has(#levelBanner.theme-blue) .nlb-progress-row { gap: 7px; margin-top: 10px; }
+  #kidMapView:has(#levelBanner.theme-blue) .nlb-count { font-size: .75rem; }
+  #kidMapView:has(#levelBanner.theme-blue) .nusa-level-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #kidMapView:has(#levelBanner.theme-blue) .nusa-level-card { padding: 13px 13px 14px; border-radius: 19px; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  #kidMapView:has(#levelBanner.theme-blue) .nusa-level-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
