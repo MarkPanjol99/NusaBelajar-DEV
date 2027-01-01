@@ -444,6 +444,27 @@ html, body {
 }
 </style>
 
+
+<style id="nusa-dev-v13-banner-proportional-width">
+/* DEV V13: banner utama 4 Bahasa dibuat lebih kompak, tetap responsif. */
+#studentApp .nusa-v5-card,
+#kidWorld .nusa-v5-card,
+.nusa-v5-card {
+  box-sizing: border-box !important;
+  width: min(100%, 1200px) !important;
+  max-width: 1200px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+@media (max-width: 720px) {
+  #studentApp .nusa-v5-card,
+  #kidWorld .nusa-v5-card,
+  .nusa-v5-card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+</style>
 </head>
 <body>
 <audio id="bgMusic" src="../../assets/musik_beranda.mp3" loop preload="auto"></audio>
